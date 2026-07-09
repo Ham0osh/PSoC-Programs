@@ -36,7 +36,9 @@ static int16_t sat_i16(float f)
 {
     if (f >=  32767.0f) return  32767;
     if (f <= -32768.0f) return -32768;
-    return (int16_t)f;
+    // Round-to-nearest, not truncate-toward-zero: truncation adds a half-LSB
+    // bias and an artificial dead zone at low scales (report section 4.1).
+    return (int16_t)(f + (f >= 0.0f ? 0.5f : -0.5f));
 }
 // Helper for unsigned ints and avoid rollovers.
 static uint32_t sat_u32(float f)
@@ -71,9 +73,11 @@ void telemetry_collect_hot(const app_ctx_t *ctx, telem_hot_t *out)
         (ctx->nudge_hold    ? HOT_FLAG_NUDGE_HOLD    : 0u)    // Active nudging?
     );
     out->kill           = ctl->kill;
-    out->input_pan      = sat_i16(ctl->pan  * 100.0f);
-    out->input_tilt     = sat_i16(ctl->tilt * 100.0f);
-    out->input_roll     = sat_i16(ctl->roll * 100.0f);
+    // Scale 32767 (not 100) to match the QX wire encoding of the command and
+    // recover ~8.3 bits of resolution in the log (report section 4.1).
+    out->input_pan      = sat_i16(ctl->pan  * 32767.0f);
+    out->input_tilt     = sat_i16(ctl->tilt * 32767.0f);
+    out->input_roll     = sat_i16(ctl->roll * 32767.0f);
 
     hamfly_telemetry_t tel;
     hamfly_get_telemetry(ctx->gimbal, &tel);

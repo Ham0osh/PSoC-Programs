@@ -562,8 +562,8 @@ void app_sbc_tick(app_ctx_t *ctx)
     if (sbc_get_nudge(&nz)) {
         if (nudge_allowed_in(ctx->state)) {
             nudge_apply(ctx,
-                        (float)nz.dpan_cdeg  / 100.0f,
-                        (float)nz.dtilt_cdeg / 100.0f);
+                        (float)nz.dpan_e4deg  * NUDGE_WIRE_LSB_DEG,
+                        (float)nz.dtilt_e4deg * NUDGE_WIRE_LSB_DEG);
             sbc_send_cmd_ack(PKT_NUDGE, CMD_ACK_OK);
         } else {
             UART_DEBUG_PutString("[SBC] nudge ignored (not in MANU)\r\n");

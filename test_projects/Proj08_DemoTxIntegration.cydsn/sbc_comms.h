@@ -66,9 +66,16 @@
 // Incoming packet types from SBC
 typedef struct {
     uint32_t t_ms;          // Pi monotonic ms
-    int16_t  cx, cy;        // 0.1 mrad
-    uint16_t cxerr, cyerr;  // one sigma stdev, 0 = undef
+    int16_t  cx, cy;        // wire LSB: 0.01 mrad on PKT_CENTROID_C, 1 urad on PKT_CENTROID_F
+    uint16_t cxerr, cyerr;  // one sigma stdev, 0.1 urad LSB, 0 = undef
 } payload_centroid_t;
+
+// Centroid wire LSB in mrad per count. The coarse stream keeps the wide 0.01 mrad
+// LSB (+/-327 mrad range) for acquisition; the fine stream uses a 1 urad LSB
+// (+/-32.77 mrad = +/-1.88 deg range) for closed-loop tracking resolution.
+// Report section 4.2. Apply the fine LSB when the fine stream drives the loop.
+#define CENTROID_C_LSB_MRAD   0.01f     // PKT_CENTROID_C: 0.01 mrad = 10 urad
+#define CENTROID_F_LSB_MRAD   0.001f    // PKT_CENTROID_F: 1 urad
 
 #define SBC_STATE_REQ_LEN   1u     // single byte: state_t value
 typedef struct {
@@ -84,8 +91,8 @@ typedef struct {
 
 #define SBC_NUDGE_LEN   4u
 typedef struct {
-    int16_t dpan_cdeg;
-    int16_t dtilt_cdeg;
+    int16_t dpan_e4deg;    // int16 @ 1e-4 deg (1.75 urad LSB, +/-3.27 deg range)
+    int16_t dtilt_e4deg;
 } payload_nudge_t;
 
 #define SBC_RATE_BURST_LEN 10u

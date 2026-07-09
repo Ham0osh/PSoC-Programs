@@ -33,7 +33,7 @@ typedef struct {
     uint8_t  ctrl_mode_roll;
     uint8_t  flags;             // State machine flags (fatsal, origin, nudging)
     uint8_t  kill;
-    int16_t  input_pan;         //  ctl.pan * 100 (units depend on mode)
+    int16_t  input_pan;         //  ctl.pan * 32767 (matches QX wire, units depend on mode)
     int16_t  input_tilt;
     int16_t  input_roll;
     uint8_t  gimbal_status1;    //  QX287 raw status bytes

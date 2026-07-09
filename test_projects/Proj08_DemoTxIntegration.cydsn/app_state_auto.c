@@ -137,8 +137,8 @@ void app_auto_tick(app_ctx_t *ctx)
                 uint16_t dt_ms = sbc_last_centroid_dt_ms(STREAM_COARSE);
                 if (dt_ms == 0u || dt_ms > 1000u) dt_ms = 33u;  // sane fallback
                 ctx->track_dt      = (float)dt_ms * 0.001f;
-                ctx->track_de_pan  = ((float)c.cx - (float)cx_prev) * 0.01f / ctx->track_dt;
-                ctx->track_de_tilt = ((float)c.cy - (float)cy_prev) * 0.01f / ctx->track_dt;
+                ctx->track_de_pan  = ((float)c.cx - (float)cx_prev) * CENTROID_C_LSB_MRAD / ctx->track_dt;
+                ctx->track_de_tilt = ((float)c.cy - (float)cy_prev) * CENTROID_C_LSB_MRAD / ctx->track_dt;
 
                 // Hand off to the controller.
                 tracking_pid_step(ctx);
@@ -523,9 +523,11 @@ static void tracking_pid_step(app_ctx_t *ctx)
     float ki   = ctx->track_ki;
     float kd   = ctx->track_kd;
 
-    // Entroid wire LSB is 0.01 mrad.
-    float e_pan  = (float)ctx->track_cx_last * 0.01f;
-    float e_tilt = (float)ctx->track_cy_last * 0.01f;
+    // Coarse centroid wire LSB is 0.01 mrad (CENTROID_C_LSB_MRAD). The tracking
+    // loop consumes the coarse stream; the fine stream (CENTROID_F_LSB_MRAD)
+    // would use its own LSB when it drives the loop.
+    float e_pan  = (float)ctx->track_cx_last * CENTROID_C_LSB_MRAD;
+    float e_tilt = (float)ctx->track_cy_last * CENTROID_C_LSB_MRAD;
 
     ctx->track_pan_cmd  =  track_axis(e_pan,  ctx->track_de_pan,
                                       &ctx->track_i_pan,  dt, rmax, kp, ki, kd);

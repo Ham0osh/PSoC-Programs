@@ -242,8 +242,8 @@ void sbc_on_rx_byte(uint8_t b)
                         break;
                     case PKT_NUDGE:
                         if (s_len == SBC_NUDGE_LEN) {
-                            memcpy(&s_nudge.dpan_cdeg,  s_buf + 0, 2);
-                            memcpy(&s_nudge.dtilt_cdeg, s_buf + 2, 2);
+                            memcpy(&s_nudge.dpan_e4deg,  s_buf + 0, 2);
+                            memcpy(&s_nudge.dtilt_e4deg, s_buf + 2, 2);
                             s_nudge_fresh = 1u;
                         }
                         break;

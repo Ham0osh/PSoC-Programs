@@ -34,7 +34,7 @@
 #define TELEM_STABLE_MS         5000u  // Consecutive gimbal telemetry before leaving defer.
 
 // TEMP: Nudge constants
-#define NUDGE_LSB_DEG     (180.0f/32767.0f)  /* ~0.00549°, one on-wire LSB */
+#define NUDGE_WIRE_LSB_DEG  1e-4f   /* payload_nudge_t on-wire LSB: 1e-4 deg = 1.75 urad */
 #define NUDGE_FINE_DEG    0.5f
 #define NUDGE_COARSE_DEG  1.0f
 #define NUDGE_SETTLE_DEG  0.05f   /* "arrived" tolerance */
