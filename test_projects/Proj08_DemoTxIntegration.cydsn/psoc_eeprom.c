@@ -123,6 +123,43 @@ uint8 psoc_eeprom_read(uint8 slot_id, void *out, uint8 len)
 }
 
 /* ============================================================
+ * psoc_eeprom_write_blob
+ * Writes a contiguous multi-row blob (no per-row framing). Used for payloads
+ * larger than one slot row; the caller's struct owns its own magic/CRC.
+ * ============================================================ */
+uint8 psoc_eeprom_write_blob(uint8 base_row, uint8 n_rows, const void *data, uint16 len)
+{
+    if (!data || n_rows == 0u) return 0u;
+    if (len > (uint16)n_rows * PSOC_EEPROM_ROW_SIZE) return 0u;
+
+    const uint8 *src = (const uint8 *)data;
+    EEPROM_CONFIG_UpdateTemperature();
+    for (uint8 i = 0u; i < n_rows; i++) {
+        uint8 row_buf[PSOC_EEPROM_ROW_SIZE];
+        memset(row_buf, 0, sizeof(row_buf));
+        uint16 off = (uint16)i * PSOC_EEPROM_ROW_SIZE;
+        uint16 chunk = (len > off) ? (len - off) : 0u;
+        if (chunk > PSOC_EEPROM_ROW_SIZE) chunk = PSOC_EEPROM_ROW_SIZE;
+        if (chunk > 0u) memcpy(row_buf, src + off, chunk);
+        if (EEPROM_CONFIG_Write(row_buf, (uint8)(base_row + i)) != CYRET_SUCCESS)
+            return 0u;
+    }
+    return 1u;
+}
+
+/* ============================================================
+ * psoc_eeprom_read_blob
+ * Reads a contiguous multi-row blob by direct EE memory access.
+ * ============================================================ */
+uint8 psoc_eeprom_read_blob(uint8 base_row, void *out, uint16 len)
+{
+    if (!out || len == 0u) return 0u;
+    uint16 abs_addr = (uint16)((uint16)base_row * PSOC_EEPROM_ROW_SIZE);
+    memcpy(out, (const void *)(CYDEV_EE_BASE + abs_addr), len);
+    return 1u;
+}
+
+/* ============================================================
  * psoc_eeprom_erase_slot
  * Overwrites the slot's row with zeros, invalidating the magic.
  * ============================================================ */

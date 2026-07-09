@@ -49,6 +49,7 @@
 #define PKT_NUDGE       0x14u  // Pi   -> PSoC General nudge in deg
 #define PKT_RATE_BURST  0x15u  // Pi   -> PSoC Rate based nudge
 #define PKT_FATAL_CLEAR 0x16u  // Pi   -> PSoC clear FATAL
+#define PKT_PARAM_SAVE  0x17u  // Pi   -> PSoC persist current params to EEPROM
     
 // telemetry
 #define PKT_TELEM_HOT   0x20u  // PSoC -> Pi
@@ -103,11 +104,16 @@ typedef struct {
 } payload_rate_burst_t;
 
 #define SBC_PARAM_LEN   5u
-// PID Tuning Parameters
+// Parameter IDs (report section 10.3). All carry a float value on the wire.
 #define PARAM_TRACK_KP        0x01u
 #define PARAM_TRACK_KI        0x02u
 #define PARAM_TRACK_KD        0x03u
 #define PARAM_TRACK_RATE_MAX  0x04u   // normalized rate clamp, e.g. 0.20
+#define PARAM_TRACK_I_GATE    0x05u   // mrad (was compile-time TRACK_I_GATE_MRAD)
+#define PARAM_CONTROL_PERIOD  0x06u   // ms   (float-encoded; was compile-time)
+#define PARAM_STALE_LIMIT     0x07u   // ms   (age gate)
+#define PARAM_LOSS_TIMEOUT    0x08u   // ms   (was compile-time)
+#define PARAM_GIMBAL_K        0x09u   // mrad/s per unit, from T1 (informational)
 
 typedef struct {
     uint8_t id;
@@ -122,6 +128,8 @@ typedef struct {
 } payload_param_get_t;
 
 #define SBC_FATAL_CLEAR_LEN   0u
+
+#define SBC_PARAM_SAVE_LEN    0u   // zero-payload command: persist params to EEPROM
 
 #define SBC_ACK_LEN           3u
 typedef struct {
@@ -177,6 +185,7 @@ uint8_t sbc_get_rate_burst(payload_rate_burst_t *out);
 uint8_t sbc_get_set_origin(void);
 
 uint8_t sbc_get_fatal_clear(void);
+uint8_t sbc_get_param_save(void);   // 1 if a PKT_PARAM_SAVE arrived
 void    sbc_send_param_value(uint8_t id, float value);
 
 #endif /* SBC_COMMS_H */

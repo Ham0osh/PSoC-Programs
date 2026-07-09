@@ -205,6 +205,14 @@ int main(void)
     // Init eeprom (Joystick removed, was initialized here)
     psoc_eeprom_init();
 
+    // Load persisted params over the compile-time defaults. A blank or corrupt
+    // block is the normal first-boot case: keep defaults and warn (do NOT
+    // app_raise_error here -- SEV_WARN would force ERROR_ACTIVE before app_start).
+    if (!app_params_load(&ctx))
+        UART_DEBUG_PutString("[WARN] no valid saved params; using defaults\r\n");
+    else
+        UART_DEBUG_PutString("[Init] params loaded from EEPROM\r\n");
+
     // Initialize looptimer
     Looptimer_Start();
     isr_Looptimer_StartEx(isr_Looptimer_Handler);
@@ -249,9 +257,9 @@ int main(void)
         // the true period 50 ms + this pass's superloop latency while the integral
         // assumes exactly 50 ms -> systematic under-integration. Resync only after
         // a long stall so we never chase a large backlog of missed ticks.
-        if ((now - ctx.last_tx_ms) >= CONTROL_PERIOD_MS) {
-            ctx.last_tx_ms += CONTROL_PERIOD_MS;
-            if ((now - ctx.last_tx_ms) > 2u * CONTROL_PERIOD_MS)
+        if ((now - ctx.last_tx_ms) >= ctx.control_period_ms) {
+            ctx.last_tx_ms += ctx.control_period_ms;
+            if ((now - ctx.last_tx_ms) > 2u * ctx.control_period_ms)
                 ctx.last_tx_ms = now;                 // resync after a long stall
             app_control_tick(&ctx);   // peek -> age gate -> PID (AUTO_TRACKING only)
             app_build_control(&ctx, &ctl);

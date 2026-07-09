@@ -111,10 +111,12 @@ static const guard_fn_t can_enter[STATE_COUNT] = {
 };
 
 // Table of on-entry functions.
+static void entry_auto(app_ctx_t *ctx);   // AUTO subtree entry: emits the param block
+
 static const state_fn_t on_entry[STATE_COUNT] = {
     [STBY]            = NULL,   // parent: shared STBY entry, if ever needed
     [MANU]            = NULL,   // parent
-    [AUTO]            = NULL,   // parent
+    [AUTO]            = entry_auto,  // emits param block on AUTO entry (report 10.2)
     [ERROR]           = NULL,   // parent
     [STBY_DEFER]      = entry_stby_defer,
     [STBY_HOLD]       = entry_stby_hold,
@@ -522,21 +524,86 @@ static uint8_t nudge_allowed_in(state_t s)
 uint8_t app_param_get(app_ctx_t *ctx, uint8_t id, float *out_value)
 {
     switch (id) {
-        case PARAM_TRACK_KP:
-            *out_value = ctx->track_kp;
-            return 1u;
-        case PARAM_TRACK_KI:
-            *out_value = ctx->track_ki;
-            return 1u;
-        case PARAM_TRACK_KD:
-            *out_value = ctx->track_kd; 
-            return 1u;
-        case PARAM_TRACK_RATE_MAX:
-            *out_value = ctx->track_rate_max;
-            return 1u;
-        default:
-            return 0u;
+        case PARAM_TRACK_KP:       *out_value = ctx->track_kp;                   return 1u;
+        case PARAM_TRACK_KI:       *out_value = ctx->track_ki;                   return 1u;
+        case PARAM_TRACK_KD:       *out_value = ctx->track_kd;                   return 1u;
+        case PARAM_TRACK_RATE_MAX: *out_value = ctx->track_rate_max;             return 1u;
+        case PARAM_TRACK_I_GATE:   *out_value = ctx->track_i_gate_mrad;          return 1u;
+        case PARAM_CONTROL_PERIOD: *out_value = (float)ctx->control_period_ms;   return 1u;
+        case PARAM_STALE_LIMIT:    *out_value = (float)ctx->stale_limit_ms;      return 1u;
+        case PARAM_LOSS_TIMEOUT:   *out_value = (float)ctx->loss_timeout_ms;     return 1u;
+        case PARAM_GIMBAL_K:       *out_value = ctx->gimbal_k_mrad_s;            return 1u;
+        default:                   return 0u;
     }
+}
+
+// Finite check without pulling in math.h isfinite: rejects NaN (v != v) and inf.
+static uint8_t param_is_finite(float v)
+{
+    return (v == v) && (v <= 3.0e38f) && (v >= -3.0e38f);
+}
+
+// Validate and apply one PARAM_SET. Returns ACK_OK on success (value applied),
+// ACK_INVALID on non-finite, out-of-range, or unknown id (nothing applied).
+// There was previously no validation at all -- a NaN reached track_kp unchecked.
+static uint8_t param_apply(app_ctx_t *ctx, uint8_t id, float v)
+{
+    if (!param_is_finite(v)) return ACK_INVALID;
+    switch (id) {
+        case PARAM_TRACK_KP:
+            if (v < 0.0f || v > 10.0f) return ACK_INVALID;
+            ctx->track_kp = v; break;
+        case PARAM_TRACK_KI:
+            if (v < 0.0f || v > 10.0f) return ACK_INVALID;
+            ctx->track_ki = v;
+            ctx->track_i_pan = ctx->track_i_tilt = 0.0f;  // clean integrator on any Ki write
+            break;
+        case PARAM_TRACK_KD:
+            if (v < 0.0f || v > 10.0f) return ACK_INVALID;
+            ctx->track_kd = v; break;
+        case PARAM_TRACK_RATE_MAX:
+            if (v <= 0.0f || v > 1.0f) return ACK_INVALID;
+            ctx->track_rate_max = v; break;
+        case PARAM_TRACK_I_GATE:
+            if (v < 0.0f || v > 1000.0f) return ACK_INVALID;
+            ctx->track_i_gate_mrad = v; break;
+        case PARAM_CONTROL_PERIOD:
+            if (v < 10.0f || v > 1000.0f) return ACK_INVALID;
+            ctx->control_period_ms = (uint32_t)(v + 0.5f); break;
+        case PARAM_STALE_LIMIT:
+            if (v < 10.0f || v > 60000.0f) return ACK_INVALID;
+            ctx->stale_limit_ms = (uint32_t)(v + 0.5f); break;
+        case PARAM_LOSS_TIMEOUT:
+            if (v < 100.0f || v > 600000.0f) return ACK_INVALID;
+            ctx->loss_timeout_ms = (uint32_t)(v + 0.5f); break;
+        case PARAM_GIMBAL_K:
+            if (v < 0.0f || v > 1.0e6f) return ACK_INVALID;
+            ctx->gimbal_k_mrad_s = v; break;  // informational only; not used by control
+        default:
+            return ACK_INVALID;
+    }
+    return ACK_OK;
+}
+
+// Emit the full param block as a burst of PKT_PARAM_VALUE. Called once on AUTO
+// entry so every log carries the gains it was recorded under (report 10.2).
+static void emit_param_block(app_ctx_t *ctx)
+{
+    static const uint8_t ids[] = {
+        PARAM_TRACK_KP, PARAM_TRACK_KI, PARAM_TRACK_KD, PARAM_TRACK_RATE_MAX,
+        PARAM_TRACK_I_GATE, PARAM_CONTROL_PERIOD, PARAM_STALE_LIMIT,
+        PARAM_LOSS_TIMEOUT, PARAM_GIMBAL_K
+    };
+    for (uint8_t i = 0u; i < sizeof ids; i++) {
+        float v = 0.0f;
+        if (app_param_get(ctx, ids[i], &v)) sbc_send_param_value(ids[i], v);
+    }
+}
+
+// AUTO subtree entry: publish the param block. Registered as on_entry[AUTO].
+static void entry_auto(app_ctx_t *ctx)
+{
+    emit_param_block(ctx);
 }
 
 void app_sbc_tick(app_ctx_t *ctx)
@@ -595,61 +662,18 @@ void app_sbc_tick(app_ctx_t *ctx)
         }
     }
 
-    // 3 -> Parameter tuning
+    // 3 -> Parameter tuning (validated; NaN/out-of-range rejected with ACK_INVALID)
     payload_param_t pp;
     if (sbc_get_param(&pp)) {
-        uint8_t result = ACK_OK;
-        switch (pp.id) {
-            case PARAM_TRACK_KP:
-                ctx->track_kp = pp.value;
-                {
-                    char b[64];
-                    snprintf(b, sizeof b, "[SBC] track_kp = %.6f\r\n",
-                             (double)ctx->track_kp);
-                    UART_DEBUG_PutString(b);
-                }
-                break;
-            case PARAM_TRACK_KI:
-                ctx->track_ki = pp.value;
-                // Reset integrator on Ki change so old accumulator doesn't bleed
-                // through the new gain.
-                ctx->track_i_pan  = 0.0f;
-                ctx->track_i_tilt = 0.0f;
-                {
-                    char b[64];
-                    snprintf(b, sizeof b, "[SBC] track_ki = %.6f\r\n",
-                             (double)ctx->track_ki);
-                    UART_DEBUG_PutString(b);
-                }
-                break;
-            case PARAM_TRACK_KD:
-                ctx->track_kd = pp.value;
-                {
-                    char b[64];
-                    snprintf(b, sizeof b, "[SBC] track_kd = %.6f\r\n",
-                             (double)ctx->track_kd);
-                    UART_DEBUG_PutString(b);
-                }
-                break;
-            case PARAM_TRACK_RATE_MAX:
-                ctx->track_rate_max = CLAMP(pp.value, 0.0f, 1.0f);
-                {
-                    char b[64];
-                    snprintf(b, sizeof b, "[SBC] track_rate_max = %.4f\r\n",
-                             (double)ctx->track_rate_max);
-                    UART_DEBUG_PutString(b);
-                }
-                break;
-            default:
-                {
-                    char b[64];
-                    snprintf(b, sizeof b, "[SBC] unknown param id=%u\r\n",
-                             (unsigned)pp.id);
-                    UART_DEBUG_PutString(b);
-                }
-                result = ACK_INVALID;
-                break;
-        }
+        uint8_t result = param_apply(ctx, pp.id, pp.value);
+        char b[80];
+        if (result == ACK_OK)
+            snprintf(b, sizeof b, "[SBC] param 0x%02X = %.6f\r\n",
+                     (unsigned)pp.id, (double)pp.value);
+        else
+            snprintf(b, sizeof b, "[SBC] param 0x%02X rejected (id/range/NaN)\r\n",
+                     (unsigned)pp.id);
+        UART_DEBUG_PutString(b);
         sbc_send_ack(PKT_PARAM_SET, result, pp.id);  // detail = param id
     }
 
@@ -670,6 +694,15 @@ void app_sbc_tick(app_ctx_t *ctx)
             app_transition(ctx, STBY_HOLD);
         }
         sbc_send_ack(PKT_FATAL_CLEAR, ACK_OK, 0u);
+    }
+
+    // 5.5 -> Persist params to EEPROM (explicit save only; never on PARAM_SET,
+    // to protect EEPROM endurance). Write is read-back-verified before ACK_OK.
+    if (sbc_get_param_save()) {
+        uint8_t ok = app_params_save(ctx);
+        UART_DEBUG_PutString(ok ? "[SBC] params saved to EEPROM\r\n"
+                                : "[SBC] param save FAILED\r\n");
+        sbc_send_ack(PKT_PARAM_SAVE, ok ? ACK_OK : ACK_REJECTED, 0u);
     }
 
     // 6 -> Parameter GET

@@ -143,6 +143,16 @@ typedef struct {
     float    track_kd;             // D gain  (norm_rate per (mrad/s))
     float    track_rate_max;
 
+    // Runtime-tunable params (were compile-time). Exposed over the param link
+    // (report section 10.3). Timing values are NOT persisted; they reset to the
+    // compile-time defaults on boot. gimbal_k_mrad_s is informational (from T1),
+    // recorded by the user and never used by the controller.
+    float    track_i_gate_mrad;   // integrator gate (PARAM 0x05)
+    uint32_t control_period_ms;   // control tick period (PARAM 0x06)
+    uint32_t stale_limit_ms;      // age gate (PARAM 0x07)
+    uint32_t loss_timeout_ms;     // TRACKING -> LOSS timeout (PARAM 0x08)
+    float    gimbal_k_mrad_s;     // mrad/s per normalized unit, from T1 (PARAM 0x09, informational)
+
     // PID running state values
     float    track_i_pan;
     float    track_i_tilt;
@@ -195,6 +205,31 @@ typedef struct {
 } app_ctx_t;
 
 void app_ctx_init(app_ctx_t *ctx);
+
+// Non-volatile parameter block (report section 10.2). Persisted in EEPROM only on
+// an explicit PKT_PARAM_SAVE (never on PARAM_SET -- EEPROM endurance ~1e5/row).
+// Layout is validated on load by magic, version, len, and crc16; any failure
+// falls back to compile-time defaults and raises SEV_WARN.
+#define NV_PARAMS_MAGIC    0x594C4648u  /* 'HFLY' little-endian */
+#define NV_PARAMS_VERSION  1u
+typedef struct {
+    uint32_t magic;        // NV_PARAMS_MAGIC
+    uint16_t version;      // NV_PARAMS_VERSION
+    uint16_t len;          // sizeof(nv_params_t) -- cheap forward-compat check
+    float    track_kp, track_ki, track_kd, track_rate_max;
+    float    i_gate_mrad;
+    float    origin_pan_deg, origin_tilt_deg;
+    uint8_t  origin_set;
+    uint8_t  _pad[3];
+    uint16_t crc16;        // CRC-16-CCITT over every byte above (through _pad)
+} nv_params_t;
+
+// Load persisted params into ctx (call after app_ctx_init, before AUTO). Returns
+// 1 if a valid block was applied, 0 if defaults were kept (caller raises SEV_WARN).
+uint8_t app_params_load(app_ctx_t *ctx);
+// Persist the current ctx params to EEPROM, read back, and verify. Returns 1 on
+// verified success. Call only from the PKT_PARAM_SAVE handler.
+uint8_t app_params_save(const app_ctx_t *ctx);
 
 // Manual control macros
 #define DEG_TO_UNIT(d)   ((float)(d) / 180.0f)

@@ -71,9 +71,15 @@ extern "C" {
 #define PSOC_EEPROM_SLOT_JOY_SENSE  (0x02u)  /* uint8 sense     row 1 */
 #define PSOC_EEPROM_ROW_JOY_SENSE   (1u)
 
+/* nv_params_t (gains + origin) is larger than one 14-byte slot row, so it uses a
+ * contiguous multi-row blob (no per-row magic/len framing — nv_params_t carries
+ * its own magic + crc16). Reserve rows 2..4 (48 bytes). */
+#define PSOC_EEPROM_ROW_NV_PARAMS   (2u)
+#define PSOC_EEPROM_NV_PARAMS_ROWS  (3u)
+
 /* Add more slots:
  * #define PSOC_EEPROM_SLOT_MY_CFG  (0x03u)
- * #define PSOC_EEPROM_ROW_MY_CFG   (2u)
+ * #define PSOC_EEPROM_ROW_MY_CFG   (5u)
  */
 
 /* ============================================================
@@ -94,6 +100,15 @@ uint8 psoc_eeprom_write(uint8 slot_id, const void *data, uint8 len);
  * len must match the size used when writing.
  * Returns 1 on success, 0 if slot blank, corrupt, or size mismatch. */
 uint8 psoc_eeprom_read(uint8 slot_id, void *out, uint8 len);
+
+/* Write a contiguous blob spanning n_rows consecutive rows starting at base_row.
+ * len must be <= n_rows * PSOC_EEPROM_ROW_SIZE. Unused trailing bytes are zeroed.
+ * No per-row framing is added; the caller's payload owns its own integrity check.
+ * Returns 1 if every row wrote successfully, else 0. */
+uint8 psoc_eeprom_write_blob(uint8 base_row, uint8 n_rows, const void *data, uint16 len);
+
+/* Read len bytes of a contiguous blob starting at base_row (direct EE memory). */
+uint8 psoc_eeprom_read_blob(uint8 base_row, void *out, uint16 len);
 
 /* Erase a single slot by overwriting its row with zeros. */
 void psoc_eeprom_erase_slot(uint8 slot_id);

@@ -129,7 +129,7 @@ void app_auto_tick(app_ctx_t *ctx)
         uint32_t last_c = sbc_last_rx_ms(STREAM_COARSE);
         if (last_c != 0u &&                  // == No packets ever
             last_c > ctx->state_entry_ms &&  // == At least one centroid then loss.
-            (g_tick_ms - last_c) >= TRACKING_LOSS_TIMEOUT_MS) {
+            (g_tick_ms - last_c) >= ctx->loss_timeout_ms) {
             UART_DEBUG_PutString("[AUTO_TRACKING] centroid lost -> AUTO_LOSS\r\n");
             app_transition(ctx, AUTO_LOSS);
             return;
@@ -466,7 +466,7 @@ void entry_auto_tracking(app_ctx_t *ctx)
     ctx->track_tilt_cmd = 0.0f;
     ctx->track_de_pan   = 0.0f;
     ctx->track_de_tilt  = 0.0f;
-    ctx->track_dt       = CONTROL_DT_S;  // constant tick dt (P and I)
+    ctx->track_dt       = (float)ctx->control_period_ms * 1e-3f;  // constant tick dt (P and I)
     ctx->track_d_valid  = 0u;            // first tick contributes no derivative
     UART_DEBUG_PutString("\r\n[AUTO_TRACKING] closed-loop  e=exit\r\n> ");
 }
@@ -487,7 +487,8 @@ uint8_t key_auto_tracking(app_ctx_t *ctx, char k)
 // dt, gains.
 // Returns normalized rate command clamped to rmax.
 static float track_axis(float e, float de, float *i,
-                        float dt, float rmax, float kp, float ki, float kd)
+                        float dt, float rmax, float kp, float ki, float kd,
+                        float i_gate)
 {
     // TODO: For long range we should clap error so a large error will not fling the gimbal
     // and lose beacon (deffered until we can test). e = CLAMP(e, -E_MAX, E_MAX)
@@ -498,7 +499,7 @@ static float track_axis(float e, float de, float *i,
     // Only wind up integrator when:
     // A) We are not commanding max rate,
     // B) We are within the acquisition gate where we want to fight steady state error.
-    if (fabsf(omega_raw) < rmax && fabsf(e) < TRACK_I_GATE_MRAD)
+    if (fabsf(omega_raw) < rmax && fabsf(e) < i_gate)
         *i += e * dt;
 
     // Bound integrator so it cannot saturate output alone.
@@ -520,6 +521,7 @@ static void tracking_pid_step(app_ctx_t *ctx)
     float kp   = ctx->track_kp;
     float ki   = ctx->track_ki;
     float kd   = ctx->track_kd;
+    float igate = ctx->track_i_gate_mrad;
 
     // Coarse centroid wire LSB is 0.01 mrad (CENTROID_C_LSB_MRAD). The tracking
     // loop consumes the coarse stream; the fine stream (CENTROID_F_LSB_MRAD)
@@ -528,9 +530,9 @@ static void tracking_pid_step(app_ctx_t *ctx)
     float e_tilt = (float)ctx->track_cy_last * CENTROID_C_LSB_MRAD;
 
     ctx->track_pan_cmd  =  track_axis(e_pan,  ctx->track_de_pan,
-                                      &ctx->track_i_pan,  dt, rmax, kp, ki, kd);
+                                      &ctx->track_i_pan,  dt, rmax, kp, ki, kd, igate);
     ctx->track_tilt_cmd = -track_axis(e_tilt, ctx->track_de_tilt,
-                                      &ctx->track_i_tilt, dt, rmax, kp, ki, kd);
+                                      &ctx->track_i_tilt, dt, rmax, kp, ki, kd, igate);
     // +cy = up
     // +cx = right
 }
@@ -560,7 +562,7 @@ void app_control_tick(app_ctx_t *ctx)
     uint32_t age = g_tick_ms - rx_ms;   // computed outside the critical section
 
     // --- stale / safe zones: freeze integrator, invalidate D ---
-    if (age > STALE_LIMIT_MS) {
+    if (age > ctx->stale_limit_ms) {
         ctx->track_stale_ticks++;
         ctx->track_d_valid = 0u;
         ctx->track_de_pan  = 0.0f;
@@ -602,7 +604,7 @@ void app_control_tick(app_ctx_t *ctx)
     }
     // else duplicate sample (rx_ms unchanged): HOLD previous track_de_* (no new info).
 
-    ctx->track_dt = CONTROL_DT_S;   // P and I use the constant tick dt
+    ctx->track_dt = (float)ctx->control_period_ms * 1e-3f;  // constant tick dt for P and I
     tracking_pid_step(ctx);
 }
 

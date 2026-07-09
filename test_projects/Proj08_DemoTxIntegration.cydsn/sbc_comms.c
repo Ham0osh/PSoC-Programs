@@ -108,6 +108,7 @@ static volatile uint8_t     s_set_origin_fresh  = 0u;
 static payload_param_get_t s_param_get;
 static volatile uint8_t s_param_get_fresh       = 0u;
 static volatile uint8_t s_fatal_clear_fresh     = 0u;
+static volatile uint8_t s_param_save_fresh      = 0u;
 
 void sbc_init(void)
 {
@@ -134,6 +135,7 @@ void sbc_init(void)
     s_set_origin_fresh = 0u;
     s_param_get_fresh   = 0u;
     s_fatal_clear_fresh = 0u;
+    s_param_save_fresh  = 0u;
 }
 
 static void decode_centroid(uint8_t stream, const uint8_t *p)
@@ -276,6 +278,11 @@ void sbc_on_rx_byte(uint8_t b)
                     case PKT_FATAL_CLEAR:
                         if (s_len == SBC_FATAL_CLEAR_LEN) {
                             s_fatal_clear_fresh = 1u;
+                        }
+                        break;
+                    case PKT_PARAM_SAVE:
+                        if (s_len == SBC_PARAM_SAVE_LEN) {
+                            s_param_save_fresh = 1u;
                         }
                         break;
                     default:
@@ -491,6 +498,19 @@ uint8_t sbc_get_fatal_clear(void)
     if (s_fatal_clear_fresh)
     {
         s_fatal_clear_fresh = 0u;
+        got = 1u;
+    }
+    CyExitCriticalSection(ist);
+    return got;
+}
+
+uint8_t sbc_get_param_save(void)
+{
+    uint8_t got = 0u;
+    uint8_t ist = CyEnterCriticalSection();
+    if (s_param_save_fresh)
+    {
+        s_param_save_fresh = 0u;
         got = 1u;
     }
     CyExitCriticalSection(ist);
