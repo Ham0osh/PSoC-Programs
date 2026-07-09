@@ -491,10 +491,6 @@ uint8_t key_auto_tracking(app_ctx_t *ctx, char k)
 static float track_axis(float e, float de, float *i,
                         float dt, float rmax, float kp, float ki, float kd)
 {
-    // Deadband: Close enough to stop fighting but smaller than stick-slid (approx 400urad).
-    if (fabsf(e) < TRACK_DEADBAND_MRAD)
-        return 0.0f;  // Zero command to avoid integrator wind up.
-
     // TODO: For long range we should clap error so a large error will not fling the gimbal
     // and lose beacon (deffered until we can test). e = CLAMP(e, -E_MAX, E_MAX)
 
