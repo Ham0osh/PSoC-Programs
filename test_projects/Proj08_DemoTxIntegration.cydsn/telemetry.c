@@ -92,6 +92,7 @@ void telemetry_collect_link(const app_ctx_t *ctx, telem_link_t *out)
     memset(out, 0, sizeof *out);
     out->t_ms                = g_tick_ms;
     out->crc_fail            = sbc_crc_errors();
+    out->ver_err             = sbc_version_errors();
     out->uart_err            = sbc_uart_errors();
     out->unknown_magic       = sbc_unknown_magic();
     out->rx_pkt_count        = sbc_rx_pkt_count();
@@ -208,7 +209,7 @@ void telemetry_note_ctrl_tx(void)
 
 // Packet encoders on the SBC wire
 #define TELEM_HOT_LEN   26u
-#define TELEM_LINK_LEN  22u
+#define TELEM_LINK_LEN  24u
 #define TELEM_POWER_LEN 14u
 #define TELEM_ENV_LEN   10u
 #define TELEM_GPS_LEN   28u
@@ -242,6 +243,7 @@ static uint8_t encode_link(const telem_link_t *l, uint8_t *buf)
     uint8_t *p = buf;
     memcpy(p, &l->t_ms,                4); p += 4;
     memcpy(p, &l->crc_fail,            2); p += 2;
+    memcpy(p, &l->ver_err,             2); p += 2;
     memcpy(p, &l->uart_err,            2); p += 2;
     memcpy(p, &l->unknown_magic,       2); p += 2;
     memcpy(p, &l->rx_pkt_count,        4); p += 4;

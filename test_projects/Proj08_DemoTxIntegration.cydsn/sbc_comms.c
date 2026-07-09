@@ -67,10 +67,11 @@ static const uint8_t crc8_table[256] = {
 #define SBC_RX_MAX        64u
 
 // Packet parser section enum, initialized to magic byte
-// Expects: [MAGIC] [TYPE] [LEN] ... [PAYLOAD] ... [CRC]
-static enum { S_MAGIC, S_TYPE, S_LEN, S_PAYLOAD, S_CRC } sbc_rx_state = S_MAGIC;
+// Expects: [MAGIC] [VER] [TYPE] [LEN] ... [PAYLOAD] ... [CRC]
+static enum { S_MAGIC, S_VER, S_TYPE, S_LEN, S_PAYLOAD, S_CRC } sbc_rx_state = S_MAGIC;
 
 // Variables that packets are loaded into plus flag for "newer" write.
+static uint8_t              s_ver;   // Protocol version loaded into here
 static uint8_t              s_type;  // Type loaded into here
 static uint8_t              s_len;   // Length loaded into here
 static uint8_t              s_idx;
@@ -82,6 +83,7 @@ static uint32_t             s_last_rx_ms[STREAM_COUNTS];
 static uint16_t             s_last_centroid_dt_ms[STREAM_COUNTS];
 // Global telemetry for communications.
 static uint16_t s_crc_err             = 0u;  // inter-device communications.
+static uint16_t s_ver_err             = 0u;  // protocol-version mismatches
 static uint16_t s_uart_err            = 0u;
 static uint16_t s_unknown_magic       = 0u;
 static uint32_t s_rx_pkt_count        = 0u;
@@ -114,6 +116,7 @@ void sbc_init(void)
     s_idx          = 0u;
     s_fresh_bits   = 0u;
     s_crc_err      = 0u;
+    s_ver_err      = 0u;
     s_uart_err     = 0u;
     s_unknown_magic = 0u;
     s_rx_pkt_count = 0u;
@@ -163,9 +166,18 @@ void sbc_on_rx_byte(uint8_t b)
     switch (sbc_rx_state) {
         case S_MAGIC:
             if (b == SBC_MAGIC){
-                sbc_rx_state = S_TYPE;  // Move to type parsing
+                sbc_rx_state = S_VER;   // Move to version parsing
             } else {
                 s_unknown_magic++;  // Measure of noise
+            }
+            break;
+        case S_VER:
+            if (b == SBC_PROTO_VERSION) {
+                s_ver = b;               // Save version (folded into CRC)
+                sbc_rx_state = S_TYPE;   // Version ok -> parse type
+            } else {
+                s_ver_err++;             // Stale/foreign peer: fail loudly
+                sbc_rx_state = S_MAGIC;  // Do not attempt to decode
             }
             break;
         case S_TYPE:
@@ -190,9 +202,10 @@ void sbc_on_rx_byte(uint8_t b)
             }
             break;
         case S_CRC: {
-            // CRC over TYPE + LEN + PAYLOAD
+            // CRC over VER + TYPE + LEN + PAYLOAD
             // byte-wise XOR then CRC lookup.
-            uint8_t calc = crc8_table[s_type];  // On type
+            uint8_t calc = crc8_table[s_ver];   // On version
+            calc = crc8_table[calc ^ s_type];   // On type
             calc = crc8_table[calc ^ s_len];    // On length
             for (uint8_t i = 0u; i < s_len; i++)// Over payload
                 calc = crc8_table[calc ^ s_buf[i]];
@@ -344,6 +357,11 @@ uint16_t sbc_crc_errors(void)
     // CRC error getter
     return s_crc_err;
 }
+uint16_t sbc_version_errors(void)
+{
+    // Protocol-version mismatch getter
+    return s_ver_err;
+}
 uint16_t sbc_uart_errors(void)
 {
     // UART error getter
@@ -353,10 +371,12 @@ uint16_t sbc_uart_errors(void)
 void sbc_send_frame(uint8_t type, const uint8_t *payload, uint8_t len)
 {
     // Encoder to send a frame to the Pi
-    UART_SBC_PutChar(SBC_MAGIC);  // Magic byte
+    UART_SBC_PutChar(SBC_MAGIC);         // Magic byte
+    UART_SBC_PutChar(SBC_PROTO_VERSION); // Version byte
     UART_SBC_PutChar(type);      // Type byte
     UART_SBC_PutChar(len);       // Length byte
-    uint8_t crc = crc8_table[type];
+    uint8_t crc = crc8_table[SBC_PROTO_VERSION]; // CRC over VER + TYPE + LEN + PAYLOAD
+    crc = crc8_table[crc ^ type];
     crc = crc8_table[crc ^ len];// Start CRC
     for (uint8_t i = 0u; i < len; i++) {
         UART_SBC_PutChar(payload[i]);  // Put payload and compute CRC

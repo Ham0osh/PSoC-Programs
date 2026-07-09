@@ -51,6 +51,7 @@ typedef struct {
 typedef struct {
     uint32_t t_ms;
     uint16_t crc_fail;
+    uint16_t ver_err;               // SBC_PROTO_VERSION mismatches (stale/foreign peer)
     uint16_t uart_err;
     uint16_t unknown_magic;
     uint32_t rx_pkt_count;
@@ -58,7 +59,7 @@ typedef struct {
     uint16_t movi_telem_age_ms;     // ms since last valid MoVI telemetry, clamped 65535
     uint16_t movi_invalid_count;    // cumulative invalid/stale reads (loop-rate scaled)
     uint16_t movi_ctrl_tx;          // cumulative control packets sent to MoVI
-} telem_link_t;   // wire: 22 B (was 16)
+} telem_link_t;   // wire: 24 B (was 22)
 
 // Power telemetry from all relevant ATTRs for validation
 // TODO: Validate and trim

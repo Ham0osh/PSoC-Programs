@@ -32,6 +32,12 @@
 
 #define SBC_MAGIC   0xAB  // Pi <-> PSoC both; signals packet start
 
+// Wire protocol version. Frame is [MAGIC][VER][TYPE][LEN][PAYLOAD...][CRC8].
+// The CRC covers VER+TYPE+LEN+PAYLOAD. A peer sending a different version is
+// rejected on the VER byte before any decode, and s_ver_err is incremented.
+// Bump this on any breaking wire change so a stale peer fails loudly.
+#define SBC_PROTO_VERSION  2u
+
 // Control
 #define PKT_CENTROID_C  0x01u  // Pi   -> PSoC Coarse
 #define PKT_CENTROID_F  0x02u  // Pi   -> PSoC Fine
@@ -142,6 +148,7 @@ void     sbc_on_uart_err_flags(uint8_t flags);  // fed by isr_rx_sbc_Handler
 uint8_t  sbc_get_centroid(uint8_t stream, payload_centroid_t *out);  // 1 if a new frame arrived
 uint32_t sbc_last_rx_ms(uint8_t stream);
 uint16_t sbc_crc_errors(void);
+uint16_t sbc_version_errors(void);
 uint16_t sbc_uart_errors(void);
 uint16_t sbc_unknown_magic(void);
 uint32_t sbc_rx_pkt_count(void);
