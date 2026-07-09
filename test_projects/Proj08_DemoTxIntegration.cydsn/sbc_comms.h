@@ -152,7 +152,12 @@ typedef struct {
 void     sbc_init(void);
 void     sbc_on_rx_byte(uint8_t b);             // fed by isr_rx_sbc_Handler
 void     sbc_on_uart_err_flags(uint8_t flags);  // fed by isr_rx_sbc_Handler
-uint8_t  sbc_get_centroid(uint8_t stream, payload_centroid_t *out);  // 1 if a new frame arrived
+uint8_t  sbc_get_centroid(uint8_t stream, payload_centroid_t *out);  // 1 if a new frame arrived (consumes)
+// Non-destructive read for the fixed-rate control tick: copies the newest sample
+// and its arrival timestamp under one critical section WITHOUT clearing the fresh
+// bit. Returns 1 iff a sample has ever arrived on this stream. The caller gates
+// on sample age, not on freshness. See report section 5.2.
+uint8_t  sbc_peek_centroid(uint8_t stream, payload_centroid_t *out, uint32_t *rx_ms);
 uint32_t sbc_last_rx_ms(uint8_t stream);
 uint16_t sbc_crc_errors(void);
 uint16_t sbc_version_errors(void);

@@ -25,7 +25,9 @@
 #include "hamfly_core_gimbal.h"     // For hamfly_gimbal_t 
 
 // Timing constants
-#define CONTROL_PERIOD_MS       100u   // Must be faster than 5 Hz else gimble times out.
+#define CONTROL_PERIOD_MS       50u    // Fixed control-tick period. 20 Hz. Halves ZOH lag
+                                       // vs the old 100 ms; RATE heartbeat only needs <500 ms.
+#define CONTROL_DT_S            (CONTROL_PERIOD_MS * 1e-3f)  // constant PID dt for P and I (0.05 s)
 #define DIAG_PERIOD_MS          5000u  // 0.2 Hz diagnostic print
 #define QUERY_TIMEOUT_MS        2000u  // max wait for attr response in QUERY
 #define AUTO_HOLD_TO_SPIRAL_MS    10000u  // AUTO_HOLD -> SPIRAL if no centroid
@@ -147,9 +149,18 @@ typedef struct {
     float    track_pan_cmd;   // Cached command
     float    track_tilt_cmd;
     // Differential errors
-    float    track_de_pan;    // d(error)/dt, mrad/s
+    float    track_de_pan;    // d(error)/dt, mrad/s (per-SAMPLE quantity, sensor clock)
     float    track_de_tilt;
-    float    track_dt;
+    float    track_dt;        // constant PID dt for P and I (= CONTROL_DT_S)
+
+    // Derivative-on-measurement state. de uses the sensor clock (rx_ms deltas)
+    // and holds across duplicate samples; P and I use the constant tick dt.
+    float    track_e_prev_pan;   // last differentiated error, mrad
+    float    track_e_prev_tilt;
+    uint32_t track_rx_ms_prev;   // rx_ms of the sample D last differentiated
+    uint8_t  track_d_valid;      // 0 => emit de = 0 this tick (first tick / after a gap)
+    uint32_t loss_entry_ms;      // AUTO_LOSS entry time, for the TRACK_I_KEEP_MS dwell test
+    uint16_t track_stale_ticks;  // diag: control ticks that failed the age gate
 
     int16_t  track_cx_last;
     int16_t  track_cy_last;
@@ -204,8 +215,15 @@ void app_ctx_init(app_ctx_t *ctx);
 
 // Gate for integrator: Only accumulate integration error when err is small
 // enough that we are in the linear regime and dont wind-up duing acq.
-// TODO: expose later if we want user control. 
+// TODO: expose later if we want user control.
 #define TRACK_I_GATE_MRAD     2.5f
+
+// Fixed-rate control-tick age gate (report section 5.2, commit-4 rules).
+// Three zones by centroid sample age: fresh -> run PID; stale -> hold + freeze
+// integrator; safe -> command zero rate. Sample age is a logged observable.
+#define STALE_LIMIT_MS   290u    // 2.5 x 116 ms (today's 8.6 Hz stream). -> 125u at 20 fps.
+#define HOLD_ZERO_MS     500u    // beyond this staleness, command zero (matches QX DEFER timeout)
+#define TRACK_I_KEEP_MS  10000u  // preserve integrator across an AUTO_LOSS shorter than this
 
 // Todo: Update with relevant params for pointing when in Vancouver and in Waterloo.
 // Todo: Think about letting the GPS hand off early as long as speed is low enough, and centroids coming.

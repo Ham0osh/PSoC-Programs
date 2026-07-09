@@ -242,10 +242,18 @@ int main(void)
         app_telem_tick(&ctx);  // Telemetry getting and scheduling
         app_sbc_tick(&ctx);  // SBC communications processing
         
-        // At 'CONTROL_PERIOD_MS' build and send control packet
-        // app_build_control handles the state of the state machine
+        // Fixed-rate control tick. This single gate is THE control clock: the
+        // PID runs here (inside app_control_tick), not per-centroid, so dt is a
+        // compile-time constant and the loop is LTI (report section 5.2).
+        // Reschedule by accumulating the period (+=), NOT '= now': '= now' makes
+        // the true period 50 ms + this pass's superloop latency while the integral
+        // assumes exactly 50 ms -> systematic under-integration. Resync only after
+        // a long stall so we never chase a large backlog of missed ticks.
         if ((now - ctx.last_tx_ms) >= CONTROL_PERIOD_MS) {
-            ctx.last_tx_ms = now;
+            ctx.last_tx_ms += CONTROL_PERIOD_MS;
+            if ((now - ctx.last_tx_ms) > 2u * CONTROL_PERIOD_MS)
+                ctx.last_tx_ms = now;                 // resync after a long stall
+            app_control_tick(&ctx);   // peek -> age gate -> PID (AUTO_TRACKING only)
             app_build_control(&ctx, &ctl);
             hamfly_send_control(&g_movi, &ctl);
             telemetry_note_ctrl_tx();  // Monitors Movi comms freshness.

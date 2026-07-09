@@ -320,6 +320,27 @@ uint8_t sbc_get_centroid(uint8_t stream, payload_centroid_t *out)
     return got;  // Caller is told they got a new centroid!
 }
 
+uint8_t sbc_peek_centroid(uint8_t stream, payload_centroid_t *out, uint32_t *rx_ms)
+{
+    // Non-destructive read for the fixed-rate control tick. The struct copy and
+    // the rx_ms copy MUST happen under one critical section: pairing them is what
+    // stops a stale sample (packet N's struct with packet N+1's timestamp) from
+    // looking fresh if the ISR fires between the two reads. The fresh bit is the
+    // edge token owned by the consuming readers (AUTO_HOLD/AUTO_LOSS) and is left
+    // untouched here. "Have data" == this stream has ever received a frame.
+    if (stream >= STREAM_COUNTS) return 0u;
+    uint8_t got = 0u;
+    uint8_t ist = CyEnterCriticalSection();
+    if (s_last_rx_ms[stream] != 0u) {
+        *out   = s_centroid[stream];
+        *rx_ms = s_last_rx_ms[stream];
+        got = 1u;
+    }
+    CyExitCriticalSection(ist);
+    // Caller computes age AFTER this returns; the few-us skew only enlarges age.
+    return got;
+}
+
 void sbc_discard_centroid(uint8_t stream)
 {
     // Discard centroid packets during slew process to avoid jumoy snaps on exit.

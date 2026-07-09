@@ -118,51 +118,37 @@ void app_auto_tick(app_ctx_t *ctx)
     }
 
     // AUTO_TRACKING
+    // The controller now runs in app_control_tick() at the fixed CONTROL_PERIOD_MS
+    // rate (peek + age gate). This tick no longer consumes centroids or computes
+    // dt/de; it only watches for loss and emits a throttled diagnostic. The old
+    // per-centroid 128-byte snprintf/PutString (~11 ms blocking at 115200) is
+    // deleted: it was the largest contributor to superloop latency in the control
+    // path (report section 5.1, commit-4 rules A3).
     if (ctx->state == AUTO_TRACKING) {
-        uint8_t got_coarse = 0u;
-        static const char *tag[STREAM_COUNTS] = { "C", "F" };
-        for (uint8_t s = 0u; s < STREAM_COUNTS; s++) {
-            payload_centroid_t c;
-            if (!sbc_get_centroid(s, &c)) continue; // No centroids
-            if (s == STREAM_COARSE) {               // Read corase centroid
-                // Save previous TODO: Why not use cx0 and cy0?
-                int16_t cx_prev = ctx->track_cx_last;
-                int16_t cy_prev = ctx->track_cy_last;
-
-                ctx->track_cx_last  = c.cx;
-                ctx->track_cy_last  = c.cy;
-                got_coarse = 1u;
-
-                // Compute time-domain differentials
-                uint16_t dt_ms = sbc_last_centroid_dt_ms(STREAM_COARSE);
-                if (dt_ms == 0u || dt_ms > 1000u) dt_ms = 33u;  // sane fallback
-                ctx->track_dt      = (float)dt_ms * 0.001f;
-                ctx->track_de_pan  = ((float)c.cx - (float)cx_prev) * CENTROID_C_LSB_MRAD / ctx->track_dt;
-                ctx->track_de_tilt = ((float)c.cy - (float)cy_prev) * CENTROID_C_LSB_MRAD / ctx->track_dt;
-
-                // Hand off to the controller.
-                tracking_pid_step(ctx);
-                
-            }
-            // Serial debug
-            char b[128];
-            snprintf(b, sizeof b,
-                     "[SBC:%s] cx=%d cy=%d dt=%u rx=%lu crcErr=%u uartErr=%u\r\n",
-                     tag[s], c.cx, c.cy,
-                     sbc_last_centroid_dt_ms(s),
-                     (unsigned long)sbc_rx_pkt_count(),
-                     sbc_crc_errors(), sbc_uart_errors());
-            UART_DEBUG_PutString(b);
-        }
-        (void)got_coarse;
-
         // Loss check: no coarse centroid for TRACKING_LOSS_TIMEOUT_MS -> AUTO_LOSS
         uint32_t last_c = sbc_last_rx_ms(STREAM_COARSE);
         if (last_c != 0u &&                  // == No packets ever
-            last_c > ctx->state_entry_ms &&  // == At least one centroidand loss.
+            last_c > ctx->state_entry_ms &&  // == At least one centroid then loss.
             (g_tick_ms - last_c) >= TRACKING_LOSS_TIMEOUT_MS) {
             UART_DEBUG_PutString("[AUTO_TRACKING] centroid lost -> AUTO_LOSS\r\n");
             app_transition(ctx, AUTO_LOSS);
+            return;
+        }
+
+        // Throttled tracking summary. schema=2 marks that field meanings changed
+        // this commit: dt is now the constant tick period, de is per-tick, and
+        // sample age is an explicit logged observable.
+        static uint32_t last_trk_diag_ms = 0u;
+        if (g_tick_ms - last_trk_diag_ms >= DIAG_PERIOD_MS) {
+            last_trk_diag_ms = g_tick_ms;
+            uint32_t age = (last_c != 0u) ? (g_tick_ms - last_c) : 0xFFFFFFFFu;
+            char b[96];
+            snprintf(b, sizeof b,
+                     "[TRK schema=2] cx=%d cy=%d age=%lums stale=%u crcErr=%u uartErr=%u\r\n",
+                     ctx->track_cx_last, ctx->track_cy_last,
+                     (unsigned long)age, ctx->track_stale_ticks,
+                     sbc_crc_errors(), sbc_uart_errors());
+            UART_DEBUG_PutString(b);
         }
         return;
     }
@@ -258,6 +244,10 @@ void entry_auto_hold(app_ctx_t *ctx)
 {
     // Start timer for how long we are in hold
     ctx->auto_hold_entry_ms = g_tick_ms;
+    // Re-arm the coarse edge token. Tracking peeks without consuming, so the
+    // fresh bit may still be set from a pre-hold frame; without this discard,
+    // AUTO_HOLD would instantly "see" a stale centroid and jump to AUTO_TRACKING.
+    sbc_discard_centroid(STREAM_COARSE);
     UART_DEBUG_PutString("\r\n[AUTO_HOLD] holding, watching for centroids\r\n> ");
 }
 
@@ -463,13 +453,21 @@ void entry_auto_tracking(app_ctx_t *ctx)
     // Clear any old values for clean handover.
     ctx->track_cx_last = 0;  // Clear last centroid value
     ctx->track_cy_last = 0;
-    ctx->track_i_pan    = 0.0f;  // Reset integrator
-    ctx->track_i_tilt   = 0.0f;
+    // Preserve the integrator across a SHORT AUTO_LOSS: it holds a disturbance-bias
+    // estimate whose correlation time (~32 s) far exceeds a brief dropout, so
+    // re-applying it shortens settle. Otherwise start clean. Zeroing dominates
+    // today because Ki = 0, so this branch is runtime-untestable until Ki > 0.
+    if (!(ctx->prev_leaf == AUTO_LOSS &&
+          (g_tick_ms - ctx->loss_entry_ms) < TRACK_I_KEEP_MS)) {
+        ctx->track_i_pan    = 0.0f;  // Reset integrator
+        ctx->track_i_tilt   = 0.0f;
+    }
     ctx->track_pan_cmd  = 0.0f;
     ctx->track_tilt_cmd = 0.0f;
     ctx->track_de_pan   = 0.0f;
     ctx->track_de_tilt  = 0.0f;
-    ctx->track_dt       = 0.0f;
+    ctx->track_dt       = CONTROL_DT_S;  // constant tick dt (P and I)
+    ctx->track_d_valid  = 0u;            // first tick contributes no derivative
     UART_DEBUG_PutString("\r\n[AUTO_TRACKING] closed-loop  e=exit\r\n> ");
 }
 
@@ -537,6 +535,77 @@ static void tracking_pid_step(app_ctx_t *ctx)
     // +cx = right
 }
 
+// Fixed-rate control tick. Called once per CONTROL_PERIOD_MS from main's TX gate,
+// immediately before app_build_control(). Only AUTO_TRACKING closes the loop; all
+// other states publish through their own build_* and need no controller work here.
+//
+// Non-destructive peek + three-zone age gate (commit-4 rules A1/A2, report 5.2):
+//   age <= STALE_LIMIT_MS : fresh -> run PID, integrate, update D
+//   STALE < age <= HOLD_ZERO_MS : hold last command, FREEZE integrator, d_valid=0
+//   age > HOLD_ZERO_MS    : command zero rate, FREEZE integrator, d_valid=0
+// P and I use the CONSTANT tick dt (CONTROL_DT_S). D is a per-sample quantity in
+// the sensor clock: recomputed only when a genuinely new sample arrives (rx_ms
+// changes), held across duplicate samples, and zeroed across any gap.
+void app_control_tick(app_ctx_t *ctx)
+{
+    if (ctx->state != AUTO_TRACKING) return;
+
+    payload_centroid_t c;
+    uint32_t rx_ms = 0u;
+    if (!sbc_peek_centroid(STREAM_COARSE, &c, &rx_ms)) {
+        ctx->track_d_valid = 0u;   // no sample ever: emit no derivative
+        return;                    // hold command (0 from entry); do not integrate
+    }
+
+    uint32_t age = g_tick_ms - rx_ms;   // computed outside the critical section
+
+    // --- stale / safe zones: freeze integrator, invalidate D ---
+    if (age > STALE_LIMIT_MS) {
+        ctx->track_stale_ticks++;
+        ctx->track_d_valid = 0u;
+        ctx->track_de_pan  = 0.0f;
+        ctx->track_de_tilt = 0.0f;
+        if (age > HOLD_ZERO_MS) {
+            ctx->track_pan_cmd  = 0.0f;   // stop commanding open-loop motion
+            ctx->track_tilt_cmd = 0.0f;
+        }
+        // else: leave track_*_cmd unchanged -> hold last command
+        return;
+    }
+
+    // --- fresh zone: latch centroid, compute D in the sensor clock ---
+    ctx->track_cx_last = c.cx;
+    ctx->track_cy_last = c.cy;
+
+    float e_pan  = (float)c.cx * CENTROID_C_LSB_MRAD;
+    float e_tilt = (float)c.cy * CENTROID_C_LSB_MRAD;
+
+    if (!ctx->track_d_valid) {
+        // First fresh tick after entry or a gap: seed history, D contributes 0.
+        ctx->track_de_pan  = 0.0f;
+        ctx->track_de_tilt = 0.0f;
+        ctx->track_e_prev_pan  = e_pan;
+        ctx->track_e_prev_tilt = e_tilt;
+        ctx->track_rx_ms_prev  = rx_ms;
+        ctx->track_d_valid     = 1u;
+    } else if (rx_ms != ctx->track_rx_ms_prev) {
+        // Genuinely new sample: derivative-on-measurement in the sensor clock.
+        // Setpoint is 0 (centroid IS the error), so d-on-measurement = -de/dt.
+        float dt_d = (float)(rx_ms - ctx->track_rx_ms_prev) * 1e-3f;
+        if (dt_d > 0.0f) {
+            ctx->track_de_pan  = -(e_pan  - ctx->track_e_prev_pan)  / dt_d;
+            ctx->track_de_tilt = -(e_tilt - ctx->track_e_prev_tilt) / dt_d;
+        }
+        ctx->track_e_prev_pan  = e_pan;
+        ctx->track_e_prev_tilt = e_tilt;
+        ctx->track_rx_ms_prev  = rx_ms;
+    }
+    // else duplicate sample (rx_ms unchanged): HOLD previous track_de_* (no new info).
+
+    ctx->track_dt = CONTROL_DT_S;   // P and I use the constant tick dt
+    tracking_pid_step(ctx);
+}
+
 void build_auto_tracking(const app_ctx_t *ctx, hamfly_control_t *out)
 {
     // PID is computed inside app_auto_tick on each centroid; publish only.
@@ -554,8 +623,13 @@ void build_auto_tracking(const app_ctx_t *ctx, hamfly_control_t *out)
 void entry_auto_loss(app_ctx_t *ctx)
 {
     // TODO: Loss should hold and wait. If packets re-commence go back to tracking,
-    // TODO: Let user trigger spiral search, GPS re-acq, or exit to  tracking_pid_stepSTBY later.
-    (void)ctx;
+    // TODO: Let user trigger spiral search, GPS re-acq, or exit to STBY later.
+    ctx->loss_entry_ms = g_tick_ms;   // for the TRACK_I_KEEP_MS dwell test on return
+    // Discard the stale pre-loss centroid: tracking now peeks (never consumes),
+    // so the fresh bit is still set from the last frame before the outage. Without
+    // this, AUTO_LOSS's first sbc_get_centroid() would return that stale sample and
+    // bounce straight back to AUTO_TRACKING. The consumer re-arms its own token.
+    sbc_discard_centroid(STREAM_COARSE);
     UART_DEBUG_PutString("\r\n[AUTO_LOSS] centroid lost, holding. "
                          "Waiting for centroid return or user input.\r\n> ");
 }

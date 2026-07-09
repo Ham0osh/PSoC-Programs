@@ -29,6 +29,7 @@
 // State machine functions
 void        app_start(app_ctx_t *ctx);
 uint8_t     app_dispatch_key(app_ctx_t *ctx, char key);
+void        app_control_tick(app_ctx_t *ctx);   // fixed-rate PID; call before app_build_control
 void        app_build_control(const app_ctx_t *ctx, hamfly_control_t *out);
 void        app_raise_error(app_ctx_t *ctx, err_sev_t sev, const char *msg);
 const char *app_state_name(state_t s);
