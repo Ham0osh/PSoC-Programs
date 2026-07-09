@@ -497,10 +497,10 @@ uint8_t sbc_get_fatal_clear(void)
     return got;
 }
 
-void sbc_send_cmd_ack(uint8_t cmd_type, uint8_t result)
+void sbc_send_ack(uint8_t in_reply_to, uint8_t result, uint8_t detail)
 {
-    uint8_t payload[2] = { cmd_type, result };
-    sbc_send_frame(PKT_CMD_ACK, payload, sizeof payload);
+    uint8_t payload[SBC_ACK_LEN] = { in_reply_to, result, detail };
+    sbc_send_frame(PKT_ACK, payload, sizeof payload);
 }
 
 void sbc_send_param_value(uint8_t id, float value)
@@ -521,12 +521,6 @@ uint8_t sbc_get_set_origin(void)
     }
     CyExitCriticalSection(ist);
     return got;
-}
-
-void sbc_send_state_ack(uint8_t actual_state, uint8_t result)
-{
-    uint8_t payload[2] = { actual_state, result };
-    sbc_send_frame(PKT_STATE_ACK, payload, sizeof payload);
 }
 
 /* [] END OF FILE */

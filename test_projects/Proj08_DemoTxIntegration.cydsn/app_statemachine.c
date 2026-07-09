@@ -554,7 +554,7 @@ void app_sbc_tick(app_ctx_t *ctx)
         ctx->gps_target_alt_mm  = tgt.alt_mm;
         ctx->gps_target_set     = 1u;
         ctx->gps_new_target     = 1u;   // ACQ_GPS picks this up on next settle
-        sbc_send_cmd_ack(PKT_GPS_TARGET, CMD_ACK_OK);
+        sbc_send_ack(PKT_GPS_TARGET, ACK_OK, 0u);
     }
 
     // 2 -> Check for nudge (clamped to soft limits of the origin inside nudge_apply)
@@ -564,10 +564,10 @@ void app_sbc_tick(app_ctx_t *ctx)
             nudge_apply(ctx,
                         (float)nz.dpan_e4deg  * NUDGE_WIRE_LSB_DEG,
                         (float)nz.dtilt_e4deg * NUDGE_WIRE_LSB_DEG);
-            sbc_send_cmd_ack(PKT_NUDGE, CMD_ACK_OK);
+            sbc_send_ack(PKT_NUDGE, ACK_OK, 0u);
         } else {
             UART_DEBUG_PutString("[SBC] nudge ignored (not in MANU)\r\n");
-            sbc_send_cmd_ack(PKT_NUDGE, CMD_ACK_REJECTED);
+            sbc_send_ack(PKT_NUDGE, ACK_REJECTED, 0u);
         }
     }
 
@@ -588,17 +588,17 @@ void app_sbc_tick(app_ctx_t *ctx)
                      (double)ctx->rate_burst_tilt,
                      (unsigned)rt.duration_ms);
             UART_DEBUG_PutString(b);
-            sbc_send_cmd_ack(PKT_RATE_BURST, CMD_ACK_OK);
+            sbc_send_ack(PKT_RATE_BURST, ACK_OK, 0u);
         } else {
             UART_DEBUG_PutString("[SBC] rate burst ignored (not in MANU)\r\n");
-            sbc_send_cmd_ack(PKT_RATE_BURST, CMD_ACK_REJECTED);
+            sbc_send_ack(PKT_RATE_BURST, ACK_REJECTED, 0u);
         }
     }
 
     // 3 -> Parameter tuning
     payload_param_t pp;
     if (sbc_get_param(&pp)) {
-        uint8_t result = CMD_ACK_OK;
+        uint8_t result = ACK_OK;
         switch (pp.id) {
             case PARAM_TRACK_KP:
                 ctx->track_kp = pp.value;
@@ -647,18 +647,16 @@ void app_sbc_tick(app_ctx_t *ctx)
                              (unsigned)pp.id);
                     UART_DEBUG_PutString(b);
                 }
-                result = CMD_ACK_INVALID;
+                result = ACK_INVALID;
                 break;
         }
-        sbc_send_cmd_ack(PKT_PARAM_SET, result);
+        sbc_send_ack(PKT_PARAM_SET, result, pp.id);  // detail = param id
     }
 
     // 4 -> Capture software origin from current telemetry
     if (sbc_get_set_origin()) {
         uint8_t ok = set_origin(ctx, 0u);  // same path as the '[' key
-        sbc_send_cmd_ack(PKT_SET_ORIGIN, ok 
-                         ? CMD_ACK_OK 
-                         : CMD_ACK_NO_TELEM);
+        sbc_send_ack(PKT_SET_ORIGIN, ok ? ACK_OK : ACK_NO_TELEM, 0u);
     }
     
     // 5 -> Clear FATAL latch
@@ -671,7 +669,7 @@ void app_sbc_tick(app_ctx_t *ctx)
             UART_DEBUG_PutString("\r\n[SBC] FATAL cleared.\r\n");
             app_transition(ctx, STBY_HOLD);
         }
-        sbc_send_cmd_ack(PKT_FATAL_CLEAR, CMD_ACK_OK);
+        sbc_send_ack(PKT_FATAL_CLEAR, ACK_OK, 0u);
     }
 
     // 6 -> Parameter GET
@@ -685,7 +683,7 @@ void app_sbc_tick(app_ctx_t *ctx)
             snprintf(b, sizeof b, "[SBC] GET unknown param id=%u\r\n",
                      (unsigned)pg.id);
             UART_DEBUG_PutString(b);
-            sbc_send_cmd_ack(PKT_PARAM_GET, CMD_ACK_INVALID);
+            sbc_send_ack(PKT_PARAM_GET, ACK_INVALID, pg.id);  // detail = requested id
         }
     }
     
@@ -697,13 +695,13 @@ void app_sbc_tick(app_ctx_t *ctx)
     // TODO: SBC needs a way to get out of error state too.
     if (ctx->fatal_latched)
     {
-        sbc_send_state_ack((uint8_t)ctx->state, STATE_ACK_REJECTED);
+        sbc_send_ack(PKT_STATE_REQ, ACK_REJECTED, (uint8_t)ctx->state);  // detail = actual state
         return;
     }
     // Validate state change request.
     if (!sbc_state_is_requestable(req.requested_state))
     {
-        sbc_send_state_ack((uint8_t)ctx->state, STATE_ACK_INVALID);
+        sbc_send_ack(PKT_STATE_REQ, ACK_INVALID, (uint8_t)ctx->state);  // detail = actual state
         char b[64];
         snprintf(b, sizeof b, "[SBC] invalid state req=%u\r\n",
                  (unsigned)req.requested_state);
@@ -719,6 +717,6 @@ void app_sbc_tick(app_ctx_t *ctx)
     // Trigger state change
     app_transition(ctx, target);
     // Acknowledge on success.
-    sbc_send_state_ack((uint8_t)ctx->state, STATE_ACK_OK);
+    sbc_send_ack(PKT_STATE_REQ, ACK_OK, (uint8_t)ctx->state);  // detail = actual state
 }
 /* [] END OF FILE */

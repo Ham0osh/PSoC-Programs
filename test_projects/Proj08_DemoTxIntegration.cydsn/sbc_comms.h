@@ -60,8 +60,7 @@
 #define PKT_TELEM_MAG   0x26u  // PSoC -> Pi
 #define PKT_PARAM_VALUE 0x34u  // PSoC -> Pi
     
-#define PKT_STATE_ACK   0x30u  // PSoC -> Pi
-#define PKT_CMD_ACK     0x31u  // PSoC -> Pi
+#define PKT_ACK         0x30u  // PSoC -> Pi (consolidated; replaces STATE_ACK/CMD_ACK). 0x31 free.
     
 // Incoming packet types from SBC
 typedef struct {
@@ -124,11 +123,12 @@ typedef struct {
 
 #define SBC_FATAL_CLEAR_LEN   0u
 
-#define SBC_CMD_ACK_LEN       2u
+#define SBC_ACK_LEN           3u
 typedef struct {
-    uint8_t cmd_type;
-    uint8_t result;
-} payload_cmd_ack_t;
+    uint8_t in_reply_to;    // the PKT_* type being acknowledged
+    uint8_t result;         // ACK_* code below
+    uint8_t detail;         // actual state_t for a STATE_REQ; param id for a PARAM_SET; else 0
+} payload_ack_t;
 
 #define SBC_PARAM_VALUE_LEN   5u
 typedef struct {
@@ -136,17 +136,13 @@ typedef struct {
     float value;
 } payload_param_value_t;
 
-// TODO: All of these acks can be consolidated now that they speak the same language.
-// Response codes for state change
-#define STATE_ACK_OK        0x00u  // transition accepted
-#define STATE_ACK_REJECTED  0x01u  // FATAL latch active
-#define STATE_ACK_INVALID   0x02u  // state value not a requestable leaf
-// Generic CMD_ACK result codes
-#define CMD_ACK_OK            0x00u
-#define CMD_ACK_REJECTED      0x01u  // state-disallowed (e.g. nudge in bad state)
-#define CMD_ACK_INVALID       0x02u  // unknown id or malformed payload
-#define CMD_ACK_NO_TELEM      0x03u  // operation needs telemetry it doesn't have
-#define CMD_ACK_FATAL_LATCHED 0x04u  // refused while ERROR_KILL / fatal latch active
+// Consolidated ACK result codes (one enum for state changes and commands: they
+// already shared OK/REJECTED/INVALID semantics). Carried in payload_ack_t.result.
+#define ACK_OK            0x00u  // accepted
+#define ACK_REJECTED      0x01u  // state-disallowed (bad state / FATAL latch active)
+#define ACK_INVALID       0x02u  // unknown id, malformed payload, or non-requestable state
+#define ACK_NO_TELEM      0x03u  // operation needs telemetry it doesn't have
+#define ACK_FATAL_LATCHED 0x04u  // refused while ERROR_KILL / fatal latch active
 
 
 void     sbc_init(void);
@@ -170,7 +166,9 @@ void     sbc_discard_centroid(uint8_t stream);
 
 uint8_t sbc_get_state_req (payload_state_req_t  *out);  // 1 if a new request arrived
 uint8_t sbc_get_gps_target(payload_gps_target_t *out);  // 1 if a new target arrived
-void    sbc_send_state_ack(uint8_t actual_state, uint8_t result);
+// Consolidated ACK: in_reply_to = PKT_* being acknowledged, result = ACK_*,
+// detail = actual state_t (STATE_REQ) / param id (PARAM_SET) / 0.
+void    sbc_send_ack(uint8_t in_reply_to, uint8_t result, uint8_t detail);
 
 uint8_t sbc_get_nudge     (payload_nudge_t *out);
 uint8_t sbc_get_param     (payload_param_t *out);
@@ -179,7 +177,6 @@ uint8_t sbc_get_rate_burst(payload_rate_burst_t *out);
 uint8_t sbc_get_set_origin(void);
 
 uint8_t sbc_get_fatal_clear(void);
-void    sbc_send_cmd_ack    (uint8_t cmd_type, uint8_t result);
 void    sbc_send_param_value(uint8_t id, float value);
 
 #endif /* SBC_COMMS_H */
