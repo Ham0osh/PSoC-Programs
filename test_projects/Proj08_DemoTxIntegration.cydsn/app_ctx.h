@@ -34,7 +34,15 @@
 #define TELEM_STABLE_MS         5000u  // Consecutive gimbal telemetry before leaving defer.
 
 // TEMP: Nudge constants
-#define NUDGE_WIRE_LSB_DEG  1e-4f   /* payload_nudge_t on-wire LSB: 1e-4 deg = 1.75 urad */
+// Smallest representable ABSOLUTE command step: one int16 LSB over +/-180 deg.
+// HamflyAPI encodes pan/tilt as int16 * 32767 of the DEG_TO_UNIT() (deg/180)
+// value, so nudge_apply() accumulating this into tgt_pan/tilt_deg produces
+// exactly one command LSB. Derived from HamflyAPI's encoder scale; if that
+// scale changes, this must move with it.
+#define ABS_CMD_LSB_DEG   (180.0f / 32767.0f)   /* 0.005493 deg = 95.9 urad */
+
+// payload_nudge_t on-wire LSB (SBC -> MCU nudge packet). Unrelated to ABS_CMD_LSB_DEG.
+#define NUDGE_WIRE_LSB_DEG  1e-4f   /* 1e-4 deg = 1.75 urad */
 #define NUDGE_FINE_DEG    0.5f
 #define NUDGE_COARSE_DEG  1.0f
 #define NUDGE_SETTLE_DEG  0.05f   /* "arrived" tolerance */

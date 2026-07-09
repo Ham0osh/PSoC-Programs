@@ -95,11 +95,11 @@ uint8_t key_manu_joystick(app_ctx_t *ctx, char k)
 {
     if (handle_nudge_key(ctx, k)) return 1;
     switch (k) {
-        // Numpad for lowest possible abs increment (one on-wire nudge LSB)
-        case '8': nudge_apply(ctx, 0,    +NUDGE_WIRE_LSB_DEG);  return 1;  // Numpad
-        case '2': nudge_apply(ctx, 0,    -NUDGE_WIRE_LSB_DEG);  return 1;  // Numpad
-        case '4': nudge_apply(ctx, -NUDGE_WIRE_LSB_DEG,    0);  return 1;  // Numpad
-        case '6': nudge_apply(ctx, +NUDGE_WIRE_LSB_DEG,    0);  return 1;  // Numpad
+        // Numpad for lowest possible abs increment (one absolute-command LSB)
+        case '8': nudge_apply(ctx, 0,    +ABS_CMD_LSB_DEG);  return 1;  // Numpad
+        case '2': nudge_apply(ctx, 0,    -ABS_CMD_LSB_DEG);  return 1;  // Numpad
+        case '4': nudge_apply(ctx, -ABS_CMD_LSB_DEG,    0);  return 1;  // Numpad
+        case '6': nudge_apply(ctx, +ABS_CMD_LSB_DEG,    0);  return 1;  // Numpad
         case 'v': manu_set_hold(ctx, HAMFLY_RATE);     return 1;
         case 'b': manu_set_hold(ctx, HAMFLY_ABSOLUTE); return 1;
         case 'm': manu_set_hold(ctx, HAMFLY_ABSOLUTE_MAJESTIC); return 1;
