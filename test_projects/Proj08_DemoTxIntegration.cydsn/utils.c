@@ -67,18 +67,6 @@ void nudge_apply(app_ctx_t *ctx, float dpan_deg, float dtilt_deg)
     ctx->nudge_start_ms = g_tick_ms;
 }
 
-// NUDGE 2: Velocity from any state
-// TODO: Is this a abs or a vel nudge?
-// Is it safe and respectful to enter from any state?
-void nudge_overlay_apply(app_ctx_t *ctx, float dpan_deg, float dtilt_deg)
-{
-    // Set rate targets for the burst, clamp to limits.
-    ctx->tgt_pan_deg  = CLAMP(dpan_deg, LIMIT_PAN_MIN_DEG,  LIMIT_PAN_MAX_DEG);
-    ctx->tgt_tilt_deg = CLAMP(dtilt_deg, LIMIT_TILT_MIN_DEG, LIMIT_TILT_MAX_DEG);
-    ctx->nudge_active          = 1u;
-    ctx->nudge_burst_start_ms  = g_tick_ms;
-}
-
 uint8_t handle_nudge_key(app_ctx_t *ctx, char k)
 {
     switch (k) {

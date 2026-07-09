@@ -24,10 +24,6 @@
 #include "hamfly_core_control.h"    // for hamfly_control_mode_t
 #include "hamfly_core_gimbal.h"     // For hamfly_gimbal_t 
 
-// Channels for joystick ADC multiplexing. Depricated.
-#define CH_X   0u
-#define CH_Y   1u
-
 // Timing constants
 #define CONTROL_PERIOD_MS       100u   // Must be faster than 5 Hz else gimble times out.
 #define DIAG_PERIOD_MS          5000u  // 0.2 Hz diagnostic print
@@ -177,9 +173,6 @@ typedef struct {
 
     float    tgt_pan_deg;         // accumulated targets, MoVI frame degree
     float    tgt_tilt_deg;
-    uint8_t  nudge_active;          // 1 = nudge burst in progress, suppresses state build
-    uint32_t nudge_burst_start_ms;  // when the current burst started
-
 } app_ctx_t;
 
 void app_ctx_init(app_ctx_t *ctx);

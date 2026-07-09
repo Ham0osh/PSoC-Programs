@@ -168,7 +168,7 @@ void telemetry_collect_baro(const app_ctx_t *ctx, telem_baro_t *out)
     hamfly_get_telemetry(ctx->gimbal, &tel);
 
     out->flags   = (uint8_t)(tel.baro_valid ? 0x01u : 0u);
-    out->alt_dm  = (int32_t)(tel.baro_alt_m * 10.0f);     //  saturate not needed: alt range fits int32 easily
+    out->alt_dm  = (int32_t)(tel.baro_alt_m * 10.0f);  //  saturate not needed: alt range fits int32 easily
     out->roc_cms = sat_i16(tel.baro_roc_ms * 100.0f);
 }
 

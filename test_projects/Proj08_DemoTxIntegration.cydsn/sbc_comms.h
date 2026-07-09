@@ -35,14 +35,14 @@
 // Control
 #define PKT_CENTROID_C  0x01u  // Pi   -> PSoC Coarse
 #define PKT_CENTROID_F  0x02u  // Pi   -> PSoC Fine
-#define PKT_STATE_REQ   0x10u  // Pi   -> PSoC
 #define PKT_GPS_TARGET  0x0Fu  // Pi   -> PSoC GPS target
-#define PKT_NUDGE       0x11u  // Pi   -> PSoC General nudge in deg
-#define PKT_RATE_BURST  0x16u  // Pi   -> PSoC Rate based nudge
-#define PKT_PARAM_SET   0x12u  // Pi   -> PSoC Param setter like Kp
+#define PKT_STATE_REQ   0x10u  // Pi   -> PSoC
+#define PKT_PARAM_SET   0x11u  // Pi   -> PSoC Param setter like Kp
+#define PKT_PARAM_GET   0x12u  // Pi   -> PSoC param read
 #define PKT_SET_ORIGIN  0x13u  // Pi   -> PSoC Set software origin.
-#define PKT_PARAM_GET   0x14u  // Pi   -> PSoC param read
-#define PKT_FATAL_CLEAR 0x15u  // Pi   -> PSoC clear FATAL
+#define PKT_NUDGE       0x14u  // Pi   -> PSoC General nudge in deg
+#define PKT_RATE_BURST  0x15u  // Pi   -> PSoC Rate based nudge
+#define PKT_FATAL_CLEAR 0x16u  // Pi   -> PSoC clear FATAL
     
 // telemetry
 #define PKT_TELEM_HOT   0x20u  // PSoC -> Pi
