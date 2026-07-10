@@ -157,6 +157,13 @@ static void decode_centroid(uint8_t stream, const uint8_t *p)
     // Pip freshness into the streams byte
     s_fresh_bits |= (uint8_t)(1u << stream);
     s_last_rx_ms[stream] = now;  // Update last heard from
+
+    // DPIN_CENTROID marks coarse-centroid ARRIVAL (relocated here from the
+    // consume site in sbc_get_centroid). The fixed-rate control tick now PEEKS
+    // and never consumes during tracking, so a consume-site toggle would go dark
+    // in exactly the state it matters. Arrival is the useful edge: the interval
+    // from this edge to the next DPIN_CTRL_HIGH is the sample age on a scope.
+    if (stream == STREAM_COARSE) DPIN_CENTROID();
 }
 
 // Incoming byte parser!
@@ -215,6 +222,7 @@ void sbc_on_rx_byte(uint8_t b)
             // Verify checksum, if good then decode!
             if (calc == b) {
                 s_rx_pkt_count++;
+                DPIN_SBC_RX();  // CRC-valid packet complete (ISR context)
                 // Process payload bytes according to type.
                 // Add as we accumulate more things to Rx.
                 switch (s_type) {
@@ -320,10 +328,10 @@ uint8_t sbc_get_centroid(uint8_t stream, payload_centroid_t *out)
         *out = s_centroid[stream];  // Copy out the centroid
         s_fresh_bits &= (uint8_t)~bit;  // Set stale (already grabbed)
         got = 1u;  // Say we got em.
-        if (stream == STREAM_COARSE) DPIN_CENTROID();
+        // DPIN_CENTROID relocated to decode_centroid() (arrival, not consume):
+        // tracking now peeks and never consumes, so a toggle here would go dark.
     }
     CyExitCriticalSection(ist);  // Re-enables interruprs;
-    // Toggle relevant debug pin
     return got;  // Caller is told they got a new centroid!
 }
 

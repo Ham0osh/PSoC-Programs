@@ -123,6 +123,15 @@ CY_ISR(isr_rx_sbc_Handler)
     } while (st & UART_SBC_RX_STS_FIFO_NOTEMPTY);
 }
 
+// Movi frame-complete hook (strong override of the weak default in HamFlyAPI).
+// hamfly_pump() calls this once per checksum-valid QX frame, in main-loop
+// context, so we can safely toggle the scope pin here to mark frame arrival.
+void hamfly_on_frame_complete(hamfly_gimbal_t *g)
+{
+    (void)g;
+    DPIN_MOVI_FRAME();
+}
+
 // Helper Functions  %========================================================%
 static void decomp(float val, int16_t *i_out, int16_t *f_out, char *sign)
 {
@@ -262,8 +271,12 @@ int main(void)
             if ((now - ctx.last_tx_ms) > 2u * ctx.control_period_ms)
                 ctx.last_tx_ms = now;                 // resync after a long stall
             app_control_tick(&ctx);   // peek -> age gate -> PID (AUTO_TRACKING only)
+            DPIN_CTRL_HIGH();         // bracket build+send: pulse width = compute+TX cost
             app_build_control(&ctx, &ctl);
             hamfly_send_control(&g_movi, &ctl);
+            DPIN_CTRL_LOW();
+            // Drive-active indicator: HIGH iff the post-controller command is non-zero.
+            DPIN_DRIVE_ACTIVE(ctl.pan != 0.0f || ctl.tilt != 0.0f || ctl.roll != 0.0f);
             telemetry_note_ctrl_tx();  // Monitors Movi comms freshness.
             telemetry_send_ctrl_sbc(&ctx);  // PKT_TELEM_CTRL at the control rate (tracking only)
         }
