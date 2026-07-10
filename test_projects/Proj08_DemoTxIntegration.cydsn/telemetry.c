@@ -107,6 +107,14 @@ void telemetry_collect_link(const app_ctx_t *ctx, telem_link_t *out)
                              : (uint16_t)age;
     out->movi_invalid_count  = s_movi_invalid_count;
     out->movi_ctrl_tx        = s_movi_ctrl_tx;
+    // End-to-end sensor latency: MCU rx time minus the Pi's t_ms on the last
+    // coarse centroid. The constant offset is uninteresting; its variance is the
+    // latency jitter (report section 12). Zero until a centroid has arrived.
+    if (sbc_last_rx_ms(STREAM_COARSE) != 0u)
+        out->sensor_latency_ms = (int32_t)(sbc_last_rx_ms(STREAM_COARSE)
+                                         - sbc_last_centroid_t_ms(STREAM_COARSE));
+    else
+        out->sensor_latency_ms = 0;
 }
 
 void telemetry_collect_power(const app_ctx_t *ctx, telem_power_t *out)
@@ -213,7 +221,8 @@ void telemetry_note_ctrl_tx(void)
 
 // Packet encoders on the SBC wire
 #define TELEM_HOT_LEN   26u
-#define TELEM_LINK_LEN  24u
+#define TELEM_LINK_LEN  28u
+#define TELEM_CTRL_LEN  23u
 #define TELEM_POWER_LEN 14u
 #define TELEM_ENV_LEN   10u
 #define TELEM_GPS_LEN   28u
@@ -255,6 +264,7 @@ static uint8_t encode_link(const telem_link_t *l, uint8_t *buf)
     memcpy(p, &l->movi_telem_age_ms,   2); p += 2;
     memcpy(p, &l->movi_invalid_count,  2); p += 2;
     memcpy(p, &l->movi_ctrl_tx,        2); p += 2;
+    memcpy(p, &l->sensor_latency_ms,   4); p += 4;
     return (uint8_t)(p - buf);  //  == TELEM_LINK_LEN
 }
 
@@ -319,6 +329,23 @@ static uint8_t encode_mag(const telem_mag_t *m, uint8_t *buf)
     return (uint8_t)(q - buf);  //  == TELEM_MAG_LEN
 }
 
+static uint8_t encode_ctrl(const telem_ctrl_t *c, uint8_t *buf)
+{
+    uint8_t *q = buf;
+    memcpy(q, &c->t_ms,          4); q += 4;
+    memcpy(q, &c->seq,           2); q += 2;
+    memcpy(q, &c->cx,            2); q += 2;
+    memcpy(q, &c->cy,            2); q += 2;
+    memcpy(q, &c->sample_age_ms, 2); q += 2;
+    memcpy(q, &c->dt_us,         2); q += 2;
+    memcpy(q, &c->u_pan,         2); q += 2;
+    memcpy(q, &c->u_tilt,        2); q += 2;
+    memcpy(q, &c->i_pan,         2); q += 2;
+    memcpy(q, &c->i_tilt,        2); q += 2;
+    *q++ = c->flags;
+    return (uint8_t)(q - buf);  //  == TELEM_CTRL_LEN
+}
+
 // Packet senders -- These are what the code publicly calls!
 void telemetry_send_hot_sbc(const app_ctx_t *ctx)
 {
@@ -381,6 +408,36 @@ void telemetry_send_mag_sbc(const app_ctx_t *ctx)
     uint8_t buf[TELEM_MAG_LEN];
     uint8_t n = encode_mag(&m, buf);
     sbc_send_frame(PKT_TELEM_MAG, buf, n);
+}
+
+void telemetry_collect_ctrl(const app_ctx_t *ctx, telem_ctrl_t *out)
+{
+    memset(out, 0, sizeof *out);
+    out->t_ms          = g_tick_ms;
+    out->seq           = ctx->track_seq;
+    out->cx            = ctx->track_cx_last;
+    out->cy            = ctx->track_cy_last;
+    out->sample_age_ms = ctx->track_sample_age_ms;
+    // dt this tick (control period) in microseconds, clamped to the field.
+    uint32_t dt_us = ctx->control_period_ms * 1000u;
+    out->dt_us         = (dt_us > 0xFFFFu) ? 0xFFFFu : (uint16_t)dt_us;
+    // Commands and integrator contribution at the QX wire scale (int16 @ 32767).
+    out->u_pan  = sat_i16(ctx->track_pan_cmd  * 32767.0f);
+    out->u_tilt = sat_i16(ctx->track_tilt_cmd * 32767.0f);
+    out->i_pan  = sat_i16(ctx->track_ki * ctx->track_i_pan  * 32767.0f);
+    out->i_tilt = sat_i16(ctx->track_ki * ctx->track_i_tilt * 32767.0f);
+    out->flags  = ctx->track_flags;
+}
+
+void telemetry_send_ctrl_sbc(const app_ctx_t *ctx)
+{
+    // Control-rate telemetry only exists while the loop is closed.
+    if (ctx->state != AUTO_TRACKING) return;
+    telem_ctrl_t c;
+    telemetry_collect_ctrl(ctx, &c);
+    uint8_t buf[TELEM_CTRL_LEN];
+    uint8_t n = encode_ctrl(&c, buf);
+    sbc_send_frame(PKT_TELEM_CTRL, buf, n);
 }
 
 // Gimbal sensor attribultes and request scheduling

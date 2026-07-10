@@ -265,6 +265,7 @@ int main(void)
             app_build_control(&ctx, &ctl);
             hamfly_send_control(&g_movi, &ctl);
             telemetry_note_ctrl_tx();  // Monitors Movi comms freshness.
+            telemetry_send_ctrl_sbc(&ctx);  // PKT_TELEM_CTRL at the control rate (tracking only)
         }
         
         // At 'DIAG_PERIOD_MS' share telemetry to monitor

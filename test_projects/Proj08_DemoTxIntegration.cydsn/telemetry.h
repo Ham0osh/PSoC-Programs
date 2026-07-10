@@ -59,7 +59,24 @@ typedef struct {
     uint16_t movi_telem_age_ms;     // ms since last valid MoVI telemetry, clamped 65535
     uint16_t movi_invalid_count;    // cumulative invalid/stale reads (loop-rate scaled)
     uint16_t movi_ctrl_tx;          // cumulative control packets sent to MoVI
-} telem_link_t;   // wire: 24 B (was 22)
+    int32_t  sensor_latency_ms;     // mcu_rx_t_ms - sbc_t_ms for the last coarse centroid;
+                                    // constant offset + jitter = end-to-end sensor latency
+} telem_link_t;   // wire: 28 B (was 24)
+
+// Control-loop telemetry at the control rate (report section 12). Lets the loop
+// be reconstructed offline: sensitivity, achieved crossover, saturation duty,
+// stale-hold fraction, and the actual dt distribution. Flags are CTRL_FLAG_* from
+// app_ctx.h. u_*/i_* are int16 @ 32767 (== the QX wire scale).
+typedef struct {
+    uint32_t t_ms;          // MCU tick at which the command was built
+    uint16_t seq;           // control-tick counter; gaps == dropped ticks
+    int16_t  cx, cy;        // error actually used this tick, 0.01 mrad
+    uint16_t sample_age_ms; // now - centroid arrival
+    uint16_t dt_us;         // PID dt this tick (control period), microseconds
+    int16_t  u_pan, u_tilt; // command as sent, int16 @ 32767
+    int16_t  i_pan, i_tilt; // integrator contribution Ki*I, same scale
+    uint8_t  flags;         // CTRL_FLAG_* (sat_pan/sat_tilt/i_gated/stale_hold/fine_used)
+} telem_ctrl_t;   // wire: 23 B
 
 // Power telemetry from all relevant ATTRs for validation
 // TODO: Validate and trim
@@ -119,6 +136,7 @@ void telemetry_collect_env  (const app_ctx_t *ctx, telem_env_t  *out);
 void telemetry_collect_gps  (const app_ctx_t *ctx, telem_gps_t  *out);
 void telemetry_collect_baro (const app_ctx_t *ctx, telem_baro_t *out);
 void telemetry_collect_mag  (const app_ctx_t *ctx, telem_mag_t *out);
+void telemetry_collect_ctrl (const app_ctx_t *ctx, telem_ctrl_t *out);
 void telemetry_observe_movi(const app_ctx_t *ctx);   // call each main loop
 void telemetry_note_ctrl_tx(void);                   // call after each hamfly_send_control
 
@@ -130,6 +148,7 @@ void telemetry_send_env_sbc  (const app_ctx_t *ctx);
 void telemetry_send_gps_sbc  (const app_ctx_t *ctx);
 void telemetry_send_baro_sbc (const app_ctx_t *ctx);
 void telemetry_send_mag_sbc (const app_ctx_t *ctx);
+void telemetry_send_ctrl_sbc(const app_ctx_t *ctx);  // call each control tick (AUTO_TRACKING only)
 
 // Uses s_attrs[] to schedule getting the requested attributes.
 void telemetry_pump(app_ctx_t *ctx);

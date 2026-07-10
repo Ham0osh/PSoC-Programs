@@ -380,6 +380,13 @@ uint32_t sbc_last_rx_ms(uint8_t stream)
     // Time of last received packet getter
     return (stream < STREAM_COUNTS) ? s_last_rx_ms[stream] : 0u;
 }
+
+uint32_t sbc_last_centroid_t_ms(uint8_t stream)
+{
+    // The Pi's monotonic t_ms carried in the last decoded centroid frame.
+    // Paired with sbc_last_rx_ms() to log end-to-end sensor latency jitter.
+    return (stream < STREAM_COUNTS) ? s_centroid[stream].t_ms : 0u;
+}
 uint16_t sbc_crc_errors(void)
 {
     // CRC error getter

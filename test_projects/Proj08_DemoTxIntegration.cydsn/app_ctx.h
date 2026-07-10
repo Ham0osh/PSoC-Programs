@@ -171,6 +171,10 @@ typedef struct {
     uint8_t  track_d_valid;      // 0 => emit de = 0 this tick (first tick / after a gap)
     uint32_t loss_entry_ms;      // AUTO_LOSS entry time, for the TRACK_I_KEEP_MS dwell test
     uint16_t track_stale_ticks;  // diag: control ticks that failed the age gate
+    // PKT_TELEM_CTRL snapshot (updated each AUTO_TRACKING control tick)
+    uint16_t track_seq;          // control-tick counter; gaps == dropped ticks
+    uint16_t track_sample_age_ms;// age of the sample used this tick, clamped 65535
+    uint8_t  track_flags;        // CTRL_FLAG_* bitfield for the last tick
 
     int16_t  track_cx_last;
     int16_t  track_cy_last;
@@ -259,6 +263,13 @@ uint8_t app_params_save(const app_ctx_t *ctx);
 #define STALE_LIMIT_MS   290u    // 2.5 x 116 ms (today's 8.6 Hz stream). -> 125u at 20 fps.
 #define HOLD_ZERO_MS     500u    // beyond this staleness, command zero (matches QX DEFER timeout)
 #define TRACK_I_KEEP_MS  10000u  // preserve integrator across an AUTO_LOSS shorter than this
+
+// PKT_TELEM_CTRL flag bits (ctx->track_flags), reported once per control tick.
+#define CTRL_FLAG_SAT_PAN     0x01u  // pan command clamped to rate_max
+#define CTRL_FLAG_SAT_TILT    0x02u  // tilt command clamped to rate_max
+#define CTRL_FLAG_I_GATED     0x04u  // |error| outside the integrator gate this tick
+#define CTRL_FLAG_STALE_HOLD  0x08u  // sample too old: held/zeroed, integrator frozen
+#define CTRL_FLAG_FINE_USED   0x10u  // fine centroid stream drove the loop (unused today)
 
 // Todo: Update with relevant params for pointing when in Vancouver and in Waterloo.
 // Todo: Think about letting the GPS hand off early as long as speed is low enough, and centroids coming.

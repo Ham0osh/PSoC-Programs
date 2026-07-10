@@ -551,15 +551,19 @@ static void tracking_pid_step(app_ctx_t *ctx)
 void app_control_tick(app_ctx_t *ctx)
 {
     if (ctx->state != AUTO_TRACKING) return;
+    ctx->track_seq++;   // one per tracking control tick; seq gaps == dropped ticks
 
     payload_centroid_t c;
     uint32_t rx_ms = 0u;
     if (!sbc_peek_centroid(STREAM_COARSE, &c, &rx_ms)) {
         ctx->track_d_valid = 0u;   // no sample ever: emit no derivative
+        ctx->track_flags = 0u;
+        ctx->track_sample_age_ms = 0xFFFFu;
         return;                    // hold command (0 from entry); do not integrate
     }
 
     uint32_t age = g_tick_ms - rx_ms;   // computed outside the critical section
+    ctx->track_sample_age_ms = (age > 0xFFFFu) ? 0xFFFFu : (uint16_t)age;
 
     // --- stale / safe zones: freeze integrator, invalidate D ---
     if (age > ctx->stale_limit_ms) {
@@ -567,6 +571,7 @@ void app_control_tick(app_ctx_t *ctx)
         ctx->track_d_valid = 0u;
         ctx->track_de_pan  = 0.0f;
         ctx->track_de_tilt = 0.0f;
+        ctx->track_flags = CTRL_FLAG_STALE_HOLD;
         if (age > HOLD_ZERO_MS) {
             ctx->track_pan_cmd  = 0.0f;   // stop commanding open-loop motion
             ctx->track_tilt_cmd = 0.0f;
@@ -606,6 +611,15 @@ void app_control_tick(app_ctx_t *ctx)
 
     ctx->track_dt = (float)ctx->control_period_ms * 1e-3f;  // constant tick dt for P and I
     tracking_pid_step(ctx);
+
+    // Snapshot telemetry flags for PKT_TELEM_CTRL (fresh tick).
+    uint8_t f = 0u;
+    float rmax = ctx->track_rate_max;
+    if (fabsf(ctx->track_pan_cmd)  >= rmax * 0.999f) f |= CTRL_FLAG_SAT_PAN;
+    if (fabsf(ctx->track_tilt_cmd) >= rmax * 0.999f) f |= CTRL_FLAG_SAT_TILT;
+    if (fabsf(e_pan) >= ctx->track_i_gate_mrad || fabsf(e_tilt) >= ctx->track_i_gate_mrad)
+        f |= CTRL_FLAG_I_GATED;
+    ctx->track_flags = f;   // CTRL_FLAG_FINE_USED stays 0: loop is coarse-only today
 }
 
 void build_auto_tracking(const app_ctx_t *ctx, hamfly_control_t *out)

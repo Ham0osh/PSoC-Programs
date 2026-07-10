@@ -59,6 +59,7 @@
 #define PKT_TELEM_GPS   0x24u  // PSoC -> Pi
 #define PKT_TELEM_BARO  0x25u  // PSoC -> Pi
 #define PKT_TELEM_MAG   0x26u  // PSoC -> Pi
+#define PKT_TELEM_CTRL  0x27u  // PSoC -> Pi control-loop telemetry, at the control rate
 #define PKT_PARAM_VALUE 0x34u  // PSoC -> Pi
     
 #define PKT_ACK         0x30u  // PSoC -> Pi (consolidated; replaces STATE_ACK/CMD_ACK). 0x31 free.
@@ -163,6 +164,7 @@ uint8_t  sbc_get_centroid(uint8_t stream, payload_centroid_t *out);  // 1 if a n
 // on sample age, not on freshness. See report section 5.2.
 uint8_t  sbc_peek_centroid(uint8_t stream, payload_centroid_t *out, uint32_t *rx_ms);
 uint32_t sbc_last_rx_ms(uint8_t stream);
+uint32_t sbc_last_centroid_t_ms(uint8_t stream);  // the Pi's t_ms from the last decoded frame
 uint16_t sbc_crc_errors(void);
 uint16_t sbc_version_errors(void);
 uint16_t sbc_uart_errors(void);
