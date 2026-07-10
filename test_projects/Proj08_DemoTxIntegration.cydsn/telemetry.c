@@ -68,7 +68,7 @@ void telemetry_collect_hot(const app_ctx_t *ctx, telem_hot_t *out)
     out->ctrl_mode_tilt = (uint8_t)ctl->tilt_mode;
     out->ctrl_mode_roll = (uint8_t)ctl->roll_mode;
     out->flags = (uint8_t)(
-        (ctx->fatal_latched ? HOT_FLAG_FATAL_LATCHED : 0u) |  // Is fata?
+        (ctx->fatal_latched ? HOT_FLAG_FATAL_LATCHED : 0u) |  // Is fatal?
         (ctx->origin_set    ? HOT_FLAG_ORIGIN_SET    : 0u) |  // Soft origin set?
         (ctx->nudge_hold    ? HOT_FLAG_NUDGE_HOLD    : 0u)    // Active nudging?
     );
@@ -444,7 +444,7 @@ void telemetry_send_ctrl_sbc(const app_ctx_t *ctx)
 typedef struct {
     uint16_t attr_id;           // HAMFLY_ATTR_SYSSTAT, etc.
     uint32_t period_ms;         // Should all be uniform
-    uint32_t last_request_ms;   // Tibreaker
+    uint32_t last_request_ms;   // Tiebreaker
 } attr_sched_t;
 
 static attr_sched_t s_attrs[] = {

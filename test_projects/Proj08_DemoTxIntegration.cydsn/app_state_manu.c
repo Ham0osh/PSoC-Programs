@@ -115,7 +115,7 @@ void app_manual_tick(app_ctx_t *ctx)
     uint32_t elapsed = g_tick_ms - ctx->nudge_start_ms;
     if (elapsed < NUDGE_MIN_DWELL_MS) return;  // Wait for the nudge to land
 
-    // Rate burst durration. Precidence over nudge hold.
+    // Rate burst duration. Precedence over nudge hold.
     if (ctx->rate_burst_active &&
         (g_tick_ms - ctx->rate_burst_start_ms) >= ctx->rate_burst_dur_ms) {
         ctx->rate_burst_active = 0u;

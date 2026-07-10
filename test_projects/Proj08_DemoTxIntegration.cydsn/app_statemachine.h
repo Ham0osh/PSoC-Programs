@@ -40,7 +40,7 @@ void        app_transition(app_ctx_t *ctx, state_t target);
 // Caution: These are declared here and in their own header files, must match.
 void app_stby_tick(app_ctx_t *ctx);   // For auto transition handling
 void app_manual_tick(app_ctx_t *ctx); // For nudge smoothing
-void app_auto_tick(app_ctx_t *ctx);   // Temp for debug prints
+void app_auto_tick(app_ctx_t *ctx);   // Per-loop AUTO watcher: loss/hold/settle + throttled diag
 void app_telem_tick(app_ctx_t *ctx);  // Handles Hot and Cold telemetry
 void app_sbc_tick(app_ctx_t *ctx);    // Handles SBC command and GPS target
 

@@ -50,7 +50,6 @@
 #include "telemetry.h"
 #include "utils.h"    // nudge_apply
 #include <project.h>  // For UART
-#include <math.h> // TODO: Remove?
 #include <string.h>
 #include <stdio.h>
 
@@ -65,7 +64,7 @@
 extern volatile uint32_t g_tick_ms;
 
 // Hierarchy %================================================================%
-// Heirarchy allows shared entry/exit behaviour.
+// Hierarchy allows shared entry/exit behaviour.
 // ROOT is the base of the walk.
 static const state_t parent_of[STATE_COUNT] = {
     [ROOT]            = ROOT,  // Book keeping
@@ -84,7 +83,7 @@ static const state_t parent_of[STATE_COUNT] = {
     [AUTO_ACQ_GPS]    = AUTO,  // Go to GPS vector pointing
     [AUTO_ACQ_SPIRAL] = AUTO,  // Spiral search for lock
     [AUTO_TRACKING]   = AUTO,  // Closed loop tracking
-    [AUTO_LOSS]       = AUTO,  // Loss of centeroiding packets
+    [AUTO_LOSS]       = AUTO,  // Loss of centroiding packets
     [AUTO_NO_LOCK]    = AUTO,  // No lock after ACQ attempts
 
     [ERROR_ACTIVE]    = ERROR,  // Error state. TODO: Severity levels.
@@ -171,7 +170,7 @@ static const key_fn_t on_key[STATE_COUNT] = {
 static const build_fn_t on_build[STATE_COUNT] = {
     [STBY_DEFER]      = build_defer,
     [STBY_HOLD]       = build_hold,
-    [MANU_JOYSTICK]   = build_manu_joystick,  // NOTE: Nudge folded into joysticl leaf.
+    [MANU_JOYSTICK]   = build_manu_joystick,  // NOTE: Nudge folded into joystick leaf.
     [AUTO_HOME]       = build_auto_home,
     [AUTO_HOLD]       = build_hold,
     [AUTO_ACQ_GPS]    = build_auto_acq_gps,
@@ -187,9 +186,9 @@ static const build_fn_t on_build[STATE_COUNT] = {
 // %                              LCA walk                                    %
 // %==========================================================================%
 // Lowest Common Ancestor (LCA) allows for the relevant exit and entry action
-// cascate occurs as needed to get between heirarchecal leafs. For a given 
+// cascade occurs as needed to get between hierarchical leaves. For a given
 // state, walk up its parents to ROOT, then walk down to incoming state.
-// Allows for heirarchical and shared entry/exit behaviour.
+// Allows for hierarchical and shared entry/exit behaviour.
 
 static uint8_t depth_of(state_t s)
 {
@@ -310,7 +309,7 @@ const char *app_state_name(state_t s) { return state_names[s]; }
 // %==========================================================================%
 void app_telem_tick(app_ctx_t *ctx)
 {
-    // Do the telemetry grabs if gimble connected
+    // Do the telemetry grabs if gimbal connected
     if (!ctx->gimbal) return;
     // Poll Movi comms freshness
     telemetry_observe_movi(ctx);
@@ -464,7 +463,7 @@ uint8_t app_dispatch_key(app_ctx_t *ctx, char key)
 {
     if (ctx->state >= STATE_COUNT) return 0;  // Guard on real states
 
-    if (ctx->fatal_latched)  // Lout of if in FATAL error.
+    if (ctx->fatal_latched)  // Locked out if in FATAL error.
         return (key == KEY_CTRL_R) ? handle_global_key(ctx, key) : 0;
 
     if (handle_global_key(ctx, key)) return 1;  // Handle global keys first
@@ -707,7 +706,7 @@ void app_sbc_tick(app_ctx_t *ctx)
 
     // 6 -> Parameter GET
     payload_param_get_t pg;
-    if (sbc_get_param_read(&pg)) {  // Load parameter request into struct
+    if (sbc_get_param_request(&pg)) {  // Load parameter request into struct
         float v = 0.0f;
         if (app_param_get(ctx, pg.id, &v)) {  // Try to get and send param back
             sbc_send_param_value(pg.id, v);

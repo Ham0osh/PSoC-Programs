@@ -31,7 +31,7 @@ typedef struct {
     uint8_t  ctrl_mode_pan;     //  hamfly_control_mode_t
     uint8_t  ctrl_mode_tilt;
     uint8_t  ctrl_mode_roll;
-    uint8_t  flags;             // State machine flags (fatsal, origin, nudging)
+    uint8_t  flags;             // State machine flags (fatal, origin, nudging)
     uint8_t  kill;
     int16_t  input_pan;         //  ctl.pan * 32767 (matches QX wire, units depend on mode)
     int16_t  input_tilt;

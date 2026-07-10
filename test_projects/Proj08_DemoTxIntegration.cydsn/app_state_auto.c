@@ -18,7 +18,7 @@
 
 #include "app_state_auto.h"
 #include "app_statemachine.h"  // app_transitions and app_raise_error
-#include "hamfly.h"            // telemetry helpers and gimble mode enums
+#include "hamfly.h"            // telemetry helpers and gimbal mode enums
 #include "sbc_comms.h"         // centroid stream getters + counters
 #include "utils.h"             // Euler angles calc
 #include <project.h>           // UART_DEBUG_PutString
@@ -63,7 +63,7 @@ uint8_t guard_auto_acq_gps(const app_ctx_t *ctx)
 // Handles the multi-tick actions of sub-modes such as:
 //  - HOME: Reached within tolerance and steady.
 //  - ACQ_GPS: Recheck for new coordinate at 1Hz, settle.
-//  - TRACKING: Pull freshest centroid, print.
+//  - TRACKING: watch for loss and emit throttled diag; PID runs in app_control_tick().
 
 void app_auto_tick(app_ctx_t *ctx)
 {
@@ -85,7 +85,7 @@ void app_auto_tick(app_ctx_t *ctx)
         return;
     }
     
-    // AUTO_HOLD: watch for centroids and wait for timout to spiral search
+    // AUTO_HOLD: watch for centroids and wait for timeout to spiral search
     if (ctx->state == AUTO_HOLD) {
         payload_centroid_t c;
         if (sbc_get_centroid(STREAM_COARSE, &c)) {
@@ -166,7 +166,7 @@ void app_auto_tick(app_ctx_t *ctx)
     }
     
     // AUTO_NO_LOCK: auto flow re-slews; manual flow waits for user.
-    // TODO: WHat if no GPS set? We should go to AUTO_HOLD rather than GPS maybe
+    // TODO: What if no GPS set? We should go to AUTO_HOLD rather than GPS maybe
     if (ctx->state == AUTO_NO_LOCK) {
         if (ctx->auto_flow && ctx->gps_target_set) {
             UART_DEBUG_PutString("[AUTO_NO_LOCK] auto -> AUTO_ACQ_GPS\r\n");
@@ -200,7 +200,7 @@ void entry_auto_home(app_ctx_t *ctx)
     }
     ctx->nudge_base_pan_deg  = pan;  // Init nudge reference
     ctx->nudge_base_tilt_deg = tilt;
-    ctx->tgt_pan_deg         = ctx->origin_pan_deg;  // TODO: Do we actualy use these??
+    ctx->tgt_pan_deg         = ctx->origin_pan_deg;  // TODO: Do we actually use these??
     ctx->tgt_tilt_deg        = ctx->origin_tilt_deg;
     ctx->nudge_hold          = 1u;  // Why are we triggering a nudge?
     ctx->nudge_start_ms      = g_tick_ms;
@@ -227,7 +227,7 @@ uint8_t key_auto_home(app_ctx_t *ctx, char k)
 
 void build_auto_home(const app_ctx_t *ctx, hamfly_control_t *out)
 {
-    // Use absolute mode to point to saftware origin.
+    // Use absolute mode to point to software origin.
     // Software origin defaults to gimbal origin.
     out->kill      = 0u;
     out->roll_mode = HAMFLY_DEFER;
@@ -265,17 +265,17 @@ uint8_t key_auto_hold(app_ctx_t *ctx, char k)
 // %                        AUTO_ACQ_GPS + GPS math                           %
 // %==========================================================================%
 // Note: Keep in mind PSoC 5 LP has no FPU! This means we should avoid
-// floating-point arithmatic as much as possible. But this is not a speed 
+// floating-point arithmetic as much as possible. But this is not a speed
 // concern yet so we will keep simulated floating point.
 
-// TODO: The GPS math stub doesnt need to live here. HamflyAPI should introduce
+// TODO: The GPS math stub doesn't need to live here. HamflyAPI should introduce
 // a point at coordinate like function which takes in a target coordinate, and
 // uses its gps reading (if available) to point at another coordinate in user
-// selectable abs or majestic mode. THis would offload the bulk here to the API
-// at the expense of being blind to FP or intiger math.
+// selectable abs or majestic mode. This would offload the bulk here to the API
+// at the expense of being blind to FP or integer math.
 
 // TODO: Currently we use bearing/elevation geometry, but we should move to
-// ECEF Vector math, however we first need to validate IMU data from the gimble
+// ECEF Vector math, however we first need to validate IMU data from the gimbal
 // or get an external IMU.
 static float gps_bearing_deg(float lat1, float lon1, float lat2, float lon2)
 {
@@ -291,7 +291,7 @@ static float gps_bearing_deg(float lat1, float lon1, float lat2, float lon2)
 static float gps_elev_deg(float lat1, float lon1, float alt1_m,
                           float lat2, float lon2, float alt2_m)
 {
-    // COmputes elevation angle between two points in degrees.
+    // Computes elevation angle between two points in degrees.
     float la1 = lat1 * DEG_TO_RAD, la2 = lat2 * DEG_TO_RAD;
     float dlo = (lon2 - lon1) * DEG_TO_RAD;
     float dla = la2 - la1;
@@ -314,7 +314,7 @@ static void gps_start_slew(app_ctx_t *ctx)
 }
 
 // Recompute abs_pan/tilt setpoints from the working copy + live gimbal GPS.
-// Overkill for now, but handles the gimble moving, this updates the target in
+// Overkill for now, but handles the gimbal moving, this updates the target in
 // case previous computed absolute move is out of date. Important to have now
 // in case GPS quality degrades or improves during slew.
 static void gps_update_pointing(app_ctx_t *ctx)
@@ -389,7 +389,7 @@ static void gps_check_settle(app_ctx_t *ctx)
 
 void entry_auto_acq_gps(app_ctx_t *ctx)
 {
-    // Check for GPS target. TODO: Is this hanlded seperately now?
+    // Check for GPS target. TODO: Is this handled separately now?
     if (!ctx->gps_target_set) {
         UART_DEBUG_PutString("\r\n[AUTO_ACQ_GPS] no GPS target -> STBY_HOLD\r\n");
         app_transition(ctx, STBY_HOLD);
@@ -490,7 +490,7 @@ static float track_axis(float e, float de, float *i,
                         float dt, float rmax, float kp, float ki, float kd,
                         float i_gate)
 {
-    // TODO: For long range we should clap error so a large error will not fling the gimbal
+    // TODO: For long range we should clamp error so a large error will not fling the gimbal
     // and lose beacon (deffered until we can test). e = CLAMP(e, -E_MAX, E_MAX)
 
     // Raw command before anti-windup test. Before updating integrator.
@@ -508,7 +508,7 @@ static float track_axis(float e, float de, float *i,
         *i = CLAMP(*i, -i_max, i_max);
     }
 
-    // Final command pre clap.
+    // Final command pre clamp.
     float omega = kp * e + ki * (*i) + kd * de;
     return CLAMP(omega, -rmax, rmax);
 }
@@ -624,7 +624,7 @@ void app_control_tick(app_ctx_t *ctx)
 
 void build_auto_tracking(const app_ctx_t *ctx, hamfly_control_t *out)
 {
-    // PID is computed inside app_auto_tick on each centroid; publish only.
+    // PID is computed inside app_control_tick() on the fixed-rate tick; publish only.
     out->kill      = 0u;
     out->roll_mode = HAMFLY_DEFER;
     out->roll      = 0.0f;

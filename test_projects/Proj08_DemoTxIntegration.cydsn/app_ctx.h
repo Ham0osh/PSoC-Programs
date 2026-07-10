@@ -71,7 +71,7 @@ typedef enum {
     // ERROR leaf (one leaf, severity carried on ctx)
     ERROR_ACTIVE,  // Has flag for error severity
     ERROR_KILL,  // Manual trigger kill
-    STATE_COUNT  // THis is the value of the max state!
+    STATE_COUNT  // This is the value of the max state!
 } state_t;
 
 // Error severity %===========================================================%
@@ -109,7 +109,7 @@ typedef struct {
     uint8_t     fatal_latched;  // 1 once FATAL fires, cleared only by ctrl+R
     
     // Control mode toggle, used for joystick.
-    // Depricated, joystick always rate now.
+    // Deprecated, joystick always rate now.
     // hamfly_control_mode_t ctrl_mode;   // DEFER, RATE, ABSOLUTE
     hamfly_control_mode_t hold_mode;
     

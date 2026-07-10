@@ -19,8 +19,8 @@
 #include "utils.h"
 #include "hamfly.h"
 #include "app_statemachine.h"  // Raise error helper
-//#include "debug_pins.h"  // Uncoment if we add pin macros here
-#include <project.h>  // Pustring to UART_DEBUG
+//#include "debug_pins.h"  // Uncomment if we add pin macros here
+#include <project.h>  // PutString to UART_DEBUG
 #include <stdio.h>
 #include <string.h>
 

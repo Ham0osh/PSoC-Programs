@@ -18,7 +18,7 @@
 
 #include "app_statemachine.h"  // app_transition
 #include "app_state_stby.h"
-#include "utils.h"  // gimble_pan_tilt
+#include "utils.h"  // gimbal_pan_tilt_deg
 #include <project.h>  // For UART
 
 // Timing

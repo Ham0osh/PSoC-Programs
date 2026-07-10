@@ -148,13 +148,13 @@ static void decode_centroid(uint8_t stream, const uint8_t *p)
                                       ? 0xFFFFu         // Max to 65 seconds
                                       : (uint16_t)dt;   // Cast down
     }
-    // COpy into array of centroid structs
+    // Copy into array of centroid structs
     memcpy(&s_centroid[stream].t_ms,  p +  0, 4);
     memcpy(&s_centroid[stream].cx,    p +  4, 2);
     memcpy(&s_centroid[stream].cy,    p +  6, 2);
     memcpy(&s_centroid[stream].cxerr, p +  8, 2);
     memcpy(&s_centroid[stream].cyerr, p + 10, 2);
-    // Pip freshness into the streams byte
+    // Set freshness bit into the streams byte
     s_fresh_bits |= (uint8_t)(1u << stream);
     s_last_rx_ms[stream] = now;  // Update last heard from
 
@@ -168,7 +168,7 @@ static void decode_centroid(uint8_t stream, const uint8_t *p)
 
 // Incoming byte parser!
 // Parses each part of the packet structure,
-// then calls the apropriate decoder!
+// then calls the appropriate decoder!
 void sbc_on_rx_byte(uint8_t b)
 {
     // Parse incoming bytes according to expected packet structure.
@@ -323,7 +323,7 @@ uint8_t sbc_get_centroid(uint8_t stream, payload_centroid_t *out)
     if (stream >= STREAM_COUNTS) return 0u;
     uint8_t bit = (uint8_t)(1u << stream);
     uint8_t got = 0u;
-    uint8_t ist = CyEnterCriticalSection();// Disables interruprs
+    uint8_t ist = CyEnterCriticalSection();// Disables interrupts
     if (s_fresh_bits & bit) {
         *out = s_centroid[stream];  // Copy out the centroid
         s_fresh_bits &= (uint8_t)~bit;  // Set stale (already grabbed)
@@ -331,7 +331,7 @@ uint8_t sbc_get_centroid(uint8_t stream, payload_centroid_t *out)
         // DPIN_CENTROID relocated to decode_centroid() (arrival, not consume):
         // tracking now peeks and never consumes, so a toggle here would go dark.
     }
-    CyExitCriticalSection(ist);  // Re-enables interruprs;
+    CyExitCriticalSection(ist);  // Re-enables interrupts;
     return got;  // Caller is told they got a new centroid!
 }
 
@@ -358,7 +358,7 @@ uint8_t sbc_peek_centroid(uint8_t stream, payload_centroid_t *out, uint32_t *rx_
 
 void sbc_discard_centroid(uint8_t stream)
 {
-    // Discard centroid packets during slew process to avoid jumoy snaps on exit.
+    // Discard centroid packets during slew process to avoid jumpy snaps on exit.
     if (stream >= STREAM_COUNTS) return;  // No centroids
     uint8_t bit = (uint8_t)(1u << stream);
     uint8_t ist = CyEnterCriticalSection();  // Atomic clear
@@ -493,7 +493,7 @@ uint8_t sbc_get_param(payload_param_t *out)
     return got;
 }
 
-uint8_t sbc_get_param_read(payload_param_get_t *out)
+uint8_t sbc_get_param_request(payload_param_get_t *out)
 {
     uint8_t got = 0u;
     uint8_t ist = CyEnterCriticalSection();

@@ -182,7 +182,7 @@ void    sbc_send_ack(uint8_t in_reply_to, uint8_t result, uint8_t detail);
 
 uint8_t sbc_get_nudge     (payload_nudge_t *out);
 uint8_t sbc_get_param     (payload_param_t *out);
-uint8_t sbc_get_param_read(payload_param_get_t *out);  // TODO: Fix ambiguous get/set wording
+uint8_t sbc_get_param_request(payload_param_get_t *out);  // 1 if a PKT_PARAM_GET arrived
 uint8_t sbc_get_rate_burst(payload_rate_burst_t *out);
 uint8_t sbc_get_set_origin(void);
 

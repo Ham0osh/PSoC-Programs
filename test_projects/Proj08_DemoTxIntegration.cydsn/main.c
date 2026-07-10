@@ -50,7 +50,7 @@
 #include "app_ctx.h"
 #include "app_statemachine.h"
 
-// Rasp Pi communications stuff
+// Raspberry Pi communications stuff
 #include "sbc_comms.h"
 #include "telemetry.h"
 
@@ -142,30 +142,6 @@ static void decomp(float val, int16_t *i_out, int16_t *f_out, char *sign)
     if (*f_out < 0) *f_out = -*f_out;
 }
 
-// Enum translator for Movi 
-static const char *mode_str(hamfly_control_mode_t m)
-{
-    switch (m) {
-        case HAMFLY_RATE:     return "RATE";
-        case HAMFLY_ABSOLUTE: return "ABS ";
-        default:              return "DEFR";
-    }
-}
-
-static void print_hex_dump(const uint8_t *p, uint8_t plen)
-{
-    char buf[TX_BUF_SIZE];
-    uint8_t row, col;
-    for (row = 0u; row < plen; row += 8u) {
-        char *bp = buf;
-        bp += sprintf(bp, "  off%02u:", (unsigned)row);
-        for (col = 0u; col < 8u && (row+col) < plen; col++)
-            bp += sprintf(bp, " %02X", (unsigned)p[row+col]);
-        bp += sprintf(bp, "\r\n");
-        UART_DEBUG_PutString(buf);
-    }
-}
-
 /* =========================================================================
  * main
  * ========================================================================= */
@@ -251,7 +227,7 @@ int main(void)
         
         // Always run on tick definition
         // These are by state but only run when in the given state
-        // Per state logiv before making acontrol packet or telem etc.
+        // Per-state logic before making a control packet or telem etc.
         app_stby_tick(&ctx);
         app_manual_tick(&ctx);  // For MANU substates
         app_auto_tick(&ctx);  // For AUTO substates
