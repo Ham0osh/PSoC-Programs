@@ -529,12 +529,15 @@ static void tracking_pid_step(app_ctx_t *ctx)
     float e_pan  = (float)ctx->track_cx_last * CENTROID_C_LSB_MRAD;
     float e_tilt = (float)ctx->track_cy_last * CENTROID_C_LSB_MRAD;
 
+    // Image convention from the SBC: +cx = right, +cy = DOWN.
+    // The asymmetric sign pair below is DELIBERATE, not a typo: tilt is negated here
+    // to reconcile the image's downward +cy with the gimbal's upward +tilt. Do NOT
+    // "tidy" this into a matching pair -- tilt then becomes positive feedback and the
+    // gimbal runs away.
     ctx->track_pan_cmd  =  track_axis(e_pan,  ctx->track_de_pan,
                                       &ctx->track_i_pan,  dt, rmax, kp, ki, kd, igate);
     ctx->track_tilt_cmd = -track_axis(e_tilt, ctx->track_de_tilt,
                                       &ctx->track_i_tilt, dt, rmax, kp, ki, kd, igate);
-    // +cy = up
-    // +cx = right
 }
 
 // Fixed-rate control tick. Called once per CONTROL_PERIOD_MS from main's TX gate,
@@ -596,12 +599,16 @@ void app_control_tick(app_ctx_t *ctx)
         ctx->track_rx_ms_prev  = rx_ms;
         ctx->track_d_valid     = 1u;
     } else if (rx_ms != ctx->track_rx_ms_prev) {
-        // Genuinely new sample: derivative-on-measurement in the sensor clock.
-        // Setpoint is 0 (centroid IS the error), so d-on-measurement = -de/dt.
+        // Genuinely new sample: differentiate the error in the sensor clock.
+        // NOT derivative-on-measurement: the usual -dy/dt negation is a conversion
+        // from measurement back to error, and e is ALREADY defined as +y above
+        // ("centroid IS the error"). That sign is folded into e, so P, I and D must
+        // all see the same quantity: de = +de/dt. Negating here applies the flip
+        // twice and makes D fight P (worse with larger Kd).
         float dt_d = (float)(rx_ms - ctx->track_rx_ms_prev) * 1e-3f;
         if (dt_d > 0.0f) {
-            ctx->track_de_pan  = -(e_pan  - ctx->track_e_prev_pan)  / dt_d;
-            ctx->track_de_tilt = -(e_tilt - ctx->track_e_prev_tilt) / dt_d;
+            ctx->track_de_pan  = (e_pan  - ctx->track_e_prev_pan)  / dt_d;
+            ctx->track_de_tilt = (e_tilt - ctx->track_e_prev_tilt) / dt_d;
         }
         ctx->track_e_prev_pan  = e_pan;
         ctx->track_e_prev_tilt = e_tilt;
