@@ -50,6 +50,12 @@
 #define NUDGE_SETTLE_DEG  0.05f   /* "arrived" tolerance */
 #define NUDGE_MIN_DWELL_MS 150u   /* hold long enough for the step to land */
 #define NUDGE_TIMEOUT_MS  2000u   /* give up if it never settles */
+
+/* Hard ceiling on a rate burst, independent of the requested duration. The SBC
+   range-checks rate_burst_dur_ms, but the SBC is not what moves the motor: a
+   corrupted duration, or a caller passing something absurd, must not be able to
+   command an unbounded slew. The bound belongs on the side that owns the actuator. */
+#define RATE_BURST_MAX_MS 5000u
     
 // HFSM states %==============================================================%
 // ROOT is a sentinel; STBY/MANU/AUTO/ERROR are parents (never set directly).

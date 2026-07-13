@@ -108,19 +108,27 @@ uint8_t key_manu_joystick(app_ctx_t *ctx, char k)
     }
 }
 
-// Auto releases nudge flag once stationary.
+// Expires a rate burst, and auto-releases the nudge flag once stationary.
 void app_manual_tick(app_ctx_t *ctx)
 {
+    // Rate-burst expiry FIRST, ahead of both nudge guards below. It has nothing to do
+    // with nudge_hold, and STARTING a burst deliberately clears nudge_hold (see
+    // app_statemachine.c), so gating this behind nudge_hold made the timeout
+    // unreachable by construction: the burst ran until the state was left. Do not move
+    // this below the early-returns.
+    if (ctx->rate_burst_active) {
+        uint32_t burst_ms = g_tick_ms - ctx->rate_burst_start_ms;
+        // Expire on the requested duration OR the hard ceiling, whichever comes first.
+        // The ceiling also catches dur_ms == 0 and any corrupted/absurd duration.
+        if (burst_ms >= ctx->rate_burst_dur_ms || burst_ms >= RATE_BURST_MAX_MS) {
+            ctx->rate_burst_active = 0u;
+            UART_DEBUG_PutString("[MANU] rate burst complete -> vel=0\r\n");
+        }
+    }
+
     if (!ctx->nudge_hold) return;
     uint32_t elapsed = g_tick_ms - ctx->nudge_start_ms;
     if (elapsed < NUDGE_MIN_DWELL_MS) return;  // Wait for the nudge to land
-
-    // Rate burst duration. Precedence over nudge hold.
-    if (ctx->rate_burst_active &&
-        (g_tick_ms - ctx->rate_burst_start_ms) >= ctx->rate_burst_dur_ms) {
-        ctx->rate_burst_active = 0u;
-        UART_DEBUG_PutString("[MANU] rate burst complete -> vel=0\r\n");
-    }
 
     float p, t;
     uint8_t arrived = 0u;
