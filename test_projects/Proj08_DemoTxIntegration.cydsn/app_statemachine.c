@@ -463,8 +463,18 @@ uint8_t app_dispatch_key(app_ctx_t *ctx, char key)
 {
     if (ctx->state >= STATE_COUNT) return 0;  // Guard on real states
 
-    if (ctx->fatal_latched)  // Locked out if in FATAL error.
-        return (key == KEY_CTRL_R) ? handle_global_key(ctx, key) : 0;
+    // Locked out if in FATAL error. Say WHY rather than silently swallowing the key:
+    // a dead console with no explanation is indistinguishable from a hung MCU.
+    if (ctx->fatal_latched) {
+        if (key == KEY_CTRL_R) return handle_global_key(ctx, key);
+        char b[128];
+        snprintf(b, sizeof b,
+                 "\r\n[FATAL] input locked: %s\r\n"
+                 "        press Ctrl+R to clear the latch\r\n> ",
+                 ctx->err_msg ? ctx->err_msg : "(no reason recorded)");
+        UART_DEBUG_PutString(b);
+        return 0;
+    }
 
     if (handle_global_key(ctx, key)) return 1;  // Handle global keys first
 

@@ -67,8 +67,10 @@ uint8_t guard_auto_acq_gps(const app_ctx_t *ctx)
 
 void app_auto_tick(app_ctx_t *ctx)
 {
-    // AUTO_HOME
-    if (ctx->state == AUTO_HOME && ctx->nudge_hold) {
+    // AUTO_HOME. Gated on home_active, NOT nudge_hold: AUTO_HOME borrows the nudge
+    // overlay to produce motion, but nudge_hold is owned by nudge/rate-burst and
+    // clearing it must not be able to strand this state (see app_ctx.h).
+    if (ctx->state == AUTO_HOME && ctx->home_active) {
         uint32_t elapsed = g_tick_ms - ctx->nudge_start_ms;
         if (elapsed >= NUDGE_MIN_DWELL_MS) {
             float p, t;
@@ -202,14 +204,19 @@ void entry_auto_home(app_ctx_t *ctx)
     ctx->nudge_base_tilt_deg = tilt;
     ctx->tgt_pan_deg         = ctx->origin_pan_deg;  // TODO: Do we actually use these??
     ctx->tgt_tilt_deg        = ctx->origin_tilt_deg;
-    ctx->nudge_hold          = 1u;  // Why are we triggering a nudge?
+    // AUTO_HOME produces motion by borrowing the nudge overlay: nudge_hold makes
+    // app_build_control emit build_manu_joystick, which streams the absolute target.
+    // home_active is what actually gates this state's arrival/timeout logic.
+    ctx->nudge_hold          = 1u;
+    ctx->home_active         = 1u;
     ctx->nudge_start_ms      = g_tick_ms;
 }
 
 void exit_auto_home(app_ctx_t *ctx)
 {
-    // Clear any nudge hold
-    ctx->nudge_hold = 0u;
+    // Clear any nudge hold and this state's own liveness flag
+    ctx->nudge_hold  = 0u;
+    ctx->home_active = 0u;
     // Flush centroid after slew.
     sbc_discard_centroid(STREAM_COARSE);
     // Reset return stby flag to default

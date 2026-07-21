@@ -199,6 +199,12 @@ typedef struct {
 
     // TEMP: Manual control vars
     uint8_t  nudge_hold;          // 1 = streaming absolute target; 0 = joystick rate
+    // AUTO_HOME's own liveness flag. AUTO_HOME *moves* by borrowing the nudge
+    // overlay (it sets nudge_hold so app_build_control emits build_manu_joystick),
+    // but its arrival/timeout logic must NOT be gated on nudge_hold: that flag is
+    // owned by nudge and rate-burst, and anything clearing it would strand AUTO_HOME
+    // forever with no error and no transition. Gate completion on this instead.
+    uint8_t  home_active;         // 1 while AUTO_HOME is slewing to origin
     uint32_t nudge_start_ms;      // episode start, for the release timeout
     float    nudge_base_pan_deg;  // attitude captured at episode start
     float    nudge_base_tilt_deg;
