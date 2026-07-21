@@ -1,4 +1,4 @@
-ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccyUIdjd.s 			page 1
+ARM GAS  C:\Users\JENNEW~1\AppData\Local\Temp\ccM4G226.s 			page 1
 
 
    1              		.syntax unified
@@ -58,7 +58,7 @@ ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccyUIdjd.s 			page 1
   29:psoc_eeprom.c ****  * slot_id_to_row
   30:psoc_eeprom.c ****  * Maps a slot ID to its fixed EEPROM row number.
   31:psoc_eeprom.c ****  * Returns 0xFF if the slot ID is unknown.
-ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccyUIdjd.s 			page 2
+ARM GAS  C:\Users\JENNEW~1\AppData\Local\Temp\ccM4G226.s 			page 2
 
 
   32:psoc_eeprom.c ****  * Add a case here whenever a new slot is defined in the header.
@@ -118,7 +118,7 @@ ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccyUIdjd.s 			page 1
   70 0028 7047     		bx	lr
   71              		.cfi_endproc
   72              	.LFE63:
-ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccyUIdjd.s 			page 3
+ARM GAS  C:\Users\JENNEW~1\AppData\Local\Temp\ccM4G226.s 			page 3
 
 
   73              		.size	slot_id_to_row, .-slot_id_to_row
@@ -178,7 +178,7 @@ ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccyUIdjd.s 			page 1
  116              		.cfi_def_cfa_offset 4
  117 0032 BD46     		mov	sp, r7
  118              		.cfi_def_cfa_register 13
-ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccyUIdjd.s 			page 4
+ARM GAS  C:\Users\JENNEW~1\AppData\Local\Temp\ccM4G226.s 			page 4
 
 
  119              		@ sp needed
@@ -238,7 +238,7 @@ ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccyUIdjd.s 			page 1
  162 0026 1946     		mov	r1, r3
  163 0028 BB79     		ldrb	r3, [r7, #6]	@ zero_extendqisi2
  164 002a 1A46     		mov	r2, r3
-ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccyUIdjd.s 			page 5
+ARM GAS  C:\Users\JENNEW~1\AppData\Local\Temp\ccM4G226.s 			page 5
 
 
  165 002c 3868     		ldr	r0, [r7]
@@ -298,7 +298,7 @@ ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccyUIdjd.s 			page 1
  210              	psoc_eeprom_write:
  211              	.LFB67:
   74:psoc_eeprom.c **** 
-ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccyUIdjd.s 			page 6
+ARM GAS  C:\Users\JENNEW~1\AppData\Local\Temp\ccM4G226.s 			page 6
 
 
   75:psoc_eeprom.c **** /* ============================================================
@@ -358,7 +358,7 @@ ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccyUIdjd.s 			page 1
   85:psoc_eeprom.c ****     if (row == 0xFFu) return 0u;
  256              		.loc 1 85 0
  257 0036 FB7F     		ldrb	r3, [r7, #31]	@ zero_extendqisi2
-ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccyUIdjd.s 			page 7
+ARM GAS  C:\Users\JENNEW~1\AppData\Local\Temp\ccM4G226.s 			page 7
 
 
  258 0038 FF2B     		cmp	r3, #255
@@ -418,7 +418,7 @@ ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccyUIdjd.s 			page 1
  298 0082 00E0     		b	.L19
  299              	.L17:
  300              		.loc 1 99 0 discriminator 2
-ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccyUIdjd.s 			page 8
+ARM GAS  C:\Users\JENNEW~1\AppData\Local\Temp\ccM4G226.s 			page 8
 
 
  301 0084 0023     		movs	r3, #0
@@ -478,7 +478,7 @@ ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccyUIdjd.s 			page 1
  347              	.L21:
  348              		.loc 1 107 0 discriminator 3
  349 001c 0023     		movs	r3, #0
-ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccyUIdjd.s 			page 9
+ARM GAS  C:\Users\JENNEW~1\AppData\Local\Temp\ccM4G226.s 			page 9
 
 
  350 001e 28E0     		b	.L23
@@ -538,7 +538,7 @@ ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccyUIdjd.s 			page 1
  393              	.L26:
  119:psoc_eeprom.c **** 
  120:psoc_eeprom.c ****     /* Copy data out. */
-ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccyUIdjd.s 			page 10
+ARM GAS  C:\Users\JENNEW~1\AppData\Local\Temp\ccM4G226.s 			page 10
 
 
  121:psoc_eeprom.c ****     read_row_data(row, out, len);
@@ -564,1114 +564,1583 @@ ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccyUIdjd.s 			page 1
  411              		.cfi_endproc
  412              	.LFE68:
  413              		.size	psoc_eeprom_read, .-psoc_eeprom_read
- 414 007a 00BF     		.section	.text.psoc_eeprom_erase_slot,"ax",%progbits
+ 414 007a 00BF     		.section	.text.psoc_eeprom_write_blob,"ax",%progbits
  415              		.align	2
- 416              		.global	psoc_eeprom_erase_slot
+ 416              		.global	psoc_eeprom_write_blob
  417              		.thumb
  418              		.thumb_func
- 419              		.type	psoc_eeprom_erase_slot, %function
- 420              	psoc_eeprom_erase_slot:
+ 419              		.type	psoc_eeprom_write_blob, %function
+ 420              	psoc_eeprom_write_blob:
  421              	.LFB69:
  124:psoc_eeprom.c **** 
  125:psoc_eeprom.c **** /* ============================================================
- 126:psoc_eeprom.c ****  * psoc_eeprom_erase_slot
- 127:psoc_eeprom.c ****  * Overwrites the slot's row with zeros, invalidating the magic.
- 128:psoc_eeprom.c ****  * ============================================================ */
- 129:psoc_eeprom.c **** void psoc_eeprom_erase_slot(uint8 slot_id)
- 130:psoc_eeprom.c **** {
- 422              		.loc 1 130 0
+ 126:psoc_eeprom.c ****  * psoc_eeprom_write_blob
+ 127:psoc_eeprom.c ****  * Writes a contiguous multi-row blob (no per-row framing). Used for payloads
+ 128:psoc_eeprom.c ****  * larger than one slot row; the caller's struct owns its own magic/CRC.
+ 129:psoc_eeprom.c ****  * ============================================================ */
+ 130:psoc_eeprom.c **** uint8 psoc_eeprom_write_blob(uint8 base_row, uint8 n_rows, const void *data, uint16 len)
+ 131:psoc_eeprom.c **** {
+ 422              		.loc 1 131 0
  423              		.cfi_startproc
- 424              		@ args = 0, pretend = 0, frame = 32
+ 424              		@ args = 0, pretend = 0, frame = 40
  425              		@ frame_needed = 1, uses_anonymous_args = 0
  426 0000 80B5     		push	{r7, lr}
  427              		.cfi_def_cfa_offset 8
  428              		.cfi_offset 7, -8
  429              		.cfi_offset 14, -4
- 430 0002 88B0     		sub	sp, sp, #32
- 431              		.cfi_def_cfa_offset 40
+ 430 0002 8AB0     		sub	sp, sp, #40
+ 431              		.cfi_def_cfa_offset 48
  432 0004 00AF     		add	r7, sp, #0
  433              		.cfi_def_cfa_register 7
- 434 0006 0346     		mov	r3, r0
- 435 0008 FB71     		strb	r3, [r7, #7]
- 131:psoc_eeprom.c ****     uint8 row = slot_id_to_row(slot_id);
- 436              		.loc 1 131 0
- 437 000a FB79     		ldrb	r3, [r7, #7]	@ zero_extendqisi2
- 438 000c 1846     		mov	r0, r3
- 439 000e FFF7FEFF 		bl	slot_id_to_row
-ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccyUIdjd.s 			page 11
+ 434 0006 3A60     		str	r2, [r7]
+ 435 0008 1A46     		mov	r2, r3
+ 436 000a 0346     		mov	r3, r0
+ 437 000c FB71     		strb	r3, [r7, #7]
+ 438 000e 0B46     		mov	r3, r1
+ 439 0010 BB71     		strb	r3, [r7, #6]
+ARM GAS  C:\Users\JENNEW~1\AppData\Local\Temp\ccM4G226.s 			page 11
 
 
- 440 0012 0346     		mov	r3, r0
- 441 0014 FB77     		strb	r3, [r7, #31]
- 132:psoc_eeprom.c ****     if (row == 0xFFu) return;
+ 440 0012 1346     		mov	r3, r2	@ movhi
+ 441 0014 BB80     		strh	r3, [r7, #4]	@ movhi
+ 132:psoc_eeprom.c ****     if (!data || n_rows == 0u) return 0u;
  442              		.loc 1 132 0
- 443 0016 FB7F     		ldrb	r3, [r7, #31]	@ zero_extendqisi2
- 444 0018 FF2B     		cmp	r3, #255
- 445 001a 10D0     		beq	.L30
- 133:psoc_eeprom.c **** 
- 134:psoc_eeprom.c ****     uint8 zeros[PSOC_EEPROM_ROW_SIZE];
- 135:psoc_eeprom.c ****     memset(zeros, 0, sizeof(zeros));
- 446              		.loc 1 135 0
- 447 001c 07F10C03 		add	r3, r7, #12
- 448 0020 1022     		movs	r2, #16
- 449 0022 0021     		movs	r1, #0
- 450 0024 1846     		mov	r0, r3
- 451 0026 FFF7FEFF 		bl	memset
+ 443 0016 3B68     		ldr	r3, [r7]
+ 444 0018 002B     		cmp	r3, #0
+ 445 001a 02D0     		beq	.L28
+ 446              		.loc 1 132 0 is_stmt 0 discriminator 2
+ 447 001c BB79     		ldrb	r3, [r7, #6]	@ zero_extendqisi2
+ 448 001e 002B     		cmp	r3, #0
+ 449 0020 01D1     		bne	.L29
+ 450              	.L28:
+ 451              		.loc 1 132 0 discriminator 3
+ 452 0022 0023     		movs	r3, #0
+ 453 0024 51E0     		b	.L30
+ 454              	.L29:
+ 133:psoc_eeprom.c ****     if (len > (uint16)n_rows * PSOC_EEPROM_ROW_SIZE) return 0u;
+ 455              		.loc 1 133 0 is_stmt 1
+ 456 0026 BA88     		ldrh	r2, [r7, #4]
+ 457 0028 BB79     		ldrb	r3, [r7, #6]	@ zero_extendqisi2
+ 458 002a 1B01     		lsls	r3, r3, #4
+ 459 002c 9A42     		cmp	r2, r3
+ 460 002e 01D9     		bls	.L31
+ 461              		.loc 1 133 0 is_stmt 0 discriminator 1
+ 462 0030 0023     		movs	r3, #0
+ 463 0032 4AE0     		b	.L30
+ 464              	.L31:
+ 134:psoc_eeprom.c **** 
+ 135:psoc_eeprom.c ****     const uint8 *src = (const uint8 *)data;
+ 465              		.loc 1 135 0 is_stmt 1
+ 466 0034 3B68     		ldr	r3, [r7]
+ 467 0036 3B62     		str	r3, [r7, #32]
  136:psoc_eeprom.c ****     EEPROM_CONFIG_UpdateTemperature();
- 452              		.loc 1 136 0
- 453 002a FFF7FEFF 		bl	EEPROM_CONFIG_UpdateTemperature
- 137:psoc_eeprom.c ****     (void)EEPROM_CONFIG_Write(zeros, row);
- 454              		.loc 1 137 0
- 455 002e FA7F     		ldrb	r2, [r7, #31]	@ zero_extendqisi2
- 456 0030 07F10C03 		add	r3, r7, #12
- 457 0034 1146     		mov	r1, r2
- 458 0036 1846     		mov	r0, r3
- 459 0038 FFF7FEFF 		bl	EEPROM_CONFIG_Write
- 460 003c 00E0     		b	.L27
- 461              	.L30:
- 132:psoc_eeprom.c **** 
- 462              		.loc 1 132 0
- 463 003e 00BF     		nop
- 464              	.L27:
- 138:psoc_eeprom.c **** }
- 465              		.loc 1 138 0
- 466 0040 2037     		adds	r7, r7, #32
- 467              		.cfi_def_cfa_offset 8
- 468 0042 BD46     		mov	sp, r7
- 469              		.cfi_def_cfa_register 13
- 470              		@ sp needed
- 471 0044 80BD     		pop	{r7, pc}
- 472              		.cfi_endproc
- 473              	.LFE69:
- 474              		.size	psoc_eeprom_erase_slot, .-psoc_eeprom_erase_slot
- 475 0046 00BF     		.section	.text.psoc_eeprom_erase_all,"ax",%progbits
- 476              		.align	2
- 477              		.global	psoc_eeprom_erase_all
- 478              		.thumb
- 479              		.thumb_func
- 480              		.type	psoc_eeprom_erase_all, %function
- 481              	psoc_eeprom_erase_all:
- 482              	.LFB70:
- 139:psoc_eeprom.c **** 
- 140:psoc_eeprom.c **** /* ============================================================
- 141:psoc_eeprom.c ****  * psoc_eeprom_erase_all
- 142:psoc_eeprom.c ****  * Erases all known slots.
- 143:psoc_eeprom.c ****  * ============================================================ */
- 144:psoc_eeprom.c **** void psoc_eeprom_erase_all(void)
-ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccyUIdjd.s 			page 12
+ 468              		.loc 1 136 0
+ 469 0038 FFF7FEFF 		bl	EEPROM_CONFIG_UpdateTemperature
+ 470              	.LBB2:
+ 137:psoc_eeprom.c ****     for (uint8 i = 0u; i < n_rows; i++) {
+ 471              		.loc 1 137 0
+ 472 003c 0023     		movs	r3, #0
+ 473 003e 87F82730 		strb	r3, [r7, #39]
+ 474 0042 3CE0     		b	.L32
+ 475              	.L38:
+ 476              	.LBB3:
+ 138:psoc_eeprom.c ****         uint8 row_buf[PSOC_EEPROM_ROW_SIZE];
+ 139:psoc_eeprom.c ****         memset(row_buf, 0, sizeof(row_buf));
+ 477              		.loc 1 139 0
+ 478 0044 07F10C03 		add	r3, r7, #12
+ 479 0048 1022     		movs	r2, #16
+ 480 004a 0021     		movs	r1, #0
+ 481 004c 1846     		mov	r0, r3
+ 482 004e FFF7FEFF 		bl	memset
+ 140:psoc_eeprom.c ****         uint16 off = (uint16)i * PSOC_EEPROM_ROW_SIZE;
+ 483              		.loc 1 140 0
+ 484 0052 97F82730 		ldrb	r3, [r7, #39]	@ zero_extendqisi2
+ 485 0056 9BB2     		uxth	r3, r3
+ 486 0058 1B01     		lsls	r3, r3, #4
+ 487 005a FB83     		strh	r3, [r7, #30]	@ movhi
+ARM GAS  C:\Users\JENNEW~1\AppData\Local\Temp\ccM4G226.s 			page 12
 
 
- 145:psoc_eeprom.c **** {
- 483              		.loc 1 145 0
- 484              		.cfi_startproc
- 485              		@ args = 0, pretend = 0, frame = 0
- 486              		@ frame_needed = 1, uses_anonymous_args = 0
- 487 0000 80B5     		push	{r7, lr}
- 488              		.cfi_def_cfa_offset 8
- 489              		.cfi_offset 7, -8
- 490              		.cfi_offset 14, -4
- 491 0002 00AF     		add	r7, sp, #0
- 492              		.cfi_def_cfa_register 7
- 146:psoc_eeprom.c ****     psoc_eeprom_erase_slot(PSOC_EEPROM_SLOT_JOY_CAL);
- 493              		.loc 1 146 0
- 494 0004 0120     		movs	r0, #1
- 495 0006 FFF7FEFF 		bl	psoc_eeprom_erase_slot
- 147:psoc_eeprom.c ****     psoc_eeprom_erase_slot(PSOC_EEPROM_SLOT_JOY_SENSE);
- 496              		.loc 1 147 0
- 497 000a 0220     		movs	r0, #2
- 498 000c FFF7FEFF 		bl	psoc_eeprom_erase_slot
- 148:psoc_eeprom.c ****     /* Add erase calls here for new slots. */
- 149:psoc_eeprom.c **** }
- 499              		.loc 1 149 0
- 500 0010 00BF     		nop
- 501 0012 80BD     		pop	{r7, pc}
- 502              		.cfi_endproc
- 503              	.LFE70:
- 504              		.size	psoc_eeprom_erase_all, .-psoc_eeprom_erase_all
- 505              		.text
- 506              	.Letext0:
- 507              		.file 2 "c:\\program files (x86)\\cypress\\psoc creator\\4.4\\psoc creator\\import\\gnu\\arm\\5.4.
- 508              		.file 3 "c:\\program files (x86)\\cypress\\psoc creator\\4.4\\psoc creator\\import\\gnu\\arm\\5.4.
- 509              		.file 4 "Generated_Source\\PSoC5/cytypes.h"
- 510              		.file 5 "Generated_Source\\PSoC5/core_cm3.h"
- 511              		.section	.debug_info,"",%progbits
- 512              	.Ldebug_info0:
- 513 0000 D7020000 		.4byte	0x2d7
- 514 0004 0400     		.2byte	0x4
- 515 0006 00000000 		.4byte	.Ldebug_abbrev0
- 516 000a 04       		.byte	0x4
- 517 000b 01       		.uleb128 0x1
- 518 000c 6E000000 		.4byte	.LASF32
- 519 0010 0C       		.byte	0xc
- 520 0011 45020000 		.4byte	.LASF33
- 521 0015 00000000 		.4byte	.LASF34
- 522 0019 00000000 		.4byte	.Ldebug_ranges0+0
- 523 001d 00000000 		.4byte	0
- 524 0021 00000000 		.4byte	.Ldebug_line0
- 525 0025 02       		.uleb128 0x2
- 526 0026 01       		.byte	0x1
- 527 0027 06       		.byte	0x6
- 528 0028 8E020000 		.4byte	.LASF0
- 529 002c 02       		.uleb128 0x2
- 530 002d 01       		.byte	0x1
- 531 002e 08       		.byte	0x8
- 532 002f 4D010000 		.4byte	.LASF1
- 533 0033 02       		.uleb128 0x2
- 534 0034 02       		.byte	0x2
-ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccyUIdjd.s 			page 13
+ 141:psoc_eeprom.c ****         uint16 chunk = (len > off) ? (len - off) : 0u;
+ 488              		.loc 1 141 0
+ 489 005c BA88     		ldrh	r2, [r7, #4]
+ 490 005e FB8B     		ldrh	r3, [r7, #30]
+ 491 0060 9A42     		cmp	r2, r3
+ 492 0062 04D9     		bls	.L33
+ 493              		.loc 1 141 0 is_stmt 0 discriminator 1
+ 494 0064 BA88     		ldrh	r2, [r7, #4]	@ movhi
+ 495 0066 FB8B     		ldrh	r3, [r7, #30]	@ movhi
+ 496 0068 D31A     		subs	r3, r2, r3
+ 497 006a 9BB2     		uxth	r3, r3
+ 498 006c 00E0     		b	.L34
+ 499              	.L33:
+ 500              		.loc 1 141 0 discriminator 2
+ 501 006e 0023     		movs	r3, #0
+ 502              	.L34:
+ 503              		.loc 1 141 0 discriminator 4
+ 504 0070 BB84     		strh	r3, [r7, #36]	@ movhi
+ 142:psoc_eeprom.c ****         if (chunk > PSOC_EEPROM_ROW_SIZE) chunk = PSOC_EEPROM_ROW_SIZE;
+ 505              		.loc 1 142 0 is_stmt 1 discriminator 4
+ 506 0072 BB8C     		ldrh	r3, [r7, #36]
+ 507 0074 102B     		cmp	r3, #16
+ 508 0076 01D9     		bls	.L35
+ 509              		.loc 1 142 0 is_stmt 0 discriminator 1
+ 510 0078 1023     		movs	r3, #16
+ 511 007a BB84     		strh	r3, [r7, #36]	@ movhi
+ 512              	.L35:
+ 143:psoc_eeprom.c ****         if (chunk > 0u) memcpy(row_buf, src + off, chunk);
+ 513              		.loc 1 143 0 is_stmt 1
+ 514 007c BB8C     		ldrh	r3, [r7, #36]
+ 515 007e 002B     		cmp	r3, #0
+ 516 0080 08D0     		beq	.L36
+ 517              		.loc 1 143 0 is_stmt 0 discriminator 1
+ 518 0082 FB8B     		ldrh	r3, [r7, #30]
+ 519 0084 3A6A     		ldr	r2, [r7, #32]
+ 520 0086 D118     		adds	r1, r2, r3
+ 521 0088 BA8C     		ldrh	r2, [r7, #36]
+ 522 008a 07F10C03 		add	r3, r7, #12
+ 523 008e 1846     		mov	r0, r3
+ 524 0090 FFF7FEFF 		bl	memcpy
+ 525              	.L36:
+ 144:psoc_eeprom.c ****         if (EEPROM_CONFIG_Write(row_buf, (uint8)(base_row + i)) != CYRET_SUCCESS)
+ 526              		.loc 1 144 0 is_stmt 1
+ 527 0094 FA79     		ldrb	r2, [r7, #7]
+ 528 0096 97F82730 		ldrb	r3, [r7, #39]
+ 529 009a 1344     		add	r3, r3, r2
+ 530 009c DAB2     		uxtb	r2, r3
+ 531 009e 07F10C03 		add	r3, r7, #12
+ 532 00a2 1146     		mov	r1, r2
+ 533 00a4 1846     		mov	r0, r3
+ 534 00a6 FFF7FEFF 		bl	EEPROM_CONFIG_Write
+ 535 00aa 0346     		mov	r3, r0
+ 536 00ac 002B     		cmp	r3, #0
+ 537 00ae 01D0     		beq	.L37
+ 145:psoc_eeprom.c ****             return 0u;
+ 538              		.loc 1 145 0
+ 539 00b0 0023     		movs	r3, #0
+ARM GAS  C:\Users\JENNEW~1\AppData\Local\Temp\ccM4G226.s 			page 13
 
 
- 535 0035 05       		.byte	0x5
- 536 0036 53020000 		.4byte	.LASF2
- 537 003a 02       		.uleb128 0x2
- 538 003b 02       		.byte	0x2
- 539 003c 07       		.byte	0x7
- 540 003d 6D010000 		.4byte	.LASF3
- 541 0041 03       		.uleb128 0x3
- 542 0042 FC000000 		.4byte	.LASF9
- 543 0046 02       		.byte	0x2
- 544 0047 3F       		.byte	0x3f
- 545 0048 4C000000 		.4byte	0x4c
- 546 004c 02       		.uleb128 0x2
- 547 004d 04       		.byte	0x4
- 548 004e 05       		.byte	0x5
- 549 004f 79020000 		.4byte	.LASF4
- 550 0053 02       		.uleb128 0x2
- 551 0054 04       		.byte	0x4
- 552 0055 07       		.byte	0x7
- 553 0056 5B010000 		.4byte	.LASF5
- 554 005a 02       		.uleb128 0x2
- 555 005b 08       		.byte	0x8
- 556 005c 05       		.byte	0x5
- 557 005d 0F020000 		.4byte	.LASF6
- 558 0061 02       		.uleb128 0x2
- 559 0062 08       		.byte	0x8
- 560 0063 07       		.byte	0x7
- 561 0064 E7010000 		.4byte	.LASF7
- 562 0068 04       		.uleb128 0x4
- 563 0069 04       		.byte	0x4
- 564 006a 05       		.byte	0x5
- 565 006b 696E7400 		.ascii	"int\000"
- 566 006f 02       		.uleb128 0x2
- 567 0070 04       		.byte	0x4
- 568 0071 07       		.byte	0x7
- 569 0072 CF010000 		.4byte	.LASF8
- 570 0076 03       		.uleb128 0x3
- 571 0077 FE010000 		.4byte	.LASF10
- 572 007b 03       		.byte	0x3
- 573 007c 2C       		.byte	0x2c
- 574 007d 41000000 		.4byte	0x41
- 575 0081 05       		.uleb128 0x5
- 576 0082 73020000 		.4byte	.LASF11
- 577 0086 04       		.byte	0x4
- 578 0087 E901     		.2byte	0x1e9
- 579 0089 2C000000 		.4byte	0x2c
- 580 008d 05       		.uleb128 0x5
- 581 008e B2010000 		.4byte	.LASF12
- 582 0092 04       		.byte	0x4
- 583 0093 EA01     		.2byte	0x1ea
- 584 0095 3A000000 		.4byte	0x3a
- 585 0099 02       		.uleb128 0x2
- 586 009a 04       		.byte	0x4
- 587 009b 04       		.byte	0x4
- 588 009c 28010000 		.4byte	.LASF13
- 589 00a0 02       		.uleb128 0x2
- 590 00a1 08       		.byte	0x8
- 591 00a2 04       		.byte	0x4
-ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccyUIdjd.s 			page 14
+ 540 00b2 0AE0     		b	.L30
+ 541              	.L37:
+ 542              	.LBE3:
+ 137:psoc_eeprom.c ****         uint8 row_buf[PSOC_EEPROM_ROW_SIZE];
+ 543              		.loc 1 137 0
+ 544 00b4 97F82730 		ldrb	r3, [r7, #39]	@ zero_extendqisi2
+ 545 00b8 0133     		adds	r3, r3, #1
+ 546 00ba 87F82730 		strb	r3, [r7, #39]
+ 547              	.L32:
+ 137:psoc_eeprom.c ****         uint8 row_buf[PSOC_EEPROM_ROW_SIZE];
+ 548              		.loc 1 137 0 is_stmt 0 discriminator 1
+ 549 00be 97F82720 		ldrb	r2, [r7, #39]	@ zero_extendqisi2
+ 550 00c2 BB79     		ldrb	r3, [r7, #6]	@ zero_extendqisi2
+ 551 00c4 9A42     		cmp	r2, r3
+ 552 00c6 BDD3     		bcc	.L38
+ 553              	.LBE2:
+ 146:psoc_eeprom.c ****     }
+ 147:psoc_eeprom.c ****     return 1u;
+ 554              		.loc 1 147 0 is_stmt 1
+ 555 00c8 0123     		movs	r3, #1
+ 556              	.L30:
+ 148:psoc_eeprom.c **** }
+ 557              		.loc 1 148 0
+ 558 00ca 1846     		mov	r0, r3
+ 559 00cc 2837     		adds	r7, r7, #40
+ 560              		.cfi_def_cfa_offset 8
+ 561 00ce BD46     		mov	sp, r7
+ 562              		.cfi_def_cfa_register 13
+ 563              		@ sp needed
+ 564 00d0 80BD     		pop	{r7, pc}
+ 565              		.cfi_endproc
+ 566              	.LFE69:
+ 567              		.size	psoc_eeprom_write_blob, .-psoc_eeprom_write_blob
+ 568 00d2 00BF     		.section	.text.psoc_eeprom_read_blob,"ax",%progbits
+ 569              		.align	2
+ 570              		.global	psoc_eeprom_read_blob
+ 571              		.thumb
+ 572              		.thumb_func
+ 573              		.type	psoc_eeprom_read_blob, %function
+ 574              	psoc_eeprom_read_blob:
+ 575              	.LFB70:
+ 149:psoc_eeprom.c **** 
+ 150:psoc_eeprom.c **** /* ============================================================
+ 151:psoc_eeprom.c ****  * psoc_eeprom_read_blob
+ 152:psoc_eeprom.c ****  * Reads a contiguous multi-row blob by direct EE memory access.
+ 153:psoc_eeprom.c ****  * ============================================================ */
+ 154:psoc_eeprom.c **** uint8 psoc_eeprom_read_blob(uint8 base_row, void *out, uint16 len)
+ 155:psoc_eeprom.c **** {
+ 576              		.loc 1 155 0
+ 577              		.cfi_startproc
+ 578              		@ args = 0, pretend = 0, frame = 16
+ 579              		@ frame_needed = 1, uses_anonymous_args = 0
+ 580 0000 80B5     		push	{r7, lr}
+ 581              		.cfi_def_cfa_offset 8
+ 582              		.cfi_offset 7, -8
+ 583              		.cfi_offset 14, -4
+ 584 0002 84B0     		sub	sp, sp, #16
+ARM GAS  C:\Users\JENNEW~1\AppData\Local\Temp\ccM4G226.s 			page 14
 
 
- 592 00a3 12010000 		.4byte	.LASF14
- 593 00a7 02       		.uleb128 0x2
- 594 00a8 01       		.byte	0x1
- 595 00a9 08       		.byte	0x8
- 596 00aa 2E020000 		.4byte	.LASF15
- 597 00ae 05       		.uleb128 0x5
- 598 00af 65000000 		.4byte	.LASF16
- 599 00b3 04       		.byte	0x4
- 600 00b4 8B02     		.2byte	0x28b
- 601 00b6 53000000 		.4byte	0x53
- 602 00ba 02       		.uleb128 0x2
- 603 00bb 08       		.byte	0x8
- 604 00bc 04       		.byte	0x4
- 605 00bd 82020000 		.4byte	.LASF17
- 606 00c1 02       		.uleb128 0x2
- 607 00c2 04       		.byte	0x4
- 608 00c3 07       		.byte	0x7
- 609 00c4 06020000 		.4byte	.LASF18
- 610 00c8 06       		.uleb128 0x6
- 611 00c9 04       		.byte	0x4
- 612 00ca 07       		.uleb128 0x7
- 613 00cb 04       		.byte	0x4
- 614 00cc D0000000 		.4byte	0xd0
- 615 00d0 08       		.uleb128 0x8
- 616 00d1 09       		.uleb128 0x9
- 617 00d2 19010000 		.4byte	.LASF19
- 618 00d6 01       		.byte	0x1
- 619 00d7 22       		.byte	0x22
- 620 00d8 81000000 		.4byte	0x81
- 621 00dc 00000000 		.4byte	.LFB63
- 622 00e0 2A000000 		.4byte	.LFE63-.LFB63
- 623 00e4 01       		.uleb128 0x1
- 624 00e5 9C       		.byte	0x9c
- 625 00e6 F9000000 		.4byte	0xf9
- 626 00ea 0A       		.uleb128 0xa
- 627 00eb C7010000 		.4byte	.LASF21
- 628 00ef 01       		.byte	0x1
- 629 00f0 22       		.byte	0x22
- 630 00f1 81000000 		.4byte	0x81
- 631 00f5 02       		.uleb128 0x2
- 632 00f6 91       		.byte	0x91
- 633 00f7 77       		.sleb128 -9
- 634 00f8 00       		.byte	0
- 635 00f9 09       		.uleb128 0x9
- 636 00fa 8D010000 		.4byte	.LASF20
- 637 00fe 01       		.byte	0x1
- 638 00ff 30       		.byte	0x30
- 639 0100 81000000 		.4byte	0x81
- 640 0104 00000000 		.4byte	.LFB64
- 641 0108 38000000 		.4byte	.LFE64-.LFB64
- 642 010c 01       		.uleb128 0x1
- 643 010d 9C       		.byte	0x9c
- 644 010e 3D010000 		.4byte	0x13d
- 645 0112 0B       		.uleb128 0xb
- 646 0113 726F7700 		.ascii	"row\000"
- 647 0117 01       		.byte	0x1
- 648 0118 30       		.byte	0x30
-ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccyUIdjd.s 			page 15
+ 585              		.cfi_def_cfa_offset 24
+ 586 0004 00AF     		add	r7, sp, #0
+ 587              		.cfi_def_cfa_register 7
+ 588 0006 0346     		mov	r3, r0
+ 589 0008 3960     		str	r1, [r7]
+ 590 000a FB71     		strb	r3, [r7, #7]
+ 591 000c 1346     		mov	r3, r2	@ movhi
+ 592 000e BB80     		strh	r3, [r7, #4]	@ movhi
+ 156:psoc_eeprom.c ****     if (!out || len == 0u) return 0u;
+ 593              		.loc 1 156 0
+ 594 0010 3B68     		ldr	r3, [r7]
+ 595 0012 002B     		cmp	r3, #0
+ 596 0014 02D0     		beq	.L40
+ 597              		.loc 1 156 0 is_stmt 0 discriminator 2
+ 598 0016 BB88     		ldrh	r3, [r7, #4]
+ 599 0018 002B     		cmp	r3, #0
+ 600 001a 01D1     		bne	.L41
+ 601              	.L40:
+ 602              		.loc 1 156 0 discriminator 3
+ 603 001c 0023     		movs	r3, #0
+ 604 001e 0FE0     		b	.L42
+ 605              	.L41:
+ 157:psoc_eeprom.c ****     uint16 abs_addr = (uint16)((uint16)base_row * PSOC_EEPROM_ROW_SIZE);
+ 606              		.loc 1 157 0 is_stmt 1
+ 607 0020 FB79     		ldrb	r3, [r7, #7]	@ zero_extendqisi2
+ 608 0022 9BB2     		uxth	r3, r3
+ 609 0024 1B01     		lsls	r3, r3, #4
+ 610 0026 FB81     		strh	r3, [r7, #14]	@ movhi
+ 158:psoc_eeprom.c ****     memcpy(out, (const void *)(CYDEV_EE_BASE + abs_addr), len);
+ 611              		.loc 1 158 0
+ 612 0028 FB89     		ldrh	r3, [r7, #14]
+ 613 002a 03F18043 		add	r3, r3, #1073741824
+ 614 002e 03F50043 		add	r3, r3, #32768
+ 615 0032 1946     		mov	r1, r3
+ 616 0034 BB88     		ldrh	r3, [r7, #4]
+ 617 0036 1A46     		mov	r2, r3
+ 618 0038 3868     		ldr	r0, [r7]
+ 619 003a FFF7FEFF 		bl	memcpy
+ 159:psoc_eeprom.c ****     return 1u;
+ 620              		.loc 1 159 0
+ 621 003e 0123     		movs	r3, #1
+ 622              	.L42:
+ 160:psoc_eeprom.c **** }
+ 623              		.loc 1 160 0
+ 624 0040 1846     		mov	r0, r3
+ 625 0042 1037     		adds	r7, r7, #16
+ 626              		.cfi_def_cfa_offset 8
+ 627 0044 BD46     		mov	sp, r7
+ 628              		.cfi_def_cfa_register 13
+ 629              		@ sp needed
+ 630 0046 80BD     		pop	{r7, pc}
+ 631              		.cfi_endproc
+ 632              	.LFE70:
+ 633              		.size	psoc_eeprom_read_blob, .-psoc_eeprom_read_blob
+ 634              		.section	.text.psoc_eeprom_erase_slot,"ax",%progbits
+ 635              		.align	2
+ 636              		.global	psoc_eeprom_erase_slot
+ARM GAS  C:\Users\JENNEW~1\AppData\Local\Temp\ccM4G226.s 			page 15
 
 
- 649 0119 81000000 		.4byte	0x81
- 650 011d 02       		.uleb128 0x2
- 651 011e 91       		.byte	0x91
- 652 011f 6F       		.sleb128 -17
- 653 0120 0A       		.uleb128 0xa
- 654 0121 06010000 		.4byte	.LASF22
- 655 0125 01       		.byte	0x1
- 656 0126 30       		.byte	0x30
- 657 0127 81000000 		.4byte	0x81
- 658 012b 02       		.uleb128 0x2
- 659 012c 91       		.byte	0x91
- 660 012d 6E       		.sleb128 -18
- 661 012e 0C       		.uleb128 0xc
- 662 012f 44010000 		.4byte	.LASF23
- 663 0133 01       		.byte	0x1
- 664 0134 32       		.byte	0x32
- 665 0135 8D000000 		.4byte	0x8d
- 666 0139 02       		.uleb128 0x2
- 667 013a 91       		.byte	0x91
- 668 013b 76       		.sleb128 -10
- 669 013c 00       		.byte	0
- 670 013d 0D       		.uleb128 0xd
- 671 013e B9010000 		.4byte	.LASF35
- 672 0142 01       		.byte	0x1
- 673 0143 3C       		.byte	0x3c
- 674 0144 00000000 		.4byte	.LFB65
- 675 0148 3A000000 		.4byte	.LFE65-.LFB65
- 676 014c 01       		.uleb128 0x1
- 677 014d 9C       		.byte	0x9c
- 678 014e 8B010000 		.4byte	0x18b
- 679 0152 0B       		.uleb128 0xb
- 680 0153 726F7700 		.ascii	"row\000"
- 681 0157 01       		.byte	0x1
- 682 0158 3C       		.byte	0x3c
- 683 0159 81000000 		.4byte	0x81
- 684 015d 02       		.uleb128 0x2
- 685 015e 91       		.byte	0x91
- 686 015f 6F       		.sleb128 -17
- 687 0160 0B       		.uleb128 0xb
- 688 0161 64737400 		.ascii	"dst\000"
- 689 0165 01       		.byte	0x1
- 690 0166 3C       		.byte	0x3c
- 691 0167 C8000000 		.4byte	0xc8
- 692 016b 02       		.uleb128 0x2
- 693 016c 91       		.byte	0x91
- 694 016d 68       		.sleb128 -24
- 695 016e 0B       		.uleb128 0xb
- 696 016f 6C656E00 		.ascii	"len\000"
- 697 0173 01       		.byte	0x1
- 698 0174 3C       		.byte	0x3c
- 699 0175 81000000 		.4byte	0x81
- 700 0179 02       		.uleb128 0x2
- 701 017a 91       		.byte	0x91
- 702 017b 6E       		.sleb128 -18
- 703 017c 0C       		.uleb128 0xc
- 704 017d 44010000 		.4byte	.LASF23
- 705 0181 01       		.byte	0x1
-ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccyUIdjd.s 			page 16
+ 637              		.thumb
+ 638              		.thumb_func
+ 639              		.type	psoc_eeprom_erase_slot, %function
+ 640              	psoc_eeprom_erase_slot:
+ 641              	.LFB71:
+ 161:psoc_eeprom.c **** 
+ 162:psoc_eeprom.c **** /* ============================================================
+ 163:psoc_eeprom.c ****  * psoc_eeprom_erase_slot
+ 164:psoc_eeprom.c ****  * Overwrites the slot's row with zeros, invalidating the magic.
+ 165:psoc_eeprom.c ****  * ============================================================ */
+ 166:psoc_eeprom.c **** void psoc_eeprom_erase_slot(uint8 slot_id)
+ 167:psoc_eeprom.c **** {
+ 642              		.loc 1 167 0
+ 643              		.cfi_startproc
+ 644              		@ args = 0, pretend = 0, frame = 32
+ 645              		@ frame_needed = 1, uses_anonymous_args = 0
+ 646 0000 80B5     		push	{r7, lr}
+ 647              		.cfi_def_cfa_offset 8
+ 648              		.cfi_offset 7, -8
+ 649              		.cfi_offset 14, -4
+ 650 0002 88B0     		sub	sp, sp, #32
+ 651              		.cfi_def_cfa_offset 40
+ 652 0004 00AF     		add	r7, sp, #0
+ 653              		.cfi_def_cfa_register 7
+ 654 0006 0346     		mov	r3, r0
+ 655 0008 FB71     		strb	r3, [r7, #7]
+ 168:psoc_eeprom.c ****     uint8 row = slot_id_to_row(slot_id);
+ 656              		.loc 1 168 0
+ 657 000a FB79     		ldrb	r3, [r7, #7]	@ zero_extendqisi2
+ 658 000c 1846     		mov	r0, r3
+ 659 000e FFF7FEFF 		bl	slot_id_to_row
+ 660 0012 0346     		mov	r3, r0
+ 661 0014 FB77     		strb	r3, [r7, #31]
+ 169:psoc_eeprom.c ****     if (row == 0xFFu) return;
+ 662              		.loc 1 169 0
+ 663 0016 FB7F     		ldrb	r3, [r7, #31]	@ zero_extendqisi2
+ 664 0018 FF2B     		cmp	r3, #255
+ 665 001a 10D0     		beq	.L46
+ 170:psoc_eeprom.c **** 
+ 171:psoc_eeprom.c ****     uint8 zeros[PSOC_EEPROM_ROW_SIZE];
+ 172:psoc_eeprom.c ****     memset(zeros, 0, sizeof(zeros));
+ 666              		.loc 1 172 0
+ 667 001c 07F10C03 		add	r3, r7, #12
+ 668 0020 1022     		movs	r2, #16
+ 669 0022 0021     		movs	r1, #0
+ 670 0024 1846     		mov	r0, r3
+ 671 0026 FFF7FEFF 		bl	memset
+ 173:psoc_eeprom.c ****     EEPROM_CONFIG_UpdateTemperature();
+ 672              		.loc 1 173 0
+ 673 002a FFF7FEFF 		bl	EEPROM_CONFIG_UpdateTemperature
+ 174:psoc_eeprom.c ****     (void)EEPROM_CONFIG_Write(zeros, row);
+ 674              		.loc 1 174 0
+ 675 002e FA7F     		ldrb	r2, [r7, #31]	@ zero_extendqisi2
+ 676 0030 07F10C03 		add	r3, r7, #12
+ 677 0034 1146     		mov	r1, r2
+ 678 0036 1846     		mov	r0, r3
+ 679 0038 FFF7FEFF 		bl	EEPROM_CONFIG_Write
+ARM GAS  C:\Users\JENNEW~1\AppData\Local\Temp\ccM4G226.s 			page 16
 
 
- 706 0182 3E       		.byte	0x3e
- 707 0183 8D000000 		.4byte	0x8d
- 708 0187 02       		.uleb128 0x2
- 709 0188 91       		.byte	0x91
- 710 0189 76       		.sleb128 -10
- 711 018a 00       		.byte	0
- 712 018b 0E       		.uleb128 0xe
- 713 018c 33010000 		.4byte	.LASF30
- 714 0190 01       		.byte	0x1
- 715 0191 46       		.byte	0x46
- 716 0192 00000000 		.4byte	.LFB66
- 717 0196 0C000000 		.4byte	.LFE66-.LFB66
- 718 019a 01       		.uleb128 0x1
- 719 019b 9C       		.byte	0x9c
- 720 019c 0F       		.uleb128 0xf
- 721 019d 33020000 		.4byte	.LASF26
- 722 01a1 01       		.byte	0x1
- 723 01a2 4F       		.byte	0x4f
- 724 01a3 81000000 		.4byte	0x81
- 725 01a7 00000000 		.4byte	.LFB67
- 726 01ab 8E000000 		.4byte	.LFE67-.LFB67
- 727 01af 01       		.uleb128 0x1
- 728 01b0 9C       		.byte	0x9c
- 729 01b1 08020000 		.4byte	0x208
- 730 01b5 0A       		.uleb128 0xa
- 731 01b6 C7010000 		.4byte	.LASF21
- 732 01ba 01       		.byte	0x1
- 733 01bb 4F       		.byte	0x4f
- 734 01bc 81000000 		.4byte	0x81
- 735 01c0 02       		.uleb128 0x2
- 736 01c1 91       		.byte	0x91
- 737 01c2 5F       		.sleb128 -33
- 738 01c3 0A       		.uleb128 0xa
- 739 01c4 2E010000 		.4byte	.LASF24
- 740 01c8 01       		.byte	0x1
- 741 01c9 4F       		.byte	0x4f
- 742 01ca CA000000 		.4byte	0xca
- 743 01ce 02       		.uleb128 0x2
- 744 01cf 91       		.byte	0x91
- 745 01d0 58       		.sleb128 -40
- 746 01d1 0B       		.uleb128 0xb
- 747 01d2 6C656E00 		.ascii	"len\000"
- 748 01d6 01       		.byte	0x1
- 749 01d7 4F       		.byte	0x4f
- 750 01d8 81000000 		.4byte	0x81
- 751 01dc 02       		.uleb128 0x2
- 752 01dd 91       		.byte	0x91
- 753 01de 5E       		.sleb128 -34
- 754 01df 10       		.uleb128 0x10
- 755 01e0 726F7700 		.ascii	"row\000"
- 756 01e4 01       		.byte	0x1
- 757 01e5 54       		.byte	0x54
- 758 01e6 81000000 		.4byte	0x81
- 759 01ea 02       		.uleb128 0x2
- 760 01eb 91       		.byte	0x91
- 761 01ec 77       		.sleb128 -9
- 762 01ed 0C       		.uleb128 0xc
-ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccyUIdjd.s 			page 17
+ 680 003c 00E0     		b	.L43
+ 681              	.L46:
+ 169:psoc_eeprom.c **** 
+ 682              		.loc 1 169 0
+ 683 003e 00BF     		nop
+ 684              	.L43:
+ 175:psoc_eeprom.c **** }
+ 685              		.loc 1 175 0
+ 686 0040 2037     		adds	r7, r7, #32
+ 687              		.cfi_def_cfa_offset 8
+ 688 0042 BD46     		mov	sp, r7
+ 689              		.cfi_def_cfa_register 13
+ 690              		@ sp needed
+ 691 0044 80BD     		pop	{r7, pc}
+ 692              		.cfi_endproc
+ 693              	.LFE71:
+ 694              		.size	psoc_eeprom_erase_slot, .-psoc_eeprom_erase_slot
+ 695 0046 00BF     		.section	.text.psoc_eeprom_erase_all,"ax",%progbits
+ 696              		.align	2
+ 697              		.global	psoc_eeprom_erase_all
+ 698              		.thumb
+ 699              		.thumb_func
+ 700              		.type	psoc_eeprom_erase_all, %function
+ 701              	psoc_eeprom_erase_all:
+ 702              	.LFB72:
+ 176:psoc_eeprom.c **** 
+ 177:psoc_eeprom.c **** /* ============================================================
+ 178:psoc_eeprom.c ****  * psoc_eeprom_erase_all
+ 179:psoc_eeprom.c ****  * Erases all known slots.
+ 180:psoc_eeprom.c ****  * ============================================================ */
+ 181:psoc_eeprom.c **** void psoc_eeprom_erase_all(void)
+ 182:psoc_eeprom.c **** {
+ 703              		.loc 1 182 0
+ 704              		.cfi_startproc
+ 705              		@ args = 0, pretend = 0, frame = 0
+ 706              		@ frame_needed = 1, uses_anonymous_args = 0
+ 707 0000 80B5     		push	{r7, lr}
+ 708              		.cfi_def_cfa_offset 8
+ 709              		.cfi_offset 7, -8
+ 710              		.cfi_offset 14, -4
+ 711 0002 00AF     		add	r7, sp, #0
+ 712              		.cfi_def_cfa_register 7
+ 183:psoc_eeprom.c ****     psoc_eeprom_erase_slot(PSOC_EEPROM_SLOT_JOY_CAL);
+ 713              		.loc 1 183 0
+ 714 0004 0120     		movs	r0, #1
+ 715 0006 FFF7FEFF 		bl	psoc_eeprom_erase_slot
+ 184:psoc_eeprom.c ****     psoc_eeprom_erase_slot(PSOC_EEPROM_SLOT_JOY_SENSE);
+ 716              		.loc 1 184 0
+ 717 000a 0220     		movs	r0, #2
+ 718 000c FFF7FEFF 		bl	psoc_eeprom_erase_slot
+ 185:psoc_eeprom.c ****     /* Add erase calls here for new slots. */
+ 186:psoc_eeprom.c **** }
+ 719              		.loc 1 186 0
+ 720 0010 00BF     		nop
+ 721 0012 80BD     		pop	{r7, pc}
+ 722              		.cfi_endproc
+ 723              	.LFE72:
+ARM GAS  C:\Users\JENNEW~1\AppData\Local\Temp\ccM4G226.s 			page 17
 
 
- 763 01ee A0020000 		.4byte	.LASF25
- 764 01f2 01       		.byte	0x1
- 765 01f3 58       		.byte	0x58
- 766 01f4 08020000 		.4byte	0x208
- 767 01f8 02       		.uleb128 0x2
- 768 01f9 91       		.byte	0x91
- 769 01fa 60       		.sleb128 -32
- 770 01fb 10       		.uleb128 0x10
- 771 01fc 7200     		.ascii	"r\000"
- 772 01fe 01       		.byte	0x1
- 773 01ff 62       		.byte	0x62
- 774 0200 AE000000 		.4byte	0xae
- 775 0204 02       		.uleb128 0x2
- 776 0205 91       		.byte	0x91
- 777 0206 70       		.sleb128 -16
- 778 0207 00       		.byte	0
- 779 0208 11       		.uleb128 0x11
- 780 0209 81000000 		.4byte	0x81
- 781 020d 18020000 		.4byte	0x218
- 782 0211 12       		.uleb128 0x12
- 783 0212 C1000000 		.4byte	0xc1
- 784 0216 0F       		.byte	0xf
- 785 0217 00       		.byte	0
- 786 0218 0F       		.uleb128 0xf
- 787 0219 1D020000 		.4byte	.LASF27
- 788 021d 01       		.byte	0x1
- 789 021e 69       		.byte	0x69
- 790 021f 81000000 		.4byte	0x81
- 791 0223 00000000 		.4byte	.LFB68
- 792 0227 7A000000 		.4byte	.LFE68-.LFB68
- 793 022b 01       		.uleb128 0x1
- 794 022c 9C       		.byte	0x9c
- 795 022d 78020000 		.4byte	0x278
- 796 0231 0A       		.uleb128 0xa
- 797 0232 C7010000 		.4byte	.LASF21
- 798 0236 01       		.byte	0x1
- 799 0237 69       		.byte	0x69
- 800 0238 81000000 		.4byte	0x81
- 801 023c 02       		.uleb128 0x2
- 802 023d 91       		.byte	0x91
- 803 023e 6F       		.sleb128 -17
- 804 023f 0B       		.uleb128 0xb
- 805 0240 6F757400 		.ascii	"out\000"
- 806 0244 01       		.byte	0x1
- 807 0245 69       		.byte	0x69
- 808 0246 C8000000 		.4byte	0xc8
- 809 024a 02       		.uleb128 0x2
- 810 024b 91       		.byte	0x91
- 811 024c 68       		.sleb128 -24
- 812 024d 0B       		.uleb128 0xb
- 813 024e 6C656E00 		.ascii	"len\000"
- 814 0252 01       		.byte	0x1
- 815 0253 69       		.byte	0x69
- 816 0254 81000000 		.4byte	0x81
- 817 0258 02       		.uleb128 0x2
- 818 0259 91       		.byte	0x91
- 819 025a 6E       		.sleb128 -18
-ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccyUIdjd.s 			page 18
+ 724              		.size	psoc_eeprom_erase_all, .-psoc_eeprom_erase_all
+ 725              		.text
+ 726              	.Letext0:
+ 727              		.file 2 "c:\\program files (x86)\\cypress\\psoc creator\\4.4\\psoc creator\\import\\gnu\\arm\\5.4.
+ 728              		.file 3 "c:\\program files (x86)\\cypress\\psoc creator\\4.4\\psoc creator\\import\\gnu\\arm\\5.4.
+ 729              		.file 4 "Generated_Source\\PSoC5/cytypes.h"
+ 730              		.file 5 "Generated_Source\\PSoC5/core_cm3.h"
+ 731              		.section	.debug_info,"",%progbits
+ 732              	.Ldebug_info0:
+ 733 0000 DE030000 		.4byte	0x3de
+ 734 0004 0400     		.2byte	0x4
+ 735 0006 00000000 		.4byte	.Ldebug_abbrev0
+ 736 000a 04       		.byte	0x4
+ 737 000b 01       		.uleb128 0x1
+ 738 000c 17000000 		.4byte	.LASF37
+ 739 0010 0C       		.byte	0xc
+ 740 0011 8C020000 		.4byte	.LASF38
+ 741 0015 71010000 		.4byte	.LASF39
+ 742 0019 00000000 		.4byte	.Ldebug_ranges0+0
+ 743 001d 00000000 		.4byte	0
+ 744 0021 00000000 		.4byte	.Ldebug_line0
+ 745 0025 02       		.uleb128 0x2
+ 746 0026 01       		.byte	0x1
+ 747 0027 06       		.byte	0x6
+ 748 0028 D5020000 		.4byte	.LASF0
+ 749 002c 02       		.uleb128 0x2
+ 750 002d 01       		.byte	0x1
+ 751 002e 08       		.byte	0x8
+ 752 002f 0C010000 		.4byte	.LASF1
+ 753 0033 02       		.uleb128 0x2
+ 754 0034 02       		.byte	0x2
+ 755 0035 05       		.byte	0x5
+ 756 0036 9A020000 		.4byte	.LASF2
+ 757 003a 02       		.uleb128 0x2
+ 758 003b 02       		.byte	0x2
+ 759 003c 07       		.byte	0x7
+ 760 003d 2C010000 		.4byte	.LASF3
+ 761 0041 03       		.uleb128 0x3
+ 762 0042 A5000000 		.4byte	.LASF9
+ 763 0046 02       		.byte	0x2
+ 764 0047 3F       		.byte	0x3f
+ 765 0048 4C000000 		.4byte	0x4c
+ 766 004c 02       		.uleb128 0x2
+ 767 004d 04       		.byte	0x4
+ 768 004e 05       		.byte	0x5
+ 769 004f C0020000 		.4byte	.LASF4
+ 770 0053 02       		.uleb128 0x2
+ 771 0054 04       		.byte	0x4
+ 772 0055 07       		.byte	0x7
+ 773 0056 1A010000 		.4byte	.LASF5
+ 774 005a 02       		.uleb128 0x2
+ 775 005b 08       		.byte	0x8
+ 776 005c 05       		.byte	0x5
+ 777 005d 00000000 		.4byte	.LASF6
+ 778 0061 02       		.uleb128 0x2
+ 779 0062 08       		.byte	0x8
+ 780 0063 07       		.byte	0x7
+ARM GAS  C:\Users\JENNEW~1\AppData\Local\Temp\ccM4G226.s 			page 18
 
 
- 820 025b 10       		.uleb128 0x10
- 821 025c 726F7700 		.ascii	"row\000"
- 822 0260 01       		.byte	0x1
- 823 0261 6D       		.byte	0x6d
- 824 0262 81000000 		.4byte	0x81
- 825 0266 02       		.uleb128 0x2
- 826 0267 91       		.byte	0x91
- 827 0268 77       		.sleb128 -9
- 828 0269 0C       		.uleb128 0xc
- 829 026a DC010000 		.4byte	.LASF28
- 830 026e 01       		.byte	0x1
- 831 026f 75       		.byte	0x75
- 832 0270 81000000 		.4byte	0x81
- 833 0274 02       		.uleb128 0x2
- 834 0275 91       		.byte	0x91
- 835 0276 76       		.sleb128 -10
- 836 0277 00       		.byte	0
- 837 0278 13       		.uleb128 0x13
- 838 0279 9B010000 		.4byte	.LASF36
- 839 027d 01       		.byte	0x1
- 840 027e 81       		.byte	0x81
- 841 027f 00000000 		.4byte	.LFB69
- 842 0283 46000000 		.4byte	.LFE69-.LFB69
- 843 0287 01       		.uleb128 0x1
- 844 0288 9C       		.byte	0x9c
- 845 0289 B8020000 		.4byte	0x2b8
- 846 028d 0A       		.uleb128 0xa
- 847 028e C7010000 		.4byte	.LASF21
- 848 0292 01       		.byte	0x1
- 849 0293 81       		.byte	0x81
- 850 0294 81000000 		.4byte	0x81
- 851 0298 02       		.uleb128 0x2
- 852 0299 91       		.byte	0x91
- 853 029a 5F       		.sleb128 -33
- 854 029b 10       		.uleb128 0x10
- 855 029c 726F7700 		.ascii	"row\000"
- 856 02a0 01       		.byte	0x1
- 857 02a1 83       		.byte	0x83
- 858 02a2 81000000 		.4byte	0x81
- 859 02a6 02       		.uleb128 0x2
- 860 02a7 91       		.byte	0x91
- 861 02a8 77       		.sleb128 -9
- 862 02a9 0C       		.uleb128 0xc
- 863 02aa 9A020000 		.4byte	.LASF29
- 864 02ae 01       		.byte	0x1
- 865 02af 86       		.byte	0x86
- 866 02b0 08020000 		.4byte	0x208
- 867 02b4 02       		.uleb128 0x2
- 868 02b5 91       		.byte	0x91
- 869 02b6 64       		.sleb128 -28
- 870 02b7 00       		.byte	0
- 871 02b8 0E       		.uleb128 0xe
- 872 02b9 5D020000 		.4byte	.LASF31
- 873 02bd 01       		.byte	0x1
- 874 02be 90       		.byte	0x90
- 875 02bf 00000000 		.4byte	.LFB70
- 876 02c3 14000000 		.4byte	.LFE70-.LFB70
-ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccyUIdjd.s 			page 19
+ 781 0064 1C020000 		.4byte	.LASF7
+ 782 0068 04       		.uleb128 0x4
+ 783 0069 04       		.byte	0x4
+ 784 006a 05       		.byte	0x5
+ 785 006b 696E7400 		.ascii	"int\000"
+ 786 006f 02       		.uleb128 0x2
+ 787 0070 04       		.byte	0x4
+ 788 0071 07       		.byte	0x7
+ 789 0072 04020000 		.4byte	.LASF8
+ 790 0076 03       		.uleb128 0x3
+ 791 0077 33020000 		.4byte	.LASF10
+ 792 007b 03       		.byte	0x3
+ 793 007c 2C       		.byte	0x2c
+ 794 007d 41000000 		.4byte	0x41
+ 795 0081 05       		.uleb128 0x5
+ 796 0082 BA020000 		.4byte	.LASF11
+ 797 0086 04       		.byte	0x4
+ 798 0087 E901     		.2byte	0x1e9
+ 799 0089 2C000000 		.4byte	0x2c
+ 800 008d 05       		.uleb128 0x5
+ 801 008e E1010000 		.4byte	.LASF12
+ 802 0092 04       		.byte	0x4
+ 803 0093 EA01     		.2byte	0x1ea
+ 804 0095 3A000000 		.4byte	0x3a
+ 805 0099 02       		.uleb128 0x2
+ 806 009a 04       		.byte	0x4
+ 807 009b 04       		.byte	0x4
+ 808 009c E7000000 		.4byte	.LASF13
+ 809 00a0 02       		.uleb128 0x2
+ 810 00a1 08       		.byte	0x8
+ 811 00a2 04       		.byte	0x4
+ 812 00a3 BB000000 		.4byte	.LASF14
+ 813 00a7 02       		.uleb128 0x2
+ 814 00a8 01       		.byte	0x1
+ 815 00a9 08       		.byte	0x8
+ 816 00aa 6C020000 		.4byte	.LASF15
+ 817 00ae 05       		.uleb128 0x5
+ 818 00af 0E000000 		.4byte	.LASF16
+ 819 00b3 04       		.byte	0x4
+ 820 00b4 8B02     		.2byte	0x28b
+ 821 00b6 53000000 		.4byte	0x53
+ 822 00ba 02       		.uleb128 0x2
+ 823 00bb 08       		.byte	0x8
+ 824 00bc 04       		.byte	0x4
+ 825 00bd C9020000 		.4byte	.LASF17
+ 826 00c1 02       		.uleb128 0x2
+ 827 00c2 04       		.byte	0x4
+ 828 00c3 07       		.byte	0x7
+ 829 00c4 3B020000 		.4byte	.LASF18
+ 830 00c8 06       		.uleb128 0x6
+ 831 00c9 04       		.byte	0x4
+ 832 00ca 07       		.uleb128 0x7
+ 833 00cb 04       		.byte	0x4
+ 834 00cc D0000000 		.4byte	0xd0
+ 835 00d0 08       		.uleb128 0x8
+ 836 00d1 09       		.uleb128 0x9
+ 837 00d2 D8000000 		.4byte	.LASF19
+ARM GAS  C:\Users\JENNEW~1\AppData\Local\Temp\ccM4G226.s 			page 19
 
 
- 877 02c7 01       		.uleb128 0x1
- 878 02c8 9C       		.byte	0x9c
- 879 02c9 14       		.uleb128 0x14
- 880 02ca 80010000 		.4byte	.LASF37
- 881 02ce 05       		.byte	0x5
- 882 02cf 1207     		.2byte	0x712
- 883 02d1 D5020000 		.4byte	0x2d5
- 884 02d5 15       		.uleb128 0x15
- 885 02d6 76000000 		.4byte	0x76
- 886 02da 00       		.byte	0
- 887              		.section	.debug_abbrev,"",%progbits
- 888              	.Ldebug_abbrev0:
- 889 0000 01       		.uleb128 0x1
- 890 0001 11       		.uleb128 0x11
- 891 0002 01       		.byte	0x1
- 892 0003 25       		.uleb128 0x25
- 893 0004 0E       		.uleb128 0xe
- 894 0005 13       		.uleb128 0x13
- 895 0006 0B       		.uleb128 0xb
- 896 0007 03       		.uleb128 0x3
- 897 0008 0E       		.uleb128 0xe
- 898 0009 1B       		.uleb128 0x1b
- 899 000a 0E       		.uleb128 0xe
- 900 000b 55       		.uleb128 0x55
- 901 000c 17       		.uleb128 0x17
- 902 000d 11       		.uleb128 0x11
- 903 000e 01       		.uleb128 0x1
- 904 000f 10       		.uleb128 0x10
- 905 0010 17       		.uleb128 0x17
- 906 0011 00       		.byte	0
- 907 0012 00       		.byte	0
- 908 0013 02       		.uleb128 0x2
- 909 0014 24       		.uleb128 0x24
- 910 0015 00       		.byte	0
- 911 0016 0B       		.uleb128 0xb
- 912 0017 0B       		.uleb128 0xb
- 913 0018 3E       		.uleb128 0x3e
- 914 0019 0B       		.uleb128 0xb
- 915 001a 03       		.uleb128 0x3
- 916 001b 0E       		.uleb128 0xe
- 917 001c 00       		.byte	0
- 918 001d 00       		.byte	0
- 919 001e 03       		.uleb128 0x3
- 920 001f 16       		.uleb128 0x16
- 921 0020 00       		.byte	0
- 922 0021 03       		.uleb128 0x3
- 923 0022 0E       		.uleb128 0xe
- 924 0023 3A       		.uleb128 0x3a
- 925 0024 0B       		.uleb128 0xb
- 926 0025 3B       		.uleb128 0x3b
- 927 0026 0B       		.uleb128 0xb
- 928 0027 49       		.uleb128 0x49
- 929 0028 13       		.uleb128 0x13
- 930 0029 00       		.byte	0
- 931 002a 00       		.byte	0
- 932 002b 04       		.uleb128 0x4
- 933 002c 24       		.uleb128 0x24
-ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccyUIdjd.s 			page 20
+ 838 00d6 01       		.byte	0x1
+ 839 00d7 22       		.byte	0x22
+ 840 00d8 81000000 		.4byte	0x81
+ 841 00dc 00000000 		.4byte	.LFB63
+ 842 00e0 2A000000 		.4byte	.LFE63-.LFB63
+ 843 00e4 01       		.uleb128 0x1
+ 844 00e5 9C       		.byte	0x9c
+ 845 00e6 F9000000 		.4byte	0xf9
+ 846 00ea 0A       		.uleb128 0xa
+ 847 00eb F6010000 		.4byte	.LASF21
+ 848 00ef 01       		.byte	0x1
+ 849 00f0 22       		.byte	0x22
+ 850 00f1 81000000 		.4byte	0x81
+ 851 00f5 02       		.uleb128 0x2
+ 852 00f6 91       		.byte	0x91
+ 853 00f7 77       		.sleb128 -9
+ 854 00f8 00       		.byte	0
+ 855 00f9 09       		.uleb128 0x9
+ 856 00fa 4C010000 		.4byte	.LASF20
+ 857 00fe 01       		.byte	0x1
+ 858 00ff 30       		.byte	0x30
+ 859 0100 81000000 		.4byte	0x81
+ 860 0104 00000000 		.4byte	.LFB64
+ 861 0108 38000000 		.4byte	.LFE64-.LFB64
+ 862 010c 01       		.uleb128 0x1
+ 863 010d 9C       		.byte	0x9c
+ 864 010e 3D010000 		.4byte	0x13d
+ 865 0112 0B       		.uleb128 0xb
+ 866 0113 726F7700 		.ascii	"row\000"
+ 867 0117 01       		.byte	0x1
+ 868 0118 30       		.byte	0x30
+ 869 0119 81000000 		.4byte	0x81
+ 870 011d 02       		.uleb128 0x2
+ 871 011e 91       		.byte	0x91
+ 872 011f 6F       		.sleb128 -17
+ 873 0120 0A       		.uleb128 0xa
+ 874 0121 AF000000 		.4byte	.LASF22
+ 875 0125 01       		.byte	0x1
+ 876 0126 30       		.byte	0x30
+ 877 0127 81000000 		.4byte	0x81
+ 878 012b 02       		.uleb128 0x2
+ 879 012c 91       		.byte	0x91
+ 880 012d 6E       		.sleb128 -18
+ 881 012e 0C       		.uleb128 0xc
+ 882 012f 03010000 		.4byte	.LASF23
+ 883 0133 01       		.byte	0x1
+ 884 0134 32       		.byte	0x32
+ 885 0135 8D000000 		.4byte	0x8d
+ 886 0139 02       		.uleb128 0x2
+ 887 013a 91       		.byte	0x91
+ 888 013b 76       		.sleb128 -10
+ 889 013c 00       		.byte	0
+ 890 013d 0D       		.uleb128 0xd
+ 891 013e E8010000 		.4byte	.LASF40
+ 892 0142 01       		.byte	0x1
+ 893 0143 3C       		.byte	0x3c
+ 894 0144 00000000 		.4byte	.LFB65
+ARM GAS  C:\Users\JENNEW~1\AppData\Local\Temp\ccM4G226.s 			page 20
 
 
- 934 002d 00       		.byte	0
- 935 002e 0B       		.uleb128 0xb
- 936 002f 0B       		.uleb128 0xb
- 937 0030 3E       		.uleb128 0x3e
- 938 0031 0B       		.uleb128 0xb
- 939 0032 03       		.uleb128 0x3
- 940 0033 08       		.uleb128 0x8
- 941 0034 00       		.byte	0
- 942 0035 00       		.byte	0
- 943 0036 05       		.uleb128 0x5
- 944 0037 16       		.uleb128 0x16
- 945 0038 00       		.byte	0
- 946 0039 03       		.uleb128 0x3
- 947 003a 0E       		.uleb128 0xe
- 948 003b 3A       		.uleb128 0x3a
- 949 003c 0B       		.uleb128 0xb
- 950 003d 3B       		.uleb128 0x3b
- 951 003e 05       		.uleb128 0x5
- 952 003f 49       		.uleb128 0x49
- 953 0040 13       		.uleb128 0x13
- 954 0041 00       		.byte	0
- 955 0042 00       		.byte	0
- 956 0043 06       		.uleb128 0x6
- 957 0044 0F       		.uleb128 0xf
- 958 0045 00       		.byte	0
- 959 0046 0B       		.uleb128 0xb
- 960 0047 0B       		.uleb128 0xb
- 961 0048 00       		.byte	0
- 962 0049 00       		.byte	0
- 963 004a 07       		.uleb128 0x7
- 964 004b 0F       		.uleb128 0xf
- 965 004c 00       		.byte	0
- 966 004d 0B       		.uleb128 0xb
- 967 004e 0B       		.uleb128 0xb
- 968 004f 49       		.uleb128 0x49
- 969 0050 13       		.uleb128 0x13
- 970 0051 00       		.byte	0
- 971 0052 00       		.byte	0
- 972 0053 08       		.uleb128 0x8
- 973 0054 26       		.uleb128 0x26
- 974 0055 00       		.byte	0
- 975 0056 00       		.byte	0
- 976 0057 00       		.byte	0
- 977 0058 09       		.uleb128 0x9
- 978 0059 2E       		.uleb128 0x2e
- 979 005a 01       		.byte	0x1
- 980 005b 03       		.uleb128 0x3
- 981 005c 0E       		.uleb128 0xe
- 982 005d 3A       		.uleb128 0x3a
- 983 005e 0B       		.uleb128 0xb
- 984 005f 3B       		.uleb128 0x3b
- 985 0060 0B       		.uleb128 0xb
- 986 0061 27       		.uleb128 0x27
- 987 0062 19       		.uleb128 0x19
- 988 0063 49       		.uleb128 0x49
- 989 0064 13       		.uleb128 0x13
- 990 0065 11       		.uleb128 0x11
-ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccyUIdjd.s 			page 21
+ 895 0148 3A000000 		.4byte	.LFE65-.LFB65
+ 896 014c 01       		.uleb128 0x1
+ 897 014d 9C       		.byte	0x9c
+ 898 014e 8B010000 		.4byte	0x18b
+ 899 0152 0B       		.uleb128 0xb
+ 900 0153 726F7700 		.ascii	"row\000"
+ 901 0157 01       		.byte	0x1
+ 902 0158 3C       		.byte	0x3c
+ 903 0159 81000000 		.4byte	0x81
+ 904 015d 02       		.uleb128 0x2
+ 905 015e 91       		.byte	0x91
+ 906 015f 6F       		.sleb128 -17
+ 907 0160 0B       		.uleb128 0xb
+ 908 0161 64737400 		.ascii	"dst\000"
+ 909 0165 01       		.byte	0x1
+ 910 0166 3C       		.byte	0x3c
+ 911 0167 C8000000 		.4byte	0xc8
+ 912 016b 02       		.uleb128 0x2
+ 913 016c 91       		.byte	0x91
+ 914 016d 68       		.sleb128 -24
+ 915 016e 0B       		.uleb128 0xb
+ 916 016f 6C656E00 		.ascii	"len\000"
+ 917 0173 01       		.byte	0x1
+ 918 0174 3C       		.byte	0x3c
+ 919 0175 81000000 		.4byte	0x81
+ 920 0179 02       		.uleb128 0x2
+ 921 017a 91       		.byte	0x91
+ 922 017b 6E       		.sleb128 -18
+ 923 017c 0C       		.uleb128 0xc
+ 924 017d 03010000 		.4byte	.LASF23
+ 925 0181 01       		.byte	0x1
+ 926 0182 3E       		.byte	0x3e
+ 927 0183 8D000000 		.4byte	0x8d
+ 928 0187 02       		.uleb128 0x2
+ 929 0188 91       		.byte	0x91
+ 930 0189 76       		.sleb128 -10
+ 931 018a 00       		.byte	0
+ 932 018b 0E       		.uleb128 0xe
+ 933 018c F2000000 		.4byte	.LASF35
+ 934 0190 01       		.byte	0x1
+ 935 0191 46       		.byte	0x46
+ 936 0192 00000000 		.4byte	.LFB66
+ 937 0196 0C000000 		.4byte	.LFE66-.LFB66
+ 938 019a 01       		.uleb128 0x1
+ 939 019b 9C       		.byte	0x9c
+ 940 019c 0F       		.uleb128 0xf
+ 941 019d 7A020000 		.4byte	.LASF26
+ 942 01a1 01       		.byte	0x1
+ 943 01a2 4F       		.byte	0x4f
+ 944 01a3 81000000 		.4byte	0x81
+ 945 01a7 00000000 		.4byte	.LFB67
+ 946 01ab 8E000000 		.4byte	.LFE67-.LFB67
+ 947 01af 01       		.uleb128 0x1
+ 948 01b0 9C       		.byte	0x9c
+ 949 01b1 08020000 		.4byte	0x208
+ 950 01b5 0A       		.uleb128 0xa
+ 951 01b6 F6010000 		.4byte	.LASF21
+ARM GAS  C:\Users\JENNEW~1\AppData\Local\Temp\ccM4G226.s 			page 21
 
 
- 991 0066 01       		.uleb128 0x1
- 992 0067 12       		.uleb128 0x12
- 993 0068 06       		.uleb128 0x6
- 994 0069 40       		.uleb128 0x40
- 995 006a 18       		.uleb128 0x18
- 996 006b 9742     		.uleb128 0x2117
- 997 006d 19       		.uleb128 0x19
- 998 006e 01       		.uleb128 0x1
- 999 006f 13       		.uleb128 0x13
- 1000 0070 00       		.byte	0
- 1001 0071 00       		.byte	0
- 1002 0072 0A       		.uleb128 0xa
- 1003 0073 05       		.uleb128 0x5
- 1004 0074 00       		.byte	0
- 1005 0075 03       		.uleb128 0x3
- 1006 0076 0E       		.uleb128 0xe
- 1007 0077 3A       		.uleb128 0x3a
- 1008 0078 0B       		.uleb128 0xb
- 1009 0079 3B       		.uleb128 0x3b
- 1010 007a 0B       		.uleb128 0xb
- 1011 007b 49       		.uleb128 0x49
- 1012 007c 13       		.uleb128 0x13
- 1013 007d 02       		.uleb128 0x2
- 1014 007e 18       		.uleb128 0x18
- 1015 007f 00       		.byte	0
- 1016 0080 00       		.byte	0
- 1017 0081 0B       		.uleb128 0xb
- 1018 0082 05       		.uleb128 0x5
- 1019 0083 00       		.byte	0
- 1020 0084 03       		.uleb128 0x3
- 1021 0085 08       		.uleb128 0x8
- 1022 0086 3A       		.uleb128 0x3a
- 1023 0087 0B       		.uleb128 0xb
- 1024 0088 3B       		.uleb128 0x3b
- 1025 0089 0B       		.uleb128 0xb
- 1026 008a 49       		.uleb128 0x49
- 1027 008b 13       		.uleb128 0x13
- 1028 008c 02       		.uleb128 0x2
- 1029 008d 18       		.uleb128 0x18
- 1030 008e 00       		.byte	0
- 1031 008f 00       		.byte	0
- 1032 0090 0C       		.uleb128 0xc
- 1033 0091 34       		.uleb128 0x34
- 1034 0092 00       		.byte	0
- 1035 0093 03       		.uleb128 0x3
- 1036 0094 0E       		.uleb128 0xe
- 1037 0095 3A       		.uleb128 0x3a
- 1038 0096 0B       		.uleb128 0xb
- 1039 0097 3B       		.uleb128 0x3b
- 1040 0098 0B       		.uleb128 0xb
- 1041 0099 49       		.uleb128 0x49
- 1042 009a 13       		.uleb128 0x13
- 1043 009b 02       		.uleb128 0x2
- 1044 009c 18       		.uleb128 0x18
- 1045 009d 00       		.byte	0
- 1046 009e 00       		.byte	0
- 1047 009f 0D       		.uleb128 0xd
-ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccyUIdjd.s 			page 22
+ 952 01ba 01       		.byte	0x1
+ 953 01bb 4F       		.byte	0x4f
+ 954 01bc 81000000 		.4byte	0x81
+ 955 01c0 02       		.uleb128 0x2
+ 956 01c1 91       		.byte	0x91
+ 957 01c2 5F       		.sleb128 -33
+ 958 01c3 0A       		.uleb128 0xa
+ 959 01c4 ED000000 		.4byte	.LASF24
+ 960 01c8 01       		.byte	0x1
+ 961 01c9 4F       		.byte	0x4f
+ 962 01ca CA000000 		.4byte	0xca
+ 963 01ce 02       		.uleb128 0x2
+ 964 01cf 91       		.byte	0x91
+ 965 01d0 58       		.sleb128 -40
+ 966 01d1 0B       		.uleb128 0xb
+ 967 01d2 6C656E00 		.ascii	"len\000"
+ 968 01d6 01       		.byte	0x1
+ 969 01d7 4F       		.byte	0x4f
+ 970 01d8 81000000 		.4byte	0x81
+ 971 01dc 02       		.uleb128 0x2
+ 972 01dd 91       		.byte	0x91
+ 973 01de 5E       		.sleb128 -34
+ 974 01df 10       		.uleb128 0x10
+ 975 01e0 726F7700 		.ascii	"row\000"
+ 976 01e4 01       		.byte	0x1
+ 977 01e5 54       		.byte	0x54
+ 978 01e6 81000000 		.4byte	0x81
+ 979 01ea 02       		.uleb128 0x2
+ 980 01eb 91       		.byte	0x91
+ 981 01ec 77       		.sleb128 -9
+ 982 01ed 0C       		.uleb128 0xc
+ 983 01ee E7020000 		.4byte	.LASF25
+ 984 01f2 01       		.byte	0x1
+ 985 01f3 58       		.byte	0x58
+ 986 01f4 08020000 		.4byte	0x208
+ 987 01f8 02       		.uleb128 0x2
+ 988 01f9 91       		.byte	0x91
+ 989 01fa 60       		.sleb128 -32
+ 990 01fb 10       		.uleb128 0x10
+ 991 01fc 7200     		.ascii	"r\000"
+ 992 01fe 01       		.byte	0x1
+ 993 01ff 62       		.byte	0x62
+ 994 0200 AE000000 		.4byte	0xae
+ 995 0204 02       		.uleb128 0x2
+ 996 0205 91       		.byte	0x91
+ 997 0206 70       		.sleb128 -16
+ 998 0207 00       		.byte	0
+ 999 0208 11       		.uleb128 0x11
+ 1000 0209 81000000 		.4byte	0x81
+ 1001 020d 18020000 		.4byte	0x218
+ 1002 0211 12       		.uleb128 0x12
+ 1003 0212 C1000000 		.4byte	0xc1
+ 1004 0216 0F       		.byte	0xf
+ 1005 0217 00       		.byte	0
+ 1006 0218 0F       		.uleb128 0xf
+ 1007 0219 5B020000 		.4byte	.LASF27
+ 1008 021d 01       		.byte	0x1
+ARM GAS  C:\Users\JENNEW~1\AppData\Local\Temp\ccM4G226.s 			page 22
 
 
- 1048 00a0 2E       		.uleb128 0x2e
- 1049 00a1 01       		.byte	0x1
- 1050 00a2 03       		.uleb128 0x3
- 1051 00a3 0E       		.uleb128 0xe
- 1052 00a4 3A       		.uleb128 0x3a
- 1053 00a5 0B       		.uleb128 0xb
- 1054 00a6 3B       		.uleb128 0x3b
- 1055 00a7 0B       		.uleb128 0xb
- 1056 00a8 27       		.uleb128 0x27
- 1057 00a9 19       		.uleb128 0x19
- 1058 00aa 11       		.uleb128 0x11
- 1059 00ab 01       		.uleb128 0x1
- 1060 00ac 12       		.uleb128 0x12
- 1061 00ad 06       		.uleb128 0x6
- 1062 00ae 40       		.uleb128 0x40
- 1063 00af 18       		.uleb128 0x18
- 1064 00b0 9642     		.uleb128 0x2116
- 1065 00b2 19       		.uleb128 0x19
- 1066 00b3 01       		.uleb128 0x1
- 1067 00b4 13       		.uleb128 0x13
- 1068 00b5 00       		.byte	0
- 1069 00b6 00       		.byte	0
- 1070 00b7 0E       		.uleb128 0xe
- 1071 00b8 2E       		.uleb128 0x2e
- 1072 00b9 00       		.byte	0
- 1073 00ba 3F       		.uleb128 0x3f
- 1074 00bb 19       		.uleb128 0x19
- 1075 00bc 03       		.uleb128 0x3
- 1076 00bd 0E       		.uleb128 0xe
- 1077 00be 3A       		.uleb128 0x3a
- 1078 00bf 0B       		.uleb128 0xb
- 1079 00c0 3B       		.uleb128 0x3b
- 1080 00c1 0B       		.uleb128 0xb
- 1081 00c2 27       		.uleb128 0x27
- 1082 00c3 19       		.uleb128 0x19
- 1083 00c4 11       		.uleb128 0x11
- 1084 00c5 01       		.uleb128 0x1
- 1085 00c6 12       		.uleb128 0x12
- 1086 00c7 06       		.uleb128 0x6
- 1087 00c8 40       		.uleb128 0x40
- 1088 00c9 18       		.uleb128 0x18
- 1089 00ca 9642     		.uleb128 0x2116
- 1090 00cc 19       		.uleb128 0x19
- 1091 00cd 00       		.byte	0
- 1092 00ce 00       		.byte	0
- 1093 00cf 0F       		.uleb128 0xf
- 1094 00d0 2E       		.uleb128 0x2e
- 1095 00d1 01       		.byte	0x1
- 1096 00d2 3F       		.uleb128 0x3f
- 1097 00d3 19       		.uleb128 0x19
- 1098 00d4 03       		.uleb128 0x3
- 1099 00d5 0E       		.uleb128 0xe
- 1100 00d6 3A       		.uleb128 0x3a
- 1101 00d7 0B       		.uleb128 0xb
- 1102 00d8 3B       		.uleb128 0x3b
- 1103 00d9 0B       		.uleb128 0xb
- 1104 00da 27       		.uleb128 0x27
-ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccyUIdjd.s 			page 23
+ 1009 021e 69       		.byte	0x69
+ 1010 021f 81000000 		.4byte	0x81
+ 1011 0223 00000000 		.4byte	.LFB68
+ 1012 0227 7A000000 		.4byte	.LFE68-.LFB68
+ 1013 022b 01       		.uleb128 0x1
+ 1014 022c 9C       		.byte	0x9c
+ 1015 022d 78020000 		.4byte	0x278
+ 1016 0231 0A       		.uleb128 0xa
+ 1017 0232 F6010000 		.4byte	.LASF21
+ 1018 0236 01       		.byte	0x1
+ 1019 0237 69       		.byte	0x69
+ 1020 0238 81000000 		.4byte	0x81
+ 1021 023c 02       		.uleb128 0x2
+ 1022 023d 91       		.byte	0x91
+ 1023 023e 6F       		.sleb128 -17
+ 1024 023f 0B       		.uleb128 0xb
+ 1025 0240 6F757400 		.ascii	"out\000"
+ 1026 0244 01       		.byte	0x1
+ 1027 0245 69       		.byte	0x69
+ 1028 0246 C8000000 		.4byte	0xc8
+ 1029 024a 02       		.uleb128 0x2
+ 1030 024b 91       		.byte	0x91
+ 1031 024c 68       		.sleb128 -24
+ 1032 024d 0B       		.uleb128 0xb
+ 1033 024e 6C656E00 		.ascii	"len\000"
+ 1034 0252 01       		.byte	0x1
+ 1035 0253 69       		.byte	0x69
+ 1036 0254 81000000 		.4byte	0x81
+ 1037 0258 02       		.uleb128 0x2
+ 1038 0259 91       		.byte	0x91
+ 1039 025a 6E       		.sleb128 -18
+ 1040 025b 10       		.uleb128 0x10
+ 1041 025c 726F7700 		.ascii	"row\000"
+ 1042 0260 01       		.byte	0x1
+ 1043 0261 6D       		.byte	0x6d
+ 1044 0262 81000000 		.4byte	0x81
+ 1045 0266 02       		.uleb128 0x2
+ 1046 0267 91       		.byte	0x91
+ 1047 0268 77       		.sleb128 -9
+ 1048 0269 0C       		.uleb128 0xc
+ 1049 026a 11020000 		.4byte	.LASF28
+ 1050 026e 01       		.byte	0x1
+ 1051 026f 75       		.byte	0x75
+ 1052 0270 81000000 		.4byte	0x81
+ 1053 0274 02       		.uleb128 0x2
+ 1054 0275 91       		.byte	0x91
+ 1055 0276 76       		.sleb128 -10
+ 1056 0277 00       		.byte	0
+ 1057 0278 0F       		.uleb128 0xf
+ 1058 0279 44020000 		.4byte	.LASF29
+ 1059 027d 01       		.byte	0x1
+ 1060 027e 82       		.byte	0x82
+ 1061 027f 81000000 		.4byte	0x81
+ 1062 0283 00000000 		.4byte	.LFB69
+ 1063 0287 D2000000 		.4byte	.LFE69-.LFB69
+ 1064 028b 01       		.uleb128 0x1
+ 1065 028c 9C       		.byte	0x9c
+ARM GAS  C:\Users\JENNEW~1\AppData\Local\Temp\ccM4G226.s 			page 23
 
 
- 1105 00db 19       		.uleb128 0x19
- 1106 00dc 49       		.uleb128 0x49
- 1107 00dd 13       		.uleb128 0x13
- 1108 00de 11       		.uleb128 0x11
- 1109 00df 01       		.uleb128 0x1
- 1110 00e0 12       		.uleb128 0x12
- 1111 00e1 06       		.uleb128 0x6
- 1112 00e2 40       		.uleb128 0x40
- 1113 00e3 18       		.uleb128 0x18
- 1114 00e4 9642     		.uleb128 0x2116
- 1115 00e6 19       		.uleb128 0x19
- 1116 00e7 01       		.uleb128 0x1
- 1117 00e8 13       		.uleb128 0x13
- 1118 00e9 00       		.byte	0
- 1119 00ea 00       		.byte	0
- 1120 00eb 10       		.uleb128 0x10
- 1121 00ec 34       		.uleb128 0x34
- 1122 00ed 00       		.byte	0
- 1123 00ee 03       		.uleb128 0x3
- 1124 00ef 08       		.uleb128 0x8
- 1125 00f0 3A       		.uleb128 0x3a
- 1126 00f1 0B       		.uleb128 0xb
- 1127 00f2 3B       		.uleb128 0x3b
- 1128 00f3 0B       		.uleb128 0xb
- 1129 00f4 49       		.uleb128 0x49
- 1130 00f5 13       		.uleb128 0x13
- 1131 00f6 02       		.uleb128 0x2
- 1132 00f7 18       		.uleb128 0x18
- 1133 00f8 00       		.byte	0
- 1134 00f9 00       		.byte	0
- 1135 00fa 11       		.uleb128 0x11
- 1136 00fb 01       		.uleb128 0x1
- 1137 00fc 01       		.byte	0x1
- 1138 00fd 49       		.uleb128 0x49
- 1139 00fe 13       		.uleb128 0x13
- 1140 00ff 01       		.uleb128 0x1
- 1141 0100 13       		.uleb128 0x13
- 1142 0101 00       		.byte	0
- 1143 0102 00       		.byte	0
- 1144 0103 12       		.uleb128 0x12
- 1145 0104 21       		.uleb128 0x21
- 1146 0105 00       		.byte	0
- 1147 0106 49       		.uleb128 0x49
- 1148 0107 13       		.uleb128 0x13
- 1149 0108 2F       		.uleb128 0x2f
- 1150 0109 0B       		.uleb128 0xb
- 1151 010a 00       		.byte	0
- 1152 010b 00       		.byte	0
- 1153 010c 13       		.uleb128 0x13
- 1154 010d 2E       		.uleb128 0x2e
- 1155 010e 01       		.byte	0x1
- 1156 010f 3F       		.uleb128 0x3f
- 1157 0110 19       		.uleb128 0x19
- 1158 0111 03       		.uleb128 0x3
- 1159 0112 0E       		.uleb128 0xe
- 1160 0113 3A       		.uleb128 0x3a
- 1161 0114 0B       		.uleb128 0xb
-ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccyUIdjd.s 			page 24
+ 1066 028d 22030000 		.4byte	0x322
+ 1067 0291 0A       		.uleb128 0xa
+ 1068 0292 71020000 		.4byte	.LASF30
+ 1069 0296 01       		.byte	0x1
+ 1070 0297 82       		.byte	0x82
+ 1071 0298 81000000 		.4byte	0x81
+ 1072 029c 02       		.uleb128 0x2
+ 1073 029d 91       		.byte	0x91
+ 1074 029e 57       		.sleb128 -41
+ 1075 029f 0A       		.uleb128 0xa
+ 1076 02a0 DA010000 		.4byte	.LASF31
+ 1077 02a4 01       		.byte	0x1
+ 1078 02a5 82       		.byte	0x82
+ 1079 02a6 81000000 		.4byte	0x81
+ 1080 02aa 02       		.uleb128 0x2
+ 1081 02ab 91       		.byte	0x91
+ 1082 02ac 56       		.sleb128 -42
+ 1083 02ad 0A       		.uleb128 0xa
+ 1084 02ae ED000000 		.4byte	.LASF24
+ 1085 02b2 01       		.byte	0x1
+ 1086 02b3 82       		.byte	0x82
+ 1087 02b4 CA000000 		.4byte	0xca
+ 1088 02b8 02       		.uleb128 0x2
+ 1089 02b9 91       		.byte	0x91
+ 1090 02ba 50       		.sleb128 -48
+ 1091 02bb 0B       		.uleb128 0xb
+ 1092 02bc 6C656E00 		.ascii	"len\000"
+ 1093 02c0 01       		.byte	0x1
+ 1094 02c1 82       		.byte	0x82
+ 1095 02c2 8D000000 		.4byte	0x8d
+ 1096 02c6 02       		.uleb128 0x2
+ 1097 02c7 91       		.byte	0x91
+ 1098 02c8 54       		.sleb128 -44
+ 1099 02c9 10       		.uleb128 0x10
+ 1100 02ca 73726300 		.ascii	"src\000"
+ 1101 02ce 01       		.byte	0x1
+ 1102 02cf 87       		.byte	0x87
+ 1103 02d0 22030000 		.4byte	0x322
+ 1104 02d4 02       		.uleb128 0x2
+ 1105 02d5 91       		.byte	0x91
+ 1106 02d6 70       		.sleb128 -16
+ 1107 02d7 13       		.uleb128 0x13
+ 1108 02d8 3C000000 		.4byte	.LBB2
+ 1109 02dc 8C000000 		.4byte	.LBE2-.LBB2
+ 1110 02e0 10       		.uleb128 0x10
+ 1111 02e1 6900     		.ascii	"i\000"
+ 1112 02e3 01       		.byte	0x1
+ 1113 02e4 89       		.byte	0x89
+ 1114 02e5 81000000 		.4byte	0x81
+ 1115 02e9 02       		.uleb128 0x2
+ 1116 02ea 91       		.byte	0x91
+ 1117 02eb 77       		.sleb128 -9
+ 1118 02ec 13       		.uleb128 0x13
+ 1119 02ed 44000000 		.4byte	.LBB3
+ 1120 02f1 70000000 		.4byte	.LBE3-.LBB3
+ 1121 02f5 0C       		.uleb128 0xc
+ 1122 02f6 E7020000 		.4byte	.LASF25
+ARM GAS  C:\Users\JENNEW~1\AppData\Local\Temp\ccM4G226.s 			page 24
 
 
- 1162 0115 3B       		.uleb128 0x3b
- 1163 0116 0B       		.uleb128 0xb
- 1164 0117 27       		.uleb128 0x27
- 1165 0118 19       		.uleb128 0x19
- 1166 0119 11       		.uleb128 0x11
- 1167 011a 01       		.uleb128 0x1
- 1168 011b 12       		.uleb128 0x12
- 1169 011c 06       		.uleb128 0x6
- 1170 011d 40       		.uleb128 0x40
- 1171 011e 18       		.uleb128 0x18
- 1172 011f 9642     		.uleb128 0x2116
- 1173 0121 19       		.uleb128 0x19
- 1174 0122 01       		.uleb128 0x1
- 1175 0123 13       		.uleb128 0x13
- 1176 0124 00       		.byte	0
- 1177 0125 00       		.byte	0
- 1178 0126 14       		.uleb128 0x14
- 1179 0127 34       		.uleb128 0x34
- 1180 0128 00       		.byte	0
- 1181 0129 03       		.uleb128 0x3
- 1182 012a 0E       		.uleb128 0xe
- 1183 012b 3A       		.uleb128 0x3a
- 1184 012c 0B       		.uleb128 0xb
- 1185 012d 3B       		.uleb128 0x3b
- 1186 012e 05       		.uleb128 0x5
- 1187 012f 49       		.uleb128 0x49
- 1188 0130 13       		.uleb128 0x13
- 1189 0131 3F       		.uleb128 0x3f
- 1190 0132 19       		.uleb128 0x19
- 1191 0133 3C       		.uleb128 0x3c
- 1192 0134 19       		.uleb128 0x19
- 1193 0135 00       		.byte	0
- 1194 0136 00       		.byte	0
- 1195 0137 15       		.uleb128 0x15
- 1196 0138 35       		.uleb128 0x35
- 1197 0139 00       		.byte	0
- 1198 013a 49       		.uleb128 0x49
- 1199 013b 13       		.uleb128 0x13
- 1200 013c 00       		.byte	0
- 1201 013d 00       		.byte	0
- 1202 013e 00       		.byte	0
- 1203              		.section	.debug_aranges,"",%progbits
- 1204 0000 54000000 		.4byte	0x54
- 1205 0004 0200     		.2byte	0x2
- 1206 0006 00000000 		.4byte	.Ldebug_info0
- 1207 000a 04       		.byte	0x4
- 1208 000b 00       		.byte	0
- 1209 000c 0000     		.2byte	0
- 1210 000e 0000     		.2byte	0
- 1211 0010 00000000 		.4byte	.LFB63
- 1212 0014 2A000000 		.4byte	.LFE63-.LFB63
- 1213 0018 00000000 		.4byte	.LFB64
- 1214 001c 38000000 		.4byte	.LFE64-.LFB64
- 1215 0020 00000000 		.4byte	.LFB65
- 1216 0024 3A000000 		.4byte	.LFE65-.LFB65
- 1217 0028 00000000 		.4byte	.LFB66
- 1218 002c 0C000000 		.4byte	.LFE66-.LFB66
-ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccyUIdjd.s 			page 25
+ 1123 02fa 01       		.byte	0x1
+ 1124 02fb 8A       		.byte	0x8a
+ 1125 02fc 08020000 		.4byte	0x208
+ 1126 0300 02       		.uleb128 0x2
+ 1127 0301 91       		.byte	0x91
+ 1128 0302 5C       		.sleb128 -36
+ 1129 0303 10       		.uleb128 0x10
+ 1130 0304 6F666600 		.ascii	"off\000"
+ 1131 0308 01       		.byte	0x1
+ 1132 0309 8C       		.byte	0x8c
+ 1133 030a 8D000000 		.4byte	0x8d
+ 1134 030e 02       		.uleb128 0x2
+ 1135 030f 91       		.byte	0x91
+ 1136 0310 6E       		.sleb128 -18
+ 1137 0311 0C       		.uleb128 0xc
+ 1138 0312 FE010000 		.4byte	.LASF32
+ 1139 0316 01       		.byte	0x1
+ 1140 0317 8D       		.byte	0x8d
+ 1141 0318 8D000000 		.4byte	0x8d
+ 1142 031c 02       		.uleb128 0x2
+ 1143 031d 91       		.byte	0x91
+ 1144 031e 74       		.sleb128 -12
+ 1145 031f 00       		.byte	0
+ 1146 0320 00       		.byte	0
+ 1147 0321 00       		.byte	0
+ 1148 0322 07       		.uleb128 0x7
+ 1149 0323 04       		.byte	0x4
+ 1150 0324 28030000 		.4byte	0x328
+ 1151 0328 14       		.uleb128 0x14
+ 1152 0329 81000000 		.4byte	0x81
+ 1153 032d 0F       		.uleb128 0xf
+ 1154 032e C2000000 		.4byte	.LASF33
+ 1155 0332 01       		.byte	0x1
+ 1156 0333 9A       		.byte	0x9a
+ 1157 0334 81000000 		.4byte	0x81
+ 1158 0338 00000000 		.4byte	.LFB70
+ 1159 033c 48000000 		.4byte	.LFE70-.LFB70
+ 1160 0340 01       		.uleb128 0x1
+ 1161 0341 9C       		.byte	0x9c
+ 1162 0342 7F030000 		.4byte	0x37f
+ 1163 0346 0A       		.uleb128 0xa
+ 1164 0347 71020000 		.4byte	.LASF30
+ 1165 034b 01       		.byte	0x1
+ 1166 034c 9A       		.byte	0x9a
+ 1167 034d 81000000 		.4byte	0x81
+ 1168 0351 02       		.uleb128 0x2
+ 1169 0352 91       		.byte	0x91
+ 1170 0353 6F       		.sleb128 -17
+ 1171 0354 0B       		.uleb128 0xb
+ 1172 0355 6F757400 		.ascii	"out\000"
+ 1173 0359 01       		.byte	0x1
+ 1174 035a 9A       		.byte	0x9a
+ 1175 035b C8000000 		.4byte	0xc8
+ 1176 035f 02       		.uleb128 0x2
+ 1177 0360 91       		.byte	0x91
+ 1178 0361 68       		.sleb128 -24
+ 1179 0362 0B       		.uleb128 0xb
+ARM GAS  C:\Users\JENNEW~1\AppData\Local\Temp\ccM4G226.s 			page 25
 
 
- 1219 0030 00000000 		.4byte	.LFB67
- 1220 0034 8E000000 		.4byte	.LFE67-.LFB67
- 1221 0038 00000000 		.4byte	.LFB68
- 1222 003c 7A000000 		.4byte	.LFE68-.LFB68
- 1223 0040 00000000 		.4byte	.LFB69
- 1224 0044 46000000 		.4byte	.LFE69-.LFB69
- 1225 0048 00000000 		.4byte	.LFB70
- 1226 004c 14000000 		.4byte	.LFE70-.LFB70
- 1227 0050 00000000 		.4byte	0
- 1228 0054 00000000 		.4byte	0
- 1229              		.section	.debug_ranges,"",%progbits
- 1230              	.Ldebug_ranges0:
- 1231 0000 00000000 		.4byte	.LFB63
- 1232 0004 2A000000 		.4byte	.LFE63
- 1233 0008 00000000 		.4byte	.LFB64
- 1234 000c 38000000 		.4byte	.LFE64
- 1235 0010 00000000 		.4byte	.LFB65
- 1236 0014 3A000000 		.4byte	.LFE65
- 1237 0018 00000000 		.4byte	.LFB66
- 1238 001c 0C000000 		.4byte	.LFE66
- 1239 0020 00000000 		.4byte	.LFB67
- 1240 0024 8E000000 		.4byte	.LFE67
- 1241 0028 00000000 		.4byte	.LFB68
- 1242 002c 7A000000 		.4byte	.LFE68
- 1243 0030 00000000 		.4byte	.LFB69
- 1244 0034 46000000 		.4byte	.LFE69
- 1245 0038 00000000 		.4byte	.LFB70
- 1246 003c 14000000 		.4byte	.LFE70
- 1247 0040 00000000 		.4byte	0
- 1248 0044 00000000 		.4byte	0
- 1249              		.section	.debug_line,"",%progbits
- 1250              	.Ldebug_line0:
- 1251 0000 47020000 		.section	.debug_str,"MS",%progbits,1
- 1251      02005301 
- 1251      00000201 
- 1251      FB0E0D00 
- 1251      01010101 
- 1252              	.LASF34:
- 1253 0000 433A5C55 		.ascii	"C:\\Users\\yoons\\Documents\\wprkspace-hamish\\PSoC"
- 1253      73657273 
- 1253      5C796F6F 
- 1253      6E735C44 
- 1253      6F63756D 
- 1254 002e 2D50726F 		.ascii	"-Programs\\test_projects\\Proj08_DemoTxIntegration."
- 1254      6772616D 
- 1254      735C7465 
- 1254      73745F70 
- 1254      726F6A65 
- 1255 005f 63796473 		.ascii	"cydsn\000"
- 1255      6E00
- 1256              	.LASF16:
- 1257 0065 63797374 		.ascii	"cystatus\000"
- 1257      61747573 
- 1257      00
- 1258              	.LASF32:
- 1259 006e 474E5520 		.ascii	"GNU C11 5.4.1 20160609 (release) [ARM/embedded-5-br"
- 1259      43313120 
-ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccyUIdjd.s 			page 26
+ 1180 0363 6C656E00 		.ascii	"len\000"
+ 1181 0367 01       		.byte	0x1
+ 1182 0368 9A       		.byte	0x9a
+ 1183 0369 8D000000 		.4byte	0x8d
+ 1184 036d 02       		.uleb128 0x2
+ 1185 036e 91       		.byte	0x91
+ 1186 036f 6C       		.sleb128 -20
+ 1187 0370 0C       		.uleb128 0xc
+ 1188 0371 03010000 		.4byte	.LASF23
+ 1189 0375 01       		.byte	0x1
+ 1190 0376 9D       		.byte	0x9d
+ 1191 0377 8D000000 		.4byte	0x8d
+ 1192 037b 02       		.uleb128 0x2
+ 1193 037c 91       		.byte	0x91
+ 1194 037d 76       		.sleb128 -10
+ 1195 037e 00       		.byte	0
+ 1196 037f 15       		.uleb128 0x15
+ 1197 0380 5A010000 		.4byte	.LASF41
+ 1198 0384 01       		.byte	0x1
+ 1199 0385 A6       		.byte	0xa6
+ 1200 0386 00000000 		.4byte	.LFB71
+ 1201 038a 46000000 		.4byte	.LFE71-.LFB71
+ 1202 038e 01       		.uleb128 0x1
+ 1203 038f 9C       		.byte	0x9c
+ 1204 0390 BF030000 		.4byte	0x3bf
+ 1205 0394 0A       		.uleb128 0xa
+ 1206 0395 F6010000 		.4byte	.LASF21
+ 1207 0399 01       		.byte	0x1
+ 1208 039a A6       		.byte	0xa6
+ 1209 039b 81000000 		.4byte	0x81
+ 1210 039f 02       		.uleb128 0x2
+ 1211 03a0 91       		.byte	0x91
+ 1212 03a1 5F       		.sleb128 -33
+ 1213 03a2 10       		.uleb128 0x10
+ 1214 03a3 726F7700 		.ascii	"row\000"
+ 1215 03a7 01       		.byte	0x1
+ 1216 03a8 A8       		.byte	0xa8
+ 1217 03a9 81000000 		.4byte	0x81
+ 1218 03ad 02       		.uleb128 0x2
+ 1219 03ae 91       		.byte	0x91
+ 1220 03af 77       		.sleb128 -9
+ 1221 03b0 0C       		.uleb128 0xc
+ 1222 03b1 E1020000 		.4byte	.LASF34
+ 1223 03b5 01       		.byte	0x1
+ 1224 03b6 AB       		.byte	0xab
+ 1225 03b7 08020000 		.4byte	0x208
+ 1226 03bb 02       		.uleb128 0x2
+ 1227 03bc 91       		.byte	0x91
+ 1228 03bd 64       		.sleb128 -28
+ 1229 03be 00       		.byte	0
+ 1230 03bf 0E       		.uleb128 0xe
+ 1231 03c0 A4020000 		.4byte	.LASF36
+ 1232 03c4 01       		.byte	0x1
+ 1233 03c5 B5       		.byte	0xb5
+ 1234 03c6 00000000 		.4byte	.LFB72
+ 1235 03ca 14000000 		.4byte	.LFE72-.LFB72
+ 1236 03ce 01       		.uleb128 0x1
+ARM GAS  C:\Users\JENNEW~1\AppData\Local\Temp\ccM4G226.s 			page 26
 
 
- 1259      352E342E 
- 1259      31203230 
- 1259      31363036 
- 1260 00a1 616E6368 		.ascii	"anch revision 237715] -mcpu=cortex-m3 -mthumb -g -O"
- 1260      20726576 
- 1260      6973696F 
- 1260      6E203233 
- 1260      37373135 
- 1261 00d4 30202D66 		.ascii	"0 -ffunction-sections -ffat-lto-objects\000"
- 1261      66756E63 
- 1261      74696F6E 
- 1261      2D736563 
- 1261      74696F6E 
- 1262              	.LASF9:
- 1263 00fc 5F5F696E 		.ascii	"__int32_t\000"
- 1263      7433325F 
- 1263      7400
- 1264              	.LASF22:
- 1265 0106 62797465 		.ascii	"byte_offset\000"
- 1265      5F6F6666 
- 1265      73657400 
- 1266              	.LASF14:
- 1267 0112 646F7562 		.ascii	"double\000"
- 1267      6C6500
- 1268              	.LASF19:
- 1269 0119 736C6F74 		.ascii	"slot_id_to_row\000"
- 1269      5F69645F 
- 1269      746F5F72 
- 1269      6F7700
- 1270              	.LASF13:
- 1271 0128 666C6F61 		.ascii	"float\000"
- 1271      7400
- 1272              	.LASF24:
- 1273 012e 64617461 		.ascii	"data\000"
- 1273      00
- 1274              	.LASF30:
- 1275 0133 70736F63 		.ascii	"psoc_eeprom_init\000"
- 1275      5F656570 
- 1275      726F6D5F 
- 1275      696E6974 
- 1275      00
- 1276              	.LASF23:
- 1277 0144 6162735F 		.ascii	"abs_addr\000"
- 1277      61646472 
- 1277      00
- 1278              	.LASF1:
- 1279 014d 756E7369 		.ascii	"unsigned char\000"
- 1279      676E6564 
- 1279      20636861 
- 1279      7200
- 1280              	.LASF5:
- 1281 015b 6C6F6E67 		.ascii	"long unsigned int\000"
- 1281      20756E73 
- 1281      69676E65 
- 1281      6420696E 
- 1281      7400
- 1282              	.LASF3:
-ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccyUIdjd.s 			page 27
+ 1237 03cf 9C       		.byte	0x9c
+ 1238 03d0 16       		.uleb128 0x16
+ 1239 03d1 3F010000 		.4byte	.LASF42
+ 1240 03d5 05       		.byte	0x5
+ 1241 03d6 1207     		.2byte	0x712
+ 1242 03d8 DC030000 		.4byte	0x3dc
+ 1243 03dc 17       		.uleb128 0x17
+ 1244 03dd 76000000 		.4byte	0x76
+ 1245 03e1 00       		.byte	0
+ 1246              		.section	.debug_abbrev,"",%progbits
+ 1247              	.Ldebug_abbrev0:
+ 1248 0000 01       		.uleb128 0x1
+ 1249 0001 11       		.uleb128 0x11
+ 1250 0002 01       		.byte	0x1
+ 1251 0003 25       		.uleb128 0x25
+ 1252 0004 0E       		.uleb128 0xe
+ 1253 0005 13       		.uleb128 0x13
+ 1254 0006 0B       		.uleb128 0xb
+ 1255 0007 03       		.uleb128 0x3
+ 1256 0008 0E       		.uleb128 0xe
+ 1257 0009 1B       		.uleb128 0x1b
+ 1258 000a 0E       		.uleb128 0xe
+ 1259 000b 55       		.uleb128 0x55
+ 1260 000c 17       		.uleb128 0x17
+ 1261 000d 11       		.uleb128 0x11
+ 1262 000e 01       		.uleb128 0x1
+ 1263 000f 10       		.uleb128 0x10
+ 1264 0010 17       		.uleb128 0x17
+ 1265 0011 00       		.byte	0
+ 1266 0012 00       		.byte	0
+ 1267 0013 02       		.uleb128 0x2
+ 1268 0014 24       		.uleb128 0x24
+ 1269 0015 00       		.byte	0
+ 1270 0016 0B       		.uleb128 0xb
+ 1271 0017 0B       		.uleb128 0xb
+ 1272 0018 3E       		.uleb128 0x3e
+ 1273 0019 0B       		.uleb128 0xb
+ 1274 001a 03       		.uleb128 0x3
+ 1275 001b 0E       		.uleb128 0xe
+ 1276 001c 00       		.byte	0
+ 1277 001d 00       		.byte	0
+ 1278 001e 03       		.uleb128 0x3
+ 1279 001f 16       		.uleb128 0x16
+ 1280 0020 00       		.byte	0
+ 1281 0021 03       		.uleb128 0x3
+ 1282 0022 0E       		.uleb128 0xe
+ 1283 0023 3A       		.uleb128 0x3a
+ 1284 0024 0B       		.uleb128 0xb
+ 1285 0025 3B       		.uleb128 0x3b
+ 1286 0026 0B       		.uleb128 0xb
+ 1287 0027 49       		.uleb128 0x49
+ 1288 0028 13       		.uleb128 0x13
+ 1289 0029 00       		.byte	0
+ 1290 002a 00       		.byte	0
+ 1291 002b 04       		.uleb128 0x4
+ 1292 002c 24       		.uleb128 0x24
+ 1293 002d 00       		.byte	0
+ARM GAS  C:\Users\JENNEW~1\AppData\Local\Temp\ccM4G226.s 			page 27
 
 
- 1283 016d 73686F72 		.ascii	"short unsigned int\000"
- 1283      7420756E 
- 1283      7369676E 
- 1283      65642069 
- 1283      6E7400
- 1284              	.LASF37:
- 1285 0180 49544D5F 		.ascii	"ITM_RxBuffer\000"
- 1285      52784275 
- 1285      66666572 
- 1285      00
- 1286              	.LASF20:
- 1287 018d 72656164 		.ascii	"read_row_byte\000"
- 1287      5F726F77 
- 1287      5F627974 
- 1287      6500
- 1288              	.LASF36:
- 1289 019b 70736F63 		.ascii	"psoc_eeprom_erase_slot\000"
- 1289      5F656570 
- 1289      726F6D5F 
- 1289      65726173 
- 1289      655F736C 
- 1290              	.LASF12:
- 1291 01b2 75696E74 		.ascii	"uint16\000"
- 1291      313600
- 1292              	.LASF35:
- 1293 01b9 72656164 		.ascii	"read_row_data\000"
- 1293      5F726F77 
- 1293      5F646174 
- 1293      6100
- 1294              	.LASF21:
- 1295 01c7 736C6F74 		.ascii	"slot_id\000"
- 1295      5F696400 
- 1296              	.LASF8:
- 1297 01cf 756E7369 		.ascii	"unsigned int\000"
- 1297      676E6564 
- 1297      20696E74 
- 1297      00
- 1298              	.LASF28:
- 1299 01dc 73746F72 		.ascii	"stored_len\000"
- 1299      65645F6C 
- 1299      656E00
- 1300              	.LASF7:
- 1301 01e7 6C6F6E67 		.ascii	"long long unsigned int\000"
- 1301      206C6F6E 
- 1301      6720756E 
- 1301      7369676E 
- 1301      65642069 
- 1302              	.LASF10:
- 1303 01fe 696E7433 		.ascii	"int32_t\000"
- 1303      325F7400 
- 1304              	.LASF18:
- 1305 0206 73697A65 		.ascii	"sizetype\000"
- 1305      74797065 
- 1305      00
- 1306              	.LASF6:
- 1307 020f 6C6F6E67 		.ascii	"long long int\000"
- 1307      206C6F6E 
-ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccyUIdjd.s 			page 28
+ 1294 002e 0B       		.uleb128 0xb
+ 1295 002f 0B       		.uleb128 0xb
+ 1296 0030 3E       		.uleb128 0x3e
+ 1297 0031 0B       		.uleb128 0xb
+ 1298 0032 03       		.uleb128 0x3
+ 1299 0033 08       		.uleb128 0x8
+ 1300 0034 00       		.byte	0
+ 1301 0035 00       		.byte	0
+ 1302 0036 05       		.uleb128 0x5
+ 1303 0037 16       		.uleb128 0x16
+ 1304 0038 00       		.byte	0
+ 1305 0039 03       		.uleb128 0x3
+ 1306 003a 0E       		.uleb128 0xe
+ 1307 003b 3A       		.uleb128 0x3a
+ 1308 003c 0B       		.uleb128 0xb
+ 1309 003d 3B       		.uleb128 0x3b
+ 1310 003e 05       		.uleb128 0x5
+ 1311 003f 49       		.uleb128 0x49
+ 1312 0040 13       		.uleb128 0x13
+ 1313 0041 00       		.byte	0
+ 1314 0042 00       		.byte	0
+ 1315 0043 06       		.uleb128 0x6
+ 1316 0044 0F       		.uleb128 0xf
+ 1317 0045 00       		.byte	0
+ 1318 0046 0B       		.uleb128 0xb
+ 1319 0047 0B       		.uleb128 0xb
+ 1320 0048 00       		.byte	0
+ 1321 0049 00       		.byte	0
+ 1322 004a 07       		.uleb128 0x7
+ 1323 004b 0F       		.uleb128 0xf
+ 1324 004c 00       		.byte	0
+ 1325 004d 0B       		.uleb128 0xb
+ 1326 004e 0B       		.uleb128 0xb
+ 1327 004f 49       		.uleb128 0x49
+ 1328 0050 13       		.uleb128 0x13
+ 1329 0051 00       		.byte	0
+ 1330 0052 00       		.byte	0
+ 1331 0053 08       		.uleb128 0x8
+ 1332 0054 26       		.uleb128 0x26
+ 1333 0055 00       		.byte	0
+ 1334 0056 00       		.byte	0
+ 1335 0057 00       		.byte	0
+ 1336 0058 09       		.uleb128 0x9
+ 1337 0059 2E       		.uleb128 0x2e
+ 1338 005a 01       		.byte	0x1
+ 1339 005b 03       		.uleb128 0x3
+ 1340 005c 0E       		.uleb128 0xe
+ 1341 005d 3A       		.uleb128 0x3a
+ 1342 005e 0B       		.uleb128 0xb
+ 1343 005f 3B       		.uleb128 0x3b
+ 1344 0060 0B       		.uleb128 0xb
+ 1345 0061 27       		.uleb128 0x27
+ 1346 0062 19       		.uleb128 0x19
+ 1347 0063 49       		.uleb128 0x49
+ 1348 0064 13       		.uleb128 0x13
+ 1349 0065 11       		.uleb128 0x11
+ 1350 0066 01       		.uleb128 0x1
+ARM GAS  C:\Users\JENNEW~1\AppData\Local\Temp\ccM4G226.s 			page 28
 
 
- 1307      6720696E 
- 1307      7400
- 1308              	.LASF27:
- 1309 021d 70736F63 		.ascii	"psoc_eeprom_read\000"
- 1309      5F656570 
- 1309      726F6D5F 
- 1309      72656164 
- 1309      00
- 1310              	.LASF15:
- 1311 022e 63686172 		.ascii	"char\000"
- 1311      00
- 1312              	.LASF26:
- 1313 0233 70736F63 		.ascii	"psoc_eeprom_write\000"
- 1313      5F656570 
- 1313      726F6D5F 
- 1313      77726974 
- 1313      6500
- 1314              	.LASF33:
- 1315 0245 70736F63 		.ascii	"psoc_eeprom.c\000"
- 1315      5F656570 
- 1315      726F6D2E 
- 1315      6300
- 1316              	.LASF2:
- 1317 0253 73686F72 		.ascii	"short int\000"
- 1317      7420696E 
- 1317      7400
- 1318              	.LASF31:
- 1319 025d 70736F63 		.ascii	"psoc_eeprom_erase_all\000"
- 1319      5F656570 
- 1319      726F6D5F 
- 1319      65726173 
- 1319      655F616C 
- 1320              	.LASF11:
- 1321 0273 75696E74 		.ascii	"uint8\000"
- 1321      3800
- 1322              	.LASF4:
- 1323 0279 6C6F6E67 		.ascii	"long int\000"
- 1323      20696E74 
- 1323      00
- 1324              	.LASF17:
- 1325 0282 6C6F6E67 		.ascii	"long double\000"
- 1325      20646F75 
- 1325      626C6500 
- 1326              	.LASF0:
- 1327 028e 7369676E 		.ascii	"signed char\000"
- 1327      65642063 
- 1327      68617200 
- 1328              	.LASF29:
- 1329 029a 7A65726F 		.ascii	"zeros\000"
- 1329      7300
- 1330              	.LASF25:
- 1331 02a0 726F775F 		.ascii	"row_buf\000"
- 1331      62756600 
- 1332              		.ident	"GCC: (GNU Tools for ARM Embedded Processors) 5.4.1 20160609 (release) [ARM/embedded-5-bran
+ 1351 0067 12       		.uleb128 0x12
+ 1352 0068 06       		.uleb128 0x6
+ 1353 0069 40       		.uleb128 0x40
+ 1354 006a 18       		.uleb128 0x18
+ 1355 006b 9742     		.uleb128 0x2117
+ 1356 006d 19       		.uleb128 0x19
+ 1357 006e 01       		.uleb128 0x1
+ 1358 006f 13       		.uleb128 0x13
+ 1359 0070 00       		.byte	0
+ 1360 0071 00       		.byte	0
+ 1361 0072 0A       		.uleb128 0xa
+ 1362 0073 05       		.uleb128 0x5
+ 1363 0074 00       		.byte	0
+ 1364 0075 03       		.uleb128 0x3
+ 1365 0076 0E       		.uleb128 0xe
+ 1366 0077 3A       		.uleb128 0x3a
+ 1367 0078 0B       		.uleb128 0xb
+ 1368 0079 3B       		.uleb128 0x3b
+ 1369 007a 0B       		.uleb128 0xb
+ 1370 007b 49       		.uleb128 0x49
+ 1371 007c 13       		.uleb128 0x13
+ 1372 007d 02       		.uleb128 0x2
+ 1373 007e 18       		.uleb128 0x18
+ 1374 007f 00       		.byte	0
+ 1375 0080 00       		.byte	0
+ 1376 0081 0B       		.uleb128 0xb
+ 1377 0082 05       		.uleb128 0x5
+ 1378 0083 00       		.byte	0
+ 1379 0084 03       		.uleb128 0x3
+ 1380 0085 08       		.uleb128 0x8
+ 1381 0086 3A       		.uleb128 0x3a
+ 1382 0087 0B       		.uleb128 0xb
+ 1383 0088 3B       		.uleb128 0x3b
+ 1384 0089 0B       		.uleb128 0xb
+ 1385 008a 49       		.uleb128 0x49
+ 1386 008b 13       		.uleb128 0x13
+ 1387 008c 02       		.uleb128 0x2
+ 1388 008d 18       		.uleb128 0x18
+ 1389 008e 00       		.byte	0
+ 1390 008f 00       		.byte	0
+ 1391 0090 0C       		.uleb128 0xc
+ 1392 0091 34       		.uleb128 0x34
+ 1393 0092 00       		.byte	0
+ 1394 0093 03       		.uleb128 0x3
+ 1395 0094 0E       		.uleb128 0xe
+ 1396 0095 3A       		.uleb128 0x3a
+ 1397 0096 0B       		.uleb128 0xb
+ 1398 0097 3B       		.uleb128 0x3b
+ 1399 0098 0B       		.uleb128 0xb
+ 1400 0099 49       		.uleb128 0x49
+ 1401 009a 13       		.uleb128 0x13
+ 1402 009b 02       		.uleb128 0x2
+ 1403 009c 18       		.uleb128 0x18
+ 1404 009d 00       		.byte	0
+ 1405 009e 00       		.byte	0
+ 1406 009f 0D       		.uleb128 0xd
+ 1407 00a0 2E       		.uleb128 0x2e
+ARM GAS  C:\Users\JENNEW~1\AppData\Local\Temp\ccM4G226.s 			page 29
+
+
+ 1408 00a1 01       		.byte	0x1
+ 1409 00a2 03       		.uleb128 0x3
+ 1410 00a3 0E       		.uleb128 0xe
+ 1411 00a4 3A       		.uleb128 0x3a
+ 1412 00a5 0B       		.uleb128 0xb
+ 1413 00a6 3B       		.uleb128 0x3b
+ 1414 00a7 0B       		.uleb128 0xb
+ 1415 00a8 27       		.uleb128 0x27
+ 1416 00a9 19       		.uleb128 0x19
+ 1417 00aa 11       		.uleb128 0x11
+ 1418 00ab 01       		.uleb128 0x1
+ 1419 00ac 12       		.uleb128 0x12
+ 1420 00ad 06       		.uleb128 0x6
+ 1421 00ae 40       		.uleb128 0x40
+ 1422 00af 18       		.uleb128 0x18
+ 1423 00b0 9642     		.uleb128 0x2116
+ 1424 00b2 19       		.uleb128 0x19
+ 1425 00b3 01       		.uleb128 0x1
+ 1426 00b4 13       		.uleb128 0x13
+ 1427 00b5 00       		.byte	0
+ 1428 00b6 00       		.byte	0
+ 1429 00b7 0E       		.uleb128 0xe
+ 1430 00b8 2E       		.uleb128 0x2e
+ 1431 00b9 00       		.byte	0
+ 1432 00ba 3F       		.uleb128 0x3f
+ 1433 00bb 19       		.uleb128 0x19
+ 1434 00bc 03       		.uleb128 0x3
+ 1435 00bd 0E       		.uleb128 0xe
+ 1436 00be 3A       		.uleb128 0x3a
+ 1437 00bf 0B       		.uleb128 0xb
+ 1438 00c0 3B       		.uleb128 0x3b
+ 1439 00c1 0B       		.uleb128 0xb
+ 1440 00c2 27       		.uleb128 0x27
+ 1441 00c3 19       		.uleb128 0x19
+ 1442 00c4 11       		.uleb128 0x11
+ 1443 00c5 01       		.uleb128 0x1
+ 1444 00c6 12       		.uleb128 0x12
+ 1445 00c7 06       		.uleb128 0x6
+ 1446 00c8 40       		.uleb128 0x40
+ 1447 00c9 18       		.uleb128 0x18
+ 1448 00ca 9642     		.uleb128 0x2116
+ 1449 00cc 19       		.uleb128 0x19
+ 1450 00cd 00       		.byte	0
+ 1451 00ce 00       		.byte	0
+ 1452 00cf 0F       		.uleb128 0xf
+ 1453 00d0 2E       		.uleb128 0x2e
+ 1454 00d1 01       		.byte	0x1
+ 1455 00d2 3F       		.uleb128 0x3f
+ 1456 00d3 19       		.uleb128 0x19
+ 1457 00d4 03       		.uleb128 0x3
+ 1458 00d5 0E       		.uleb128 0xe
+ 1459 00d6 3A       		.uleb128 0x3a
+ 1460 00d7 0B       		.uleb128 0xb
+ 1461 00d8 3B       		.uleb128 0x3b
+ 1462 00d9 0B       		.uleb128 0xb
+ 1463 00da 27       		.uleb128 0x27
+ 1464 00db 19       		.uleb128 0x19
+ARM GAS  C:\Users\JENNEW~1\AppData\Local\Temp\ccM4G226.s 			page 30
+
+
+ 1465 00dc 49       		.uleb128 0x49
+ 1466 00dd 13       		.uleb128 0x13
+ 1467 00de 11       		.uleb128 0x11
+ 1468 00df 01       		.uleb128 0x1
+ 1469 00e0 12       		.uleb128 0x12
+ 1470 00e1 06       		.uleb128 0x6
+ 1471 00e2 40       		.uleb128 0x40
+ 1472 00e3 18       		.uleb128 0x18
+ 1473 00e4 9642     		.uleb128 0x2116
+ 1474 00e6 19       		.uleb128 0x19
+ 1475 00e7 01       		.uleb128 0x1
+ 1476 00e8 13       		.uleb128 0x13
+ 1477 00e9 00       		.byte	0
+ 1478 00ea 00       		.byte	0
+ 1479 00eb 10       		.uleb128 0x10
+ 1480 00ec 34       		.uleb128 0x34
+ 1481 00ed 00       		.byte	0
+ 1482 00ee 03       		.uleb128 0x3
+ 1483 00ef 08       		.uleb128 0x8
+ 1484 00f0 3A       		.uleb128 0x3a
+ 1485 00f1 0B       		.uleb128 0xb
+ 1486 00f2 3B       		.uleb128 0x3b
+ 1487 00f3 0B       		.uleb128 0xb
+ 1488 00f4 49       		.uleb128 0x49
+ 1489 00f5 13       		.uleb128 0x13
+ 1490 00f6 02       		.uleb128 0x2
+ 1491 00f7 18       		.uleb128 0x18
+ 1492 00f8 00       		.byte	0
+ 1493 00f9 00       		.byte	0
+ 1494 00fa 11       		.uleb128 0x11
+ 1495 00fb 01       		.uleb128 0x1
+ 1496 00fc 01       		.byte	0x1
+ 1497 00fd 49       		.uleb128 0x49
+ 1498 00fe 13       		.uleb128 0x13
+ 1499 00ff 01       		.uleb128 0x1
+ 1500 0100 13       		.uleb128 0x13
+ 1501 0101 00       		.byte	0
+ 1502 0102 00       		.byte	0
+ 1503 0103 12       		.uleb128 0x12
+ 1504 0104 21       		.uleb128 0x21
+ 1505 0105 00       		.byte	0
+ 1506 0106 49       		.uleb128 0x49
+ 1507 0107 13       		.uleb128 0x13
+ 1508 0108 2F       		.uleb128 0x2f
+ 1509 0109 0B       		.uleb128 0xb
+ 1510 010a 00       		.byte	0
+ 1511 010b 00       		.byte	0
+ 1512 010c 13       		.uleb128 0x13
+ 1513 010d 0B       		.uleb128 0xb
+ 1514 010e 01       		.byte	0x1
+ 1515 010f 11       		.uleb128 0x11
+ 1516 0110 01       		.uleb128 0x1
+ 1517 0111 12       		.uleb128 0x12
+ 1518 0112 06       		.uleb128 0x6
+ 1519 0113 00       		.byte	0
+ 1520 0114 00       		.byte	0
+ 1521 0115 14       		.uleb128 0x14
+ARM GAS  C:\Users\JENNEW~1\AppData\Local\Temp\ccM4G226.s 			page 31
+
+
+ 1522 0116 26       		.uleb128 0x26
+ 1523 0117 00       		.byte	0
+ 1524 0118 49       		.uleb128 0x49
+ 1525 0119 13       		.uleb128 0x13
+ 1526 011a 00       		.byte	0
+ 1527 011b 00       		.byte	0
+ 1528 011c 15       		.uleb128 0x15
+ 1529 011d 2E       		.uleb128 0x2e
+ 1530 011e 01       		.byte	0x1
+ 1531 011f 3F       		.uleb128 0x3f
+ 1532 0120 19       		.uleb128 0x19
+ 1533 0121 03       		.uleb128 0x3
+ 1534 0122 0E       		.uleb128 0xe
+ 1535 0123 3A       		.uleb128 0x3a
+ 1536 0124 0B       		.uleb128 0xb
+ 1537 0125 3B       		.uleb128 0x3b
+ 1538 0126 0B       		.uleb128 0xb
+ 1539 0127 27       		.uleb128 0x27
+ 1540 0128 19       		.uleb128 0x19
+ 1541 0129 11       		.uleb128 0x11
+ 1542 012a 01       		.uleb128 0x1
+ 1543 012b 12       		.uleb128 0x12
+ 1544 012c 06       		.uleb128 0x6
+ 1545 012d 40       		.uleb128 0x40
+ 1546 012e 18       		.uleb128 0x18
+ 1547 012f 9642     		.uleb128 0x2116
+ 1548 0131 19       		.uleb128 0x19
+ 1549 0132 01       		.uleb128 0x1
+ 1550 0133 13       		.uleb128 0x13
+ 1551 0134 00       		.byte	0
+ 1552 0135 00       		.byte	0
+ 1553 0136 16       		.uleb128 0x16
+ 1554 0137 34       		.uleb128 0x34
+ 1555 0138 00       		.byte	0
+ 1556 0139 03       		.uleb128 0x3
+ 1557 013a 0E       		.uleb128 0xe
+ 1558 013b 3A       		.uleb128 0x3a
+ 1559 013c 0B       		.uleb128 0xb
+ 1560 013d 3B       		.uleb128 0x3b
+ 1561 013e 05       		.uleb128 0x5
+ 1562 013f 49       		.uleb128 0x49
+ 1563 0140 13       		.uleb128 0x13
+ 1564 0141 3F       		.uleb128 0x3f
+ 1565 0142 19       		.uleb128 0x19
+ 1566 0143 3C       		.uleb128 0x3c
+ 1567 0144 19       		.uleb128 0x19
+ 1568 0145 00       		.byte	0
+ 1569 0146 00       		.byte	0
+ 1570 0147 17       		.uleb128 0x17
+ 1571 0148 35       		.uleb128 0x35
+ 1572 0149 00       		.byte	0
+ 1573 014a 49       		.uleb128 0x49
+ 1574 014b 13       		.uleb128 0x13
+ 1575 014c 00       		.byte	0
+ 1576 014d 00       		.byte	0
+ 1577 014e 00       		.byte	0
+ 1578              		.section	.debug_aranges,"",%progbits
+ARM GAS  C:\Users\JENNEW~1\AppData\Local\Temp\ccM4G226.s 			page 32
+
+
+ 1579 0000 64000000 		.4byte	0x64
+ 1580 0004 0200     		.2byte	0x2
+ 1581 0006 00000000 		.4byte	.Ldebug_info0
+ 1582 000a 04       		.byte	0x4
+ 1583 000b 00       		.byte	0
+ 1584 000c 0000     		.2byte	0
+ 1585 000e 0000     		.2byte	0
+ 1586 0010 00000000 		.4byte	.LFB63
+ 1587 0014 2A000000 		.4byte	.LFE63-.LFB63
+ 1588 0018 00000000 		.4byte	.LFB64
+ 1589 001c 38000000 		.4byte	.LFE64-.LFB64
+ 1590 0020 00000000 		.4byte	.LFB65
+ 1591 0024 3A000000 		.4byte	.LFE65-.LFB65
+ 1592 0028 00000000 		.4byte	.LFB66
+ 1593 002c 0C000000 		.4byte	.LFE66-.LFB66
+ 1594 0030 00000000 		.4byte	.LFB67
+ 1595 0034 8E000000 		.4byte	.LFE67-.LFB67
+ 1596 0038 00000000 		.4byte	.LFB68
+ 1597 003c 7A000000 		.4byte	.LFE68-.LFB68
+ 1598 0040 00000000 		.4byte	.LFB69
+ 1599 0044 D2000000 		.4byte	.LFE69-.LFB69
+ 1600 0048 00000000 		.4byte	.LFB70
+ 1601 004c 48000000 		.4byte	.LFE70-.LFB70
+ 1602 0050 00000000 		.4byte	.LFB71
+ 1603 0054 46000000 		.4byte	.LFE71-.LFB71
+ 1604 0058 00000000 		.4byte	.LFB72
+ 1605 005c 14000000 		.4byte	.LFE72-.LFB72
+ 1606 0060 00000000 		.4byte	0
+ 1607 0064 00000000 		.4byte	0
+ 1608              		.section	.debug_ranges,"",%progbits
+ 1609              	.Ldebug_ranges0:
+ 1610 0000 00000000 		.4byte	.LFB63
+ 1611 0004 2A000000 		.4byte	.LFE63
+ 1612 0008 00000000 		.4byte	.LFB64
+ 1613 000c 38000000 		.4byte	.LFE64
+ 1614 0010 00000000 		.4byte	.LFB65
+ 1615 0014 3A000000 		.4byte	.LFE65
+ 1616 0018 00000000 		.4byte	.LFB66
+ 1617 001c 0C000000 		.4byte	.LFE66
+ 1618 0020 00000000 		.4byte	.LFB67
+ 1619 0024 8E000000 		.4byte	.LFE67
+ 1620 0028 00000000 		.4byte	.LFB68
+ 1621 002c 7A000000 		.4byte	.LFE68
+ 1622 0030 00000000 		.4byte	.LFB69
+ 1623 0034 D2000000 		.4byte	.LFE69
+ 1624 0038 00000000 		.4byte	.LFB70
+ 1625 003c 48000000 		.4byte	.LFE70
+ 1626 0040 00000000 		.4byte	.LFB71
+ 1627 0044 46000000 		.4byte	.LFE71
+ 1628 0048 00000000 		.4byte	.LFB72
+ 1629 004c 14000000 		.4byte	.LFE72
+ 1630 0050 00000000 		.4byte	0
+ 1631 0054 00000000 		.4byte	0
+ 1632              		.section	.debug_line,"",%progbits
+ 1633              	.Ldebug_line0:
+ 1634 0000 C8020000 		.section	.debug_str,"MS",%progbits,1
+ 1634      02005301 
+ARM GAS  C:\Users\JENNEW~1\AppData\Local\Temp\ccM4G226.s 			page 33
+
+
+ 1634      00000201 
+ 1634      FB0E0D00 
+ 1634      01010101 
+ 1635              	.LASF6:
+ 1636 0000 6C6F6E67 		.ascii	"long long int\000"
+ 1636      206C6F6E 
+ 1636      6720696E 
+ 1636      7400
+ 1637              	.LASF16:
+ 1638 000e 63797374 		.ascii	"cystatus\000"
+ 1638      61747573 
+ 1638      00
+ 1639              	.LASF37:
+ 1640 0017 474E5520 		.ascii	"GNU C11 5.4.1 20160609 (release) [ARM/embedded-5-br"
+ 1640      43313120 
+ 1640      352E342E 
+ 1640      31203230 
+ 1640      31363036 
+ 1641 004a 616E6368 		.ascii	"anch revision 237715] -mcpu=cortex-m3 -mthumb -g -O"
+ 1641      20726576 
+ 1641      6973696F 
+ 1641      6E203233 
+ 1641      37373135 
+ 1642 007d 30202D66 		.ascii	"0 -ffunction-sections -ffat-lto-objects\000"
+ 1642      66756E63 
+ 1642      74696F6E 
+ 1642      2D736563 
+ 1642      74696F6E 
+ 1643              	.LASF9:
+ 1644 00a5 5F5F696E 		.ascii	"__int32_t\000"
+ 1644      7433325F 
+ 1644      7400
+ 1645              	.LASF22:
+ 1646 00af 62797465 		.ascii	"byte_offset\000"
+ 1646      5F6F6666 
+ 1646      73657400 
+ 1647              	.LASF14:
+ 1648 00bb 646F7562 		.ascii	"double\000"
+ 1648      6C6500
+ 1649              	.LASF33:
+ 1650 00c2 70736F63 		.ascii	"psoc_eeprom_read_blob\000"
+ 1650      5F656570 
+ 1650      726F6D5F 
+ 1650      72656164 
+ 1650      5F626C6F 
+ 1651              	.LASF19:
+ 1652 00d8 736C6F74 		.ascii	"slot_id_to_row\000"
+ 1652      5F69645F 
+ 1652      746F5F72 
+ 1652      6F7700
+ 1653              	.LASF13:
+ 1654 00e7 666C6F61 		.ascii	"float\000"
+ 1654      7400
+ 1655              	.LASF24:
+ 1656 00ed 64617461 		.ascii	"data\000"
+ 1656      00
+ 1657              	.LASF35:
+ARM GAS  C:\Users\JENNEW~1\AppData\Local\Temp\ccM4G226.s 			page 34
+
+
+ 1658 00f2 70736F63 		.ascii	"psoc_eeprom_init\000"
+ 1658      5F656570 
+ 1658      726F6D5F 
+ 1658      696E6974 
+ 1658      00
+ 1659              	.LASF23:
+ 1660 0103 6162735F 		.ascii	"abs_addr\000"
+ 1660      61646472 
+ 1660      00
+ 1661              	.LASF1:
+ 1662 010c 756E7369 		.ascii	"unsigned char\000"
+ 1662      676E6564 
+ 1662      20636861 
+ 1662      7200
+ 1663              	.LASF5:
+ 1664 011a 6C6F6E67 		.ascii	"long unsigned int\000"
+ 1664      20756E73 
+ 1664      69676E65 
+ 1664      6420696E 
+ 1664      7400
+ 1665              	.LASF3:
+ 1666 012c 73686F72 		.ascii	"short unsigned int\000"
+ 1666      7420756E 
+ 1666      7369676E 
+ 1666      65642069 
+ 1666      6E7400
+ 1667              	.LASF42:
+ 1668 013f 49544D5F 		.ascii	"ITM_RxBuffer\000"
+ 1668      52784275 
+ 1668      66666572 
+ 1668      00
+ 1669              	.LASF20:
+ 1670 014c 72656164 		.ascii	"read_row_byte\000"
+ 1670      5F726F77 
+ 1670      5F627974 
+ 1670      6500
+ 1671              	.LASF41:
+ 1672 015a 70736F63 		.ascii	"psoc_eeprom_erase_slot\000"
+ 1672      5F656570 
+ 1672      726F6D5F 
+ 1672      65726173 
+ 1672      655F736C 
+ 1673              	.LASF39:
+ 1674 0171 433A5C55 		.ascii	"C:\\Users\\Jennewein\\Documents\\hamish-workspace\\"
+ 1674      73657273 
+ 1674      5C4A656E 
+ 1674      6E657765 
+ 1674      696E5C44 
+ 1675 019f 50536F43 		.ascii	"PSoC-Programs\\test_projects\\Proj08_DemoTxIntegrat"
+ 1675      2D50726F 
+ 1675      6772616D 
+ 1675      735C7465 
+ 1675      73745F70 
+ 1676 01d0 696F6E2E 		.ascii	"ion.cydsn\000"
+ 1676      63796473 
+ 1676      6E00
+ 1677              	.LASF31:
+ARM GAS  C:\Users\JENNEW~1\AppData\Local\Temp\ccM4G226.s 			page 35
+
+
+ 1678 01da 6E5F726F 		.ascii	"n_rows\000"
+ 1678      777300
+ 1679              	.LASF12:
+ 1680 01e1 75696E74 		.ascii	"uint16\000"
+ 1680      313600
+ 1681              	.LASF40:
+ 1682 01e8 72656164 		.ascii	"read_row_data\000"
+ 1682      5F726F77 
+ 1682      5F646174 
+ 1682      6100
+ 1683              	.LASF21:
+ 1684 01f6 736C6F74 		.ascii	"slot_id\000"
+ 1684      5F696400 
+ 1685              	.LASF32:
+ 1686 01fe 6368756E 		.ascii	"chunk\000"
+ 1686      6B00
+ 1687              	.LASF8:
+ 1688 0204 756E7369 		.ascii	"unsigned int\000"
+ 1688      676E6564 
+ 1688      20696E74 
+ 1688      00
+ 1689              	.LASF28:
+ 1690 0211 73746F72 		.ascii	"stored_len\000"
+ 1690      65645F6C 
+ 1690      656E00
+ 1691              	.LASF7:
+ 1692 021c 6C6F6E67 		.ascii	"long long unsigned int\000"
+ 1692      206C6F6E 
+ 1692      6720756E 
+ 1692      7369676E 
+ 1692      65642069 
+ 1693              	.LASF10:
+ 1694 0233 696E7433 		.ascii	"int32_t\000"
+ 1694      325F7400 
+ 1695              	.LASF18:
+ 1696 023b 73697A65 		.ascii	"sizetype\000"
+ 1696      74797065 
+ 1696      00
+ 1697              	.LASF29:
+ 1698 0244 70736F63 		.ascii	"psoc_eeprom_write_blob\000"
+ 1698      5F656570 
+ 1698      726F6D5F 
+ 1698      77726974 
+ 1698      655F626C 
+ 1699              	.LASF27:
+ 1700 025b 70736F63 		.ascii	"psoc_eeprom_read\000"
+ 1700      5F656570 
+ 1700      726F6D5F 
+ 1700      72656164 
+ 1700      00
+ 1701              	.LASF15:
+ 1702 026c 63686172 		.ascii	"char\000"
+ 1702      00
+ 1703              	.LASF30:
+ 1704 0271 62617365 		.ascii	"base_row\000"
+ 1704      5F726F77 
+ 1704      00
+ARM GAS  C:\Users\JENNEW~1\AppData\Local\Temp\ccM4G226.s 			page 36
+
+
+ 1705              	.LASF26:
+ 1706 027a 70736F63 		.ascii	"psoc_eeprom_write\000"
+ 1706      5F656570 
+ 1706      726F6D5F 
+ 1706      77726974 
+ 1706      6500
+ 1707              	.LASF38:
+ 1708 028c 70736F63 		.ascii	"psoc_eeprom.c\000"
+ 1708      5F656570 
+ 1708      726F6D2E 
+ 1708      6300
+ 1709              	.LASF2:
+ 1710 029a 73686F72 		.ascii	"short int\000"
+ 1710      7420696E 
+ 1710      7400
+ 1711              	.LASF36:
+ 1712 02a4 70736F63 		.ascii	"psoc_eeprom_erase_all\000"
+ 1712      5F656570 
+ 1712      726F6D5F 
+ 1712      65726173 
+ 1712      655F616C 
+ 1713              	.LASF11:
+ 1714 02ba 75696E74 		.ascii	"uint8\000"
+ 1714      3800
+ 1715              	.LASF4:
+ 1716 02c0 6C6F6E67 		.ascii	"long int\000"
+ 1716      20696E74 
+ 1716      00
+ 1717              	.LASF17:
+ 1718 02c9 6C6F6E67 		.ascii	"long double\000"
+ 1718      20646F75 
+ 1718      626C6500 
+ 1719              	.LASF0:
+ 1720 02d5 7369676E 		.ascii	"signed char\000"
+ 1720      65642063 
+ 1720      68617200 
+ 1721              	.LASF34:
+ 1722 02e1 7A65726F 		.ascii	"zeros\000"
+ 1722      7300
+ 1723              	.LASF25:
+ 1724 02e7 726F775F 		.ascii	"row_buf\000"
+ 1724      62756600 
+ 1725              		.ident	"GCC: (GNU Tools for ARM Embedded Processors) 5.4.1 20160609 (release) [ARM/embedded-5-bran

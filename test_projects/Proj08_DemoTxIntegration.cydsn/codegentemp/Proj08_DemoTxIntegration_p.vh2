@@ -1,5 +1,5 @@
 -- Project:   Proj08_DemoTxIntegration
--- Generated: 06/15/2026 12:25:44
+-- Generated: 07/21/2026 10:38:53
 -- PSoC Creator  4.4
 
 ENTITY Proj08_DemoTxIntegration IS
@@ -9,13 +9,13 @@ ENTITY Proj08_DemoTxIntegration IS
         Pin_LED(0)_PAD : OUT std_ulogic;
         Rx_SBC(0)_PAD : IN std_ulogic;
         Tx_SBC(0)_PAD : OUT std_ulogic;
-        Pin_Debug_Tick(0)_PAD : OUT std_ulogic;
+        Pin_Debug_ControlTick(0)_PAD : OUT std_ulogic;
         Pin_Debug_SuperLoop(0)_PAD : OUT std_ulogic;
         Pin_Debug_CoarseCentroid(0)_PAD : OUT std_ulogic;
-        Pin_Debug_GimbalComms(0)_PAD : OUT std_ulogic;
-        Pin_Debug_SBCComms(0)_PAD : OUT std_ulogic;
+        Pin_Debug_GimbalDrive(0)_PAD : OUT std_ulogic;
+        Pin_Debug_SBCRx(0)_PAD : OUT std_ulogic;
         Pin_SwitchAuto(0)_PAD : IN std_ulogic;
-        Pin_Debug_MOVI_RX(0)_PAD : OUT std_ulogic);
+        Pin_Debug_MoviRx(0)_PAD : OUT std_ulogic);
     ATTRIBUTE voltage_VDDABUF OF __DEFAULT__ : ENTITY IS 5e0;
     ATTRIBUTE voltage_VDDA OF __DEFAULT__ : ENTITY IS 5e0;
     ATTRIBUTE voltage_VUSB OF __DEFAULT__ : ENTITY IS 5e0;
@@ -52,20 +52,17 @@ ARCHITECTURE __DEFAULT__ OF Proj08_DemoTxIntegration IS
     SIGNAL Net_320 : bit;
     SIGNAL Net_369 : bit;
     SIGNAL Net_382 : bit;
-    SIGNAL Net_394 : bit;
     SIGNAL Net_404 : bit;
-    SIGNAL Net_412 : bit;
-    ATTRIBUTE global_signal OF Net_412 : SIGNAL IS true;
-    SIGNAL Net_412_local : bit;
     SIGNAL Net_436 : bit;
     SIGNAL Net_454 : bit;
-    SIGNAL Net_464 : bit;
+    SIGNAL Net_466 : bit;
+    SIGNAL Net_467 : bit;
     SIGNAL Pin_Debug_CoarseCentroid(0)__PA : bit;
-    SIGNAL Pin_Debug_GimbalComms(0)__PA : bit;
-    SIGNAL Pin_Debug_MOVI_RX(0)__PA : bit;
-    SIGNAL Pin_Debug_SBCComms(0)__PA : bit;
+    SIGNAL Pin_Debug_ControlTick(0)__PA : bit;
+    SIGNAL Pin_Debug_GimbalDrive(0)__PA : bit;
+    SIGNAL Pin_Debug_MoviRx(0)__PA : bit;
+    SIGNAL Pin_Debug_SBCRx(0)__PA : bit;
     SIGNAL Pin_Debug_SuperLoop(0)__PA : bit;
-    SIGNAL Pin_Debug_Tick(0)__PA : bit;
     SIGNAL Pin_LED(0)__PA : bit;
     SIGNAL Pin_SwitchAuto(0)__PA : bit;
     SIGNAL Rx_2(0)__PA : bit;
@@ -191,21 +188,23 @@ ARCHITECTURE __DEFAULT__ OF Proj08_DemoTxIntegration IS
     ATTRIBUTE Location OF Rx_SBC(0) : LABEL IS "P12[2]";
     ATTRIBUTE lib_model OF Tx_SBC(0) : LABEL IS "iocell5";
     ATTRIBUTE Location OF Tx_SBC(0) : LABEL IS "P12[3]";
-    ATTRIBUTE lib_model OF Pin_Debug_Tick(0) : LABEL IS "iocell6";
-    ATTRIBUTE Location OF Pin_Debug_Tick(0) : LABEL IS "P1[2]";
+    ATTRIBUTE lib_model OF Pin_Debug_ControlTick(0) : LABEL IS "iocell6";
+    ATTRIBUTE Location OF Pin_Debug_ControlTick(0) : LABEL IS "P1[2]";
     ATTRIBUTE lib_model OF Pin_Debug_SuperLoop(0) : LABEL IS "iocell7";
     ATTRIBUTE Location OF Pin_Debug_SuperLoop(0) : LABEL IS "P1[5]";
-    ATTRIBUTE lib_model OF Pin_Debug_GimbalComms(0) : LABEL IS "iocell8";
-    ATTRIBUTE Location OF Pin_Debug_GimbalComms(0) : LABEL IS "P1[6]";
-    ATTRIBUTE lib_model OF Pin_SwitchAuto(0) : LABEL IS "iocell9";
+    ATTRIBUTE lib_model OF Pin_Debug_CoarseCentroid(0) : LABEL IS "iocell8";
+    ATTRIBUTE Location OF Pin_Debug_CoarseCentroid(0) : LABEL IS "P0[1]";
+    ATTRIBUTE lib_model OF Pin_Debug_GimbalDrive(0) : LABEL IS "iocell9";
+    ATTRIBUTE Location OF Pin_Debug_GimbalDrive(0) : LABEL IS "P1[6]";
+    ATTRIBUTE lib_model OF Pin_SwitchAuto(0) : LABEL IS "iocell10";
     ATTRIBUTE Location OF Pin_SwitchAuto(0) : LABEL IS "P1[4]";
-    ATTRIBUTE lib_model OF \USBFS_DEBUG:Dm(0)\ : LABEL IS "iocell10";
+    ATTRIBUTE lib_model OF \USBFS_DEBUG:Dm(0)\ : LABEL IS "iocell11";
     ATTRIBUTE Location OF \USBFS_DEBUG:Dm(0)\ : LABEL IS "P15[7]";
-    ATTRIBUTE lib_model OF \USBFS_DEBUG:Dp(0)\ : LABEL IS "iocell11";
+    ATTRIBUTE lib_model OF \USBFS_DEBUG:Dp(0)\ : LABEL IS "iocell12";
     ATTRIBUTE Location OF \USBFS_DEBUG:Dp(0)\ : LABEL IS "P15[6]";
-    ATTRIBUTE lib_model OF Pin_Debug_MOVI_RX(0) : LABEL IS "iocell12";
-    ATTRIBUTE Location OF Pin_Debug_MOVI_RX(0) : LABEL IS "P1[7]";
-    ATTRIBUTE lib_model OF Net_394 : LABEL IS "macrocell1";
+    ATTRIBUTE lib_model OF Pin_Debug_MoviRx(0) : LABEL IS "iocell13";
+    ATTRIBUTE Location OF Pin_Debug_MoviRx(0) : LABEL IS "P1[7]";
+    ATTRIBUTE lib_model OF Net_466 : LABEL IS "macrocell1";
     ATTRIBUTE lib_model OF \UART_MOVI:BUART:counter_load_not\ : LABEL IS "macrocell2";
     ATTRIBUTE lib_model OF \UART_MOVI:BUART:tx_status_0\ : LABEL IS "macrocell3";
     ATTRIBUTE lib_model OF \UART_MOVI:BUART:tx_status_2\ : LABEL IS "macrocell4";
@@ -641,12 +640,10 @@ BEGIN
             clk_bus => ClockBlock_BUS_CLK_local,
             dsi_clkin_div => open,
             dsi_glb_div => open,
-            dclk_glb_0 => Net_412,
-            dclk_0 => Net_412_local,
-            dclk_glb_1 => \UART_SBC:Net_9\,
-            dclk_1 => \UART_SBC:Net_9_local\,
-            dclk_glb_2 => Net_123,
-            dclk_2 => Net_123_local,
+            dclk_glb_0 => \UART_SBC:Net_9\,
+            dclk_0 => \UART_SBC:Net_9_local\,
+            dclk_glb_1 => Net_123,
+            dclk_1 => Net_123_local,
             clk_bus_glb_ff => \ClockBlock.clk_bus_glb_ff__sig\);
 
     Rx_2:logicalport
@@ -823,7 +820,7 @@ BEGIN
         PORT MAP(
             pa_out => Tx_2(0)__PA,
             oe => open,
-            pin_input => Net_394,
+            pin_input => Net_466,
             pad_out => Tx_2(0)_PAD,
             pad_in => Tx_2(0)_PAD,
             in_clock => open,
@@ -1006,7 +1003,7 @@ BEGIN
         PORT MAP(
             pa_out => Rx_SBC(0)__PA,
             oe => open,
-            fb => Net_464,
+            fb => Net_467,
             pad_in => Rx_SBC(0)_PAD,
             in_clock => ClockBlock_BUS_CLK,
             in_clock_en => '1',
@@ -1107,7 +1104,7 @@ BEGIN
             out_clock_en => '1',
             out_reset => '0');
 
-    Pin_Debug_Tick:logicalport
+    Pin_Debug_ControlTick:logicalport
         GENERIC MAP(
             drive_mode => "110",
             ibuf_enabled => "1",
@@ -1131,7 +1128,7 @@ BEGIN
             oe_sync => "0",
             output_clk_en => 0,
             output_clock_mode => "0",
-            output_conn => "1",
+            output_conn => "0",
             output_mode => "0",
             output_reset => 0,
             output_sync => "0",
@@ -1178,20 +1175,18 @@ BEGIN
             out_clock_en => open,
             out_reset => open);
 
-    Pin_Debug_Tick(0):iocell
+    Pin_Debug_ControlTick(0):iocell
         GENERIC MAP(
             in_sync_mode => 0,
             out_sync_mode => 0,
             oe_sync_mode => 0,
-            logicalport => "Pin_Debug_Tick",
+            logicalport => "Pin_Debug_ControlTick",
             logicalport_pin_id => 0,
-            io_capabilities => "0000000000000000000000000000000000000000000000000000000000000101")
+            io_capabilities => "0000000000000000000000000000000000000000000000000000000000000001")
         PORT MAP(
-            pa_out => Pin_Debug_Tick(0)__PA,
+            pa_out => Pin_Debug_ControlTick(0)__PA,
             oe => open,
-            pin_input => Net_412_local,
-            pad_out => Pin_Debug_Tick(0)_PAD,
-            pad_in => Pin_Debug_Tick(0)_PAD,
+            pad_in => Pin_Debug_ControlTick(0)_PAD,
             in_clock => open,
             in_clock_en => '1',
             in_reset => '0',
@@ -1379,7 +1374,7 @@ BEGIN
             out_clock_en => '1',
             out_reset => '0');
 
-    Pin_Debug_GimbalComms:logicalport
+    Pin_Debug_GimbalDrive:logicalport
         GENERIC MAP(
             drive_mode => "110",
             ibuf_enabled => "1",
@@ -1403,7 +1398,7 @@ BEGIN
             oe_sync => "0",
             output_clk_en => 0,
             output_clock_mode => "0",
-            output_conn => "1",
+            output_conn => "0",
             output_mode => "0",
             output_reset => 0,
             output_sync => "0",
@@ -1450,20 +1445,18 @@ BEGIN
             out_clock_en => open,
             out_reset => open);
 
-    Pin_Debug_GimbalComms(0):iocell
+    Pin_Debug_GimbalDrive(0):iocell
         GENERIC MAP(
             in_sync_mode => 0,
             out_sync_mode => 0,
             oe_sync_mode => 0,
-            logicalport => "Pin_Debug_GimbalComms",
+            logicalport => "Pin_Debug_GimbalDrive",
             logicalport_pin_id => 0,
-            io_capabilities => "0000000000000000000000000000000000000000000000000000000000000101")
+            io_capabilities => "0000000000000000000000000000000000000000000000000000000000000001")
         PORT MAP(
-            pa_out => Pin_Debug_GimbalComms(0)__PA,
+            pa_out => Pin_Debug_GimbalDrive(0)__PA,
             oe => open,
-            pin_input => Net_394,
-            pad_out => Pin_Debug_GimbalComms(0)_PAD,
-            pad_in => Pin_Debug_GimbalComms(0)_PAD,
+            pad_in => Pin_Debug_GimbalDrive(0)_PAD,
             in_clock => open,
             in_clock_en => '1',
             in_reset => '0',
@@ -1471,7 +1464,7 @@ BEGIN
             out_clock_en => '1',
             out_reset => '0');
 
-    Pin_Debug_SBCComms:logicalport
+    Pin_Debug_SBCRx:logicalport
         GENERIC MAP(
             drive_mode => "110",
             ibuf_enabled => "1",
@@ -1495,7 +1488,7 @@ BEGIN
             oe_sync => "0",
             output_clk_en => 0,
             output_clock_mode => "0",
-            output_conn => "1",
+            output_conn => "0",
             output_mode => "0",
             output_reset => 0,
             output_sync => "0",
@@ -1542,20 +1535,18 @@ BEGIN
             out_clock_en => open,
             out_reset => open);
 
-    Pin_Debug_SBCComms(0):iocell
+    Pin_Debug_SBCRx(0):iocell
         GENERIC MAP(
             in_sync_mode => 0,
             out_sync_mode => 0,
             oe_sync_mode => 0,
-            logicalport => "Pin_Debug_SBCComms",
+            logicalport => "Pin_Debug_SBCRx",
             logicalport_pin_id => 0,
-            io_capabilities => "0000000000000000000000000000000000000000000000000000000000000101")
+            io_capabilities => "0000000000000000000000000000000000000000000000000000000000000001")
         PORT MAP(
-            pa_out => Pin_Debug_SBCComms(0)__PA,
+            pa_out => Pin_Debug_SBCRx(0)__PA,
             oe => open,
-            pin_input => Net_464,
-            pad_out => Pin_Debug_SBCComms(0)_PAD,
-            pad_in => Pin_Debug_SBCComms(0)_PAD,
+            pad_in => Pin_Debug_SBCRx(0)_PAD,
             in_clock => open,
             in_clock_en => '1',
             in_reset => '0',
@@ -1833,7 +1824,7 @@ BEGIN
             out_clock_en => '1',
             out_reset => '0');
 
-    Pin_Debug_MOVI_RX:logicalport
+    Pin_Debug_MoviRx:logicalport
         GENERIC MAP(
             drive_mode => "110",
             ibuf_enabled => "1",
@@ -1904,18 +1895,18 @@ BEGIN
             out_clock_en => open,
             out_reset => open);
 
-    Pin_Debug_MOVI_RX(0):iocell
+    Pin_Debug_MoviRx(0):iocell
         GENERIC MAP(
             in_sync_mode => 0,
             out_sync_mode => 0,
             oe_sync_mode => 0,
-            logicalport => "Pin_Debug_MOVI_RX",
+            logicalport => "Pin_Debug_MoviRx",
             logicalport_pin_id => 0,
             io_capabilities => "0000000000000000000000000000000000000000000000000000000000000001")
         PORT MAP(
-            pa_out => Pin_Debug_MOVI_RX(0)__PA,
+            pa_out => Pin_Debug_MoviRx(0)__PA,
             oe => open,
-            pad_in => Pin_Debug_MOVI_RX(0)_PAD,
+            pad_in => Pin_Debug_MoviRx(0)_PAD,
             in_clock => open,
             in_clock_en => '1',
             in_reset => '0',
@@ -1923,13 +1914,13 @@ BEGIN
             out_clock_en => '1',
             out_reset => '0');
 
-    Net_394:macrocell
+    Net_466:macrocell
         GENERIC MAP(
             eqn_main => "(!main_0)",
             regmode => 0,
             clken_mode => 1)
         PORT MAP(
-            q => Net_394,
+            q => Net_466,
             main_0 => \UART_MOVI:BUART:txn\);
 
     \UART_MOVI:BUART:counter_load_not\:macrocell
@@ -2072,7 +2063,7 @@ BEGIN
         PORT MAP(
             q => \UART_SBC:BUART:rx_postpoll\,
             main_0 => \UART_SBC:BUART:pollcount_1\,
-            main_1 => Net_464,
+            main_1 => Net_467,
             main_2 => \UART_SBC:BUART:pollcount_0\);
 
     \UART_SBC:BUART:rx_status_4\:macrocell
@@ -2935,7 +2926,7 @@ BEGIN
             main_6 => \UART_SBC:BUART:rx_count_5\,
             main_7 => \UART_SBC:BUART:rx_count_4\,
             main_8 => \UART_SBC:BUART:pollcount_1\,
-            main_9 => Net_464,
+            main_9 => Net_467,
             main_10 => \UART_SBC:BUART:pollcount_0\);
 
     \UART_SBC:BUART:rx_load_fifo\:macrocell
@@ -2991,7 +2982,7 @@ BEGIN
             main_5 => \UART_SBC:BUART:rx_count_6\,
             main_6 => \UART_SBC:BUART:rx_count_5\,
             main_7 => \UART_SBC:BUART:rx_count_4\,
-            main_8 => Net_464,
+            main_8 => Net_467,
             main_9 => \UART_SBC:BUART:rx_last\);
 
     \UART_SBC:BUART:rx_bitclk_enable\:macrocell
@@ -3033,7 +3024,7 @@ BEGIN
             main_0 => \UART_SBC:BUART:rx_count_2\,
             main_1 => \UART_SBC:BUART:rx_count_1\,
             main_2 => \UART_SBC:BUART:pollcount_1\,
-            main_3 => Net_464,
+            main_3 => Net_467,
             main_4 => \UART_SBC:BUART:pollcount_0\);
 
     \UART_SBC:BUART:pollcount_0\:macrocell
@@ -3047,7 +3038,7 @@ BEGIN
             clock_0 => \UART_SBC:Net_9\,
             main_0 => \UART_SBC:BUART:rx_count_2\,
             main_1 => \UART_SBC:BUART:rx_count_1\,
-            main_2 => Net_464,
+            main_2 => Net_467,
             main_3 => \UART_SBC:BUART:pollcount_0\);
 
     \UART_SBC:BUART:rx_status_3\:macrocell
@@ -3065,7 +3056,7 @@ BEGIN
             main_3 => \UART_SBC:BUART:rx_state_3\,
             main_4 => \UART_SBC:BUART:rx_state_2\,
             main_5 => \UART_SBC:BUART:pollcount_1\,
-            main_6 => Net_464,
+            main_6 => Net_467,
             main_7 => \UART_SBC:BUART:pollcount_0\);
 
     \UART_SBC:BUART:rx_last\:macrocell
@@ -3077,6 +3068,6 @@ BEGIN
         PORT MAP(
             q => \UART_SBC:BUART:rx_last\,
             clock_0 => \UART_SBC:Net_9\,
-            main_0 => Net_464);
+            main_0 => Net_467);
 
 END __DEFAULT__;

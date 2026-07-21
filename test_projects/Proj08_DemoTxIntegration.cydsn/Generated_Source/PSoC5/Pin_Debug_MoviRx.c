@@ -1,5 +1,5 @@
 /*******************************************************************************
-* File Name: Pin_Debug_MOVI_RX.c  
+* File Name: Pin_Debug_MoviRx.c  
 * Version 2.20
 *
 * Description:
@@ -15,15 +15,15 @@
 *******************************************************************************/
 
 #include "cytypes.h"
-#include "Pin_Debug_MOVI_RX.h"
+#include "Pin_Debug_MoviRx.h"
 
 /* APIs are not generated for P15[7:6] on PSoC 5 */
 #if !(CY_PSOC5A &&\
-	 Pin_Debug_MOVI_RX__PORT == 15 && ((Pin_Debug_MOVI_RX__MASK & 0xC0) != 0))
+	 Pin_Debug_MoviRx__PORT == 15 && ((Pin_Debug_MoviRx__MASK & 0xC0) != 0))
 
 
 /*******************************************************************************
-* Function Name: Pin_Debug_MOVI_RX_Write
+* Function Name: Pin_Debug_MoviRx_Write
 ****************************************************************************//**
 *
 * \brief Writes the value to the physical port (data output register), masking
@@ -52,17 +52,17 @@
 *  this function.
 *
 * \funcusage
-*  \snippet Pin_Debug_MOVI_RX_SUT.c usage_Pin_Debug_MOVI_RX_Write
+*  \snippet Pin_Debug_MoviRx_SUT.c usage_Pin_Debug_MoviRx_Write
 *******************************************************************************/
-void Pin_Debug_MOVI_RX_Write(uint8 value)
+void Pin_Debug_MoviRx_Write(uint8 value)
 {
-    uint8 staticBits = (Pin_Debug_MOVI_RX_DR & (uint8)(~Pin_Debug_MOVI_RX_MASK));
-    Pin_Debug_MOVI_RX_DR = staticBits | ((uint8)(value << Pin_Debug_MOVI_RX_SHIFT) & Pin_Debug_MOVI_RX_MASK);
+    uint8 staticBits = (Pin_Debug_MoviRx_DR & (uint8)(~Pin_Debug_MoviRx_MASK));
+    Pin_Debug_MoviRx_DR = staticBits | ((uint8)(value << Pin_Debug_MoviRx_SHIFT) & Pin_Debug_MoviRx_MASK);
 }
 
 
 /*******************************************************************************
-* Function Name: Pin_Debug_MOVI_RX_SetDriveMode
+* Function Name: Pin_Debug_MoviRx_SetDriveMode
 ****************************************************************************//**
 *
 * \brief Sets the drive mode for each of the Pins component's pins.
@@ -85,16 +85,16 @@ void Pin_Debug_MOVI_RX_Write(uint8 value)
 *  APIs (primary method) or disable interrupts around this function.
 *
 * \funcusage
-*  \snippet Pin_Debug_MOVI_RX_SUT.c usage_Pin_Debug_MOVI_RX_SetDriveMode
+*  \snippet Pin_Debug_MoviRx_SUT.c usage_Pin_Debug_MoviRx_SetDriveMode
 *******************************************************************************/
-void Pin_Debug_MOVI_RX_SetDriveMode(uint8 mode)
+void Pin_Debug_MoviRx_SetDriveMode(uint8 mode)
 {
-	CyPins_SetPinDriveMode(Pin_Debug_MOVI_RX_0, mode);
+	CyPins_SetPinDriveMode(Pin_Debug_MoviRx_0, mode);
 }
 
 
 /*******************************************************************************
-* Function Name: Pin_Debug_MOVI_RX_Read
+* Function Name: Pin_Debug_MoviRx_Read
 ****************************************************************************//**
 *
 * \brief Reads the associated physical port (pin status register) and masks 
@@ -108,16 +108,16 @@ void Pin_Debug_MOVI_RX_SetDriveMode(uint8 mode)
 *  The current value for the pins in the component as a right justified number.
 *
 * \funcusage
-*  \snippet Pin_Debug_MOVI_RX_SUT.c usage_Pin_Debug_MOVI_RX_Read  
+*  \snippet Pin_Debug_MoviRx_SUT.c usage_Pin_Debug_MoviRx_Read  
 *******************************************************************************/
-uint8 Pin_Debug_MOVI_RX_Read(void)
+uint8 Pin_Debug_MoviRx_Read(void)
 {
-    return (Pin_Debug_MOVI_RX_PS & Pin_Debug_MOVI_RX_MASK) >> Pin_Debug_MOVI_RX_SHIFT;
+    return (Pin_Debug_MoviRx_PS & Pin_Debug_MoviRx_MASK) >> Pin_Debug_MoviRx_SHIFT;
 }
 
 
 /*******************************************************************************
-* Function Name: Pin_Debug_MOVI_RX_ReadDataReg
+* Function Name: Pin_Debug_MoviRx_ReadDataReg
 ****************************************************************************//**
 *
 * \brief Reads the associated physical port's data output register and masks 
@@ -126,8 +126,8 @@ uint8 Pin_Debug_MOVI_RX_Read(void)
 *
 * The data output register controls the signal applied to the physical pin in 
 * conjunction with the drive mode parameter. This is not the same as the 
-* preferred Pin_Debug_MOVI_RX_Read() API because the 
-* Pin_Debug_MOVI_RX_ReadDataReg() reads the data register instead of the status 
+* preferred Pin_Debug_MoviRx_Read() API because the 
+* Pin_Debug_MoviRx_ReadDataReg() reads the data register instead of the status 
 * register. For output pins this is a useful function to determine the value 
 * just written to the pin.
 *
@@ -136,19 +136,19 @@ uint8 Pin_Debug_MOVI_RX_Read(void)
 *  justified number for the component instance.
 *
 * \funcusage
-*  \snippet Pin_Debug_MOVI_RX_SUT.c usage_Pin_Debug_MOVI_RX_ReadDataReg 
+*  \snippet Pin_Debug_MoviRx_SUT.c usage_Pin_Debug_MoviRx_ReadDataReg 
 *******************************************************************************/
-uint8 Pin_Debug_MOVI_RX_ReadDataReg(void)
+uint8 Pin_Debug_MoviRx_ReadDataReg(void)
 {
-    return (Pin_Debug_MOVI_RX_DR & Pin_Debug_MOVI_RX_MASK) >> Pin_Debug_MOVI_RX_SHIFT;
+    return (Pin_Debug_MoviRx_DR & Pin_Debug_MoviRx_MASK) >> Pin_Debug_MoviRx_SHIFT;
 }
 
 
 /* If interrupt is connected for this Pins component */ 
-#if defined(Pin_Debug_MOVI_RX_INTSTAT) 
+#if defined(Pin_Debug_MoviRx_INTSTAT) 
 
     /*******************************************************************************
-    * Function Name: Pin_Debug_MOVI_RX_SetInterruptMode
+    * Function Name: Pin_Debug_MoviRx_SetInterruptMode
     ****************************************************************************//**
     *
     * \brief Configures the interrupt mode for each of the Pins component's
@@ -161,12 +161,12 @@ uint8 Pin_Debug_MOVI_RX_ReadDataReg(void)
     * \param position
     *  The pin position as listed in the Pins component. You may OR these to be 
     *  able to configure the interrupt mode of multiple pins within a Pins 
-    *  component. Or you may use Pin_Debug_MOVI_RX_INTR_ALL to configure the
+    *  component. Or you may use Pin_Debug_MoviRx_INTR_ALL to configure the
     *  interrupt mode of all the pins in the Pins component.       
-    *  - Pin_Debug_MOVI_RX_0_INTR       (First pin in the list)
-    *  - Pin_Debug_MOVI_RX_1_INTR       (Second pin in the list)
+    *  - Pin_Debug_MoviRx_0_INTR       (First pin in the list)
+    *  - Pin_Debug_MoviRx_1_INTR       (Second pin in the list)
     *  - ...
-    *  - Pin_Debug_MOVI_RX_INTR_ALL     (All pins in Pins component)
+    *  - Pin_Debug_MoviRx_INTR_ALL     (All pins in Pins component)
     *
     * \param mode
     *  Interrupt mode for the selected pins. Valid options are documented in
@@ -182,19 +182,19 @@ uint8 Pin_Debug_MOVI_RX_ReadDataReg(void)
     *  port.
     *
     * \funcusage
-    *  \snippet Pin_Debug_MOVI_RX_SUT.c usage_Pin_Debug_MOVI_RX_SetInterruptMode
+    *  \snippet Pin_Debug_MoviRx_SUT.c usage_Pin_Debug_MoviRx_SetInterruptMode
     *******************************************************************************/
-    void Pin_Debug_MOVI_RX_SetInterruptMode(uint16 position, uint16 mode)
+    void Pin_Debug_MoviRx_SetInterruptMode(uint16 position, uint16 mode)
     {
-		if((position & Pin_Debug_MOVI_RX_0_INTR) != 0u) 
+		if((position & Pin_Debug_MoviRx_0_INTR) != 0u) 
 		{ 
-			 Pin_Debug_MOVI_RX_0_INTTYPE_REG = (uint8)mode; 
+			 Pin_Debug_MoviRx_0_INTTYPE_REG = (uint8)mode; 
 		}
     }
     
     
     /*******************************************************************************
-    * Function Name: Pin_Debug_MOVI_RX_ClearInterrupt
+    * Function Name: Pin_Debug_MoviRx_ClearInterrupt
     ****************************************************************************//**
     *
     * \brief Clears any active interrupts attached with the component and returns 
@@ -211,11 +211,11 @@ uint8 Pin_Debug_MOVI_RX_ReadDataReg(void)
     *  those associated with the Pins component.
     *
     * \funcusage
-    *  \snippet Pin_Debug_MOVI_RX_SUT.c usage_Pin_Debug_MOVI_RX_ClearInterrupt
+    *  \snippet Pin_Debug_MoviRx_SUT.c usage_Pin_Debug_MoviRx_ClearInterrupt
     *******************************************************************************/
-    uint8 Pin_Debug_MOVI_RX_ClearInterrupt(void)
+    uint8 Pin_Debug_MoviRx_ClearInterrupt(void)
     {
-        return (Pin_Debug_MOVI_RX_INTSTAT & Pin_Debug_MOVI_RX_MASK) >> Pin_Debug_MOVI_RX_SHIFT;
+        return (Pin_Debug_MoviRx_INTSTAT & Pin_Debug_MoviRx_MASK) >> Pin_Debug_MoviRx_SHIFT;
     }
 
 #endif /* If Interrupts Are Enabled for this Pins component */ 

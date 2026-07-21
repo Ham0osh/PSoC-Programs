@@ -1,4 +1,4 @@
-ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccOfPsew.s 			page 1
+ARM GAS  C:\Users\JENNEW~1\AppData\Local\Temp\ccsNPYyj.s 			page 1
 
 
    1              		.syntax unified
@@ -58,7 +58,7 @@ ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccOfPsew.s 			page 1
   29:Generated_Source\PSoC5/cyfitter_cfg.c **** 
   30:Generated_Source\PSoC5/cyfitter_cfg.c **** #if defined(__GNUC__) || defined(__ARMCC_VERSION)
   31:Generated_Source\PSoC5/cyfitter_cfg.c ****     #define CYPACKED 
-ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccOfPsew.s 			page 2
+ARM GAS  C:\Users\JENNEW~1\AppData\Local\Temp\ccsNPYyj.s 			page 2
 
 
   32:Generated_Source\PSoC5/cyfitter_cfg.c ****     #define CYPACKED_ATTR __attribute__ ((packed))
@@ -118,7 +118,7 @@ ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccOfPsew.s 			page 1
   34              		.cfi_offset 14, -4
   35 0002 82B0     		sub	sp, sp, #8
   36              		.cfi_def_cfa_offset 16
-ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccOfPsew.s 			page 3
+ARM GAS  C:\Users\JENNEW~1\AppData\Local\Temp\ccsNPYyj.s 			page 3
 
 
   37 0004 00AF     		add	r7, sp, #0
@@ -178,7 +178,7 @@ ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccOfPsew.s 			page 1
   83 0012 FFF7FEFF 		bl	memcpy
   87:Generated_Source\PSoC5/cyfitter_cfg.c **** }
   84              		.loc 1 87 0
-ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccOfPsew.s 			page 4
+ARM GAS  C:\Users\JENNEW~1\AppData\Local\Temp\ccsNPYyj.s 			page 4
 
 
   85 0016 00BF     		nop
@@ -238,7 +238,7 @@ ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccOfPsew.s 			page 1
  132              		.size	CYCONFIGCPYCODE, .-CYCONFIGCPYCODE
  133 001e 00BF     		.section	.text.CyClockStartupError,"ax",%progbits
  134              		.align	2
-ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccOfPsew.s 			page 5
+ARM GAS  C:\Users\JENNEW~1\AppData\Local\Temp\ccsNPYyj.s 			page 5
 
 
  135              		.thumb
@@ -298,7 +298,7 @@ ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccOfPsew.s 			page 1
  129:Generated_Source\PSoC5/cyfitter_cfg.c ****     /* To remove the compiler warning if errorCode not used.                */
  130:Generated_Source\PSoC5/cyfitter_cfg.c ****     errorCode = errorCode;
  131:Generated_Source\PSoC5/cyfitter_cfg.c **** 
-ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccOfPsew.s 			page 6
+ARM GAS  C:\Users\JENNEW~1\AppData\Local\Temp\ccsNPYyj.s 			page 6
 
 
  132:Generated_Source\PSoC5/cyfitter_cfg.c ****     /* If we have a clock startup error (bad MHz crystal, PLL lock, etc.),  */
@@ -332,7 +332,7 @@ ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccOfPsew.s 			page 1
  148:Generated_Source\PSoC5/cyfitter_cfg.c **** }
  149:Generated_Source\PSoC5/cyfitter_cfg.c **** #endif
  150:Generated_Source\PSoC5/cyfitter_cfg.c **** 
- 151:Generated_Source\PSoC5/cyfitter_cfg.c **** #define CY_CFG_BASE_ADDR_COUNT 36u
+ 151:Generated_Source\PSoC5/cyfitter_cfg.c **** #define CY_CFG_BASE_ADDR_COUNT 30u
  152:Generated_Source\PSoC5/cyfitter_cfg.c **** CYPACKED typedef struct
  153:Generated_Source\PSoC5/cyfitter_cfg.c **** {
  154:Generated_Source\PSoC5/cyfitter_cfg.c **** 	uint8 offset;
@@ -340,51 +340,54 @@ ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccOfPsew.s 			page 1
  156:Generated_Source\PSoC5/cyfitter_cfg.c **** } CYPACKED_ATTR cy_cfg_addrvalue_t;
  157:Generated_Source\PSoC5/cyfitter_cfg.c **** 
  158:Generated_Source\PSoC5/cyfitter_cfg.c **** #define cy_cfg_addr_table ((const uint32 CYFAR *)0x48000000u)
- 159:Generated_Source\PSoC5/cyfitter_cfg.c **** #define cy_cfg_data_table ((const cy_cfg_addrvalue_t CYFAR *)0x48000090u)
+ 159:Generated_Source\PSoC5/cyfitter_cfg.c **** #define cy_cfg_data_table ((const cy_cfg_addrvalue_t CYFAR *)0x48000078u)
  160:Generated_Source\PSoC5/cyfitter_cfg.c **** 
  161:Generated_Source\PSoC5/cyfitter_cfg.c **** /* IOPORT_7 Address: CYDEV_PRTDSI_PRT12_BASE Size (bytes): 6 */
- 162:Generated_Source\PSoC5/cyfitter_cfg.c **** #define BS_IOPORT_7_VAL ((const uint8 CYFAR *)0x48000774u)
+ 162:Generated_Source\PSoC5/cyfitter_cfg.c **** #define BS_IOPORT_7_VAL ((const uint8 CYFAR *)0x4800065Cu)
  163:Generated_Source\PSoC5/cyfitter_cfg.c **** 
- 164:Generated_Source\PSoC5/cyfitter_cfg.c **** /* IOPINS0_0 Address: CYREG_PRT0_DM0 Size (bytes): 8 */
- 165:Generated_Source\PSoC5/cyfitter_cfg.c **** #define BS_IOPINS0_0_VAL ((const uint8 CYFAR *)0x4800077Cu)
+ 164:Generated_Source\PSoC5/cyfitter_cfg.c **** /* UDB_1_3_0_CONFIG Address: CYDEV_UCFG_B0_P2_U0_BASE Size (bytes): 128 */
+ 165:Generated_Source\PSoC5/cyfitter_cfg.c **** #define BS_UDB_1_3_0_CONFIG_VAL ((const uint8 CYFAR *)0x48000664u)
  166:Generated_Source\PSoC5/cyfitter_cfg.c **** 
- 167:Generated_Source\PSoC5/cyfitter_cfg.c **** /* IOPINS0_7 Address: CYREG_PRT12_DR Size (bytes): 10 */
- 168:Generated_Source\PSoC5/cyfitter_cfg.c **** #define BS_IOPINS0_7_VAL ((const uint8 CYFAR *)0x48000784u)
+ 167:Generated_Source\PSoC5/cyfitter_cfg.c **** /* IOPINS0_0 Address: CYREG_PRT0_DM0 Size (bytes): 8 */
+ 168:Generated_Source\PSoC5/cyfitter_cfg.c **** #define BS_IOPINS0_0_VAL ((const uint8 CYFAR *)0x480006E4u)
  169:Generated_Source\PSoC5/cyfitter_cfg.c **** 
- 170:Generated_Source\PSoC5/cyfitter_cfg.c **** /* IOPINS1_7 Address: CYREG_PRT12_DR + 0x0000000Bu Size (bytes): 5 */
- 171:Generated_Source\PSoC5/cyfitter_cfg.c **** #define BS_IOPINS1_7_VAL ((const uint8 CYFAR *)0x48000790u)
+ 170:Generated_Source\PSoC5/cyfitter_cfg.c **** /* IOPINS0_7 Address: CYREG_PRT12_DR Size (bytes): 10 */
+ 171:Generated_Source\PSoC5/cyfitter_cfg.c **** #define BS_IOPINS0_7_VAL ((const uint8 CYFAR *)0x480006ECu)
  172:Generated_Source\PSoC5/cyfitter_cfg.c **** 
- 173:Generated_Source\PSoC5/cyfitter_cfg.c **** /* IOPINS0_8 Address: CYREG_PRT15_DR Size (bytes): 10 */
- 174:Generated_Source\PSoC5/cyfitter_cfg.c **** #define BS_IOPINS0_8_VAL ((const uint8 CYFAR *)0x48000798u)
+ 173:Generated_Source\PSoC5/cyfitter_cfg.c **** /* IOPINS1_7 Address: CYREG_PRT12_DR + 0x0000000Bu Size (bytes): 5 */
+ 174:Generated_Source\PSoC5/cyfitter_cfg.c **** #define BS_IOPINS1_7_VAL ((const uint8 CYFAR *)0x480006F8u)
  175:Generated_Source\PSoC5/cyfitter_cfg.c **** 
- 176:Generated_Source\PSoC5/cyfitter_cfg.c **** /* IOPINS0_1 Address: CYREG_PRT1_DM0 Size (bytes): 8 */
-ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccOfPsew.s 			page 7
+ 176:Generated_Source\PSoC5/cyfitter_cfg.c **** /* IOPINS0_8 Address: CYREG_PRT15_DR Size (bytes): 10 */
+ARM GAS  C:\Users\JENNEW~1\AppData\Local\Temp\ccsNPYyj.s 			page 7
 
 
- 177:Generated_Source\PSoC5/cyfitter_cfg.c **** #define BS_IOPINS0_1_VAL ((const uint8 CYFAR *)0x480007A4u)
+ 177:Generated_Source\PSoC5/cyfitter_cfg.c **** #define BS_IOPINS0_8_VAL ((const uint8 CYFAR *)0x48000700u)
  178:Generated_Source\PSoC5/cyfitter_cfg.c **** 
- 179:Generated_Source\PSoC5/cyfitter_cfg.c **** /* IOPINS0_2 Address: CYREG_PRT2_DM0 Size (bytes): 8 */
- 180:Generated_Source\PSoC5/cyfitter_cfg.c **** #define BS_IOPINS0_2_VAL ((const uint8 CYFAR *)0x480007ACu)
+ 179:Generated_Source\PSoC5/cyfitter_cfg.c **** /* IOPINS0_1 Address: CYREG_PRT1_DM0 Size (bytes): 8 */
+ 180:Generated_Source\PSoC5/cyfitter_cfg.c **** #define BS_IOPINS0_1_VAL ((const uint8 CYFAR *)0x4800070Cu)
  181:Generated_Source\PSoC5/cyfitter_cfg.c **** 
- 182:Generated_Source\PSoC5/cyfitter_cfg.c **** 
- 183:Generated_Source\PSoC5/cyfitter_cfg.c **** /*******************************************************************************
- 184:Generated_Source\PSoC5/cyfitter_cfg.c **** * Function Name: cfg_write_bytes32
- 185:Generated_Source\PSoC5/cyfitter_cfg.c **** ********************************************************************************
- 186:Generated_Source\PSoC5/cyfitter_cfg.c **** * Summary:
- 187:Generated_Source\PSoC5/cyfitter_cfg.c **** *  This function is used for setting up the chip configuration areas that
- 188:Generated_Source\PSoC5/cyfitter_cfg.c **** *  contain relatively sparse data.
- 189:Generated_Source\PSoC5/cyfitter_cfg.c **** *
- 190:Generated_Source\PSoC5/cyfitter_cfg.c **** * Parameters:
- 191:Generated_Source\PSoC5/cyfitter_cfg.c **** *   void
+ 182:Generated_Source\PSoC5/cyfitter_cfg.c **** /* IOPINS0_2 Address: CYREG_PRT2_DM0 Size (bytes): 8 */
+ 183:Generated_Source\PSoC5/cyfitter_cfg.c **** #define BS_IOPINS0_2_VAL ((const uint8 CYFAR *)0x48000714u)
+ 184:Generated_Source\PSoC5/cyfitter_cfg.c **** 
+ 185:Generated_Source\PSoC5/cyfitter_cfg.c **** 
+ 186:Generated_Source\PSoC5/cyfitter_cfg.c **** /*******************************************************************************
+ 187:Generated_Source\PSoC5/cyfitter_cfg.c **** * Function Name: cfg_write_bytes32
+ 188:Generated_Source\PSoC5/cyfitter_cfg.c **** ********************************************************************************
+ 189:Generated_Source\PSoC5/cyfitter_cfg.c **** * Summary:
+ 190:Generated_Source\PSoC5/cyfitter_cfg.c **** *  This function is used for setting up the chip configuration areas that
+ 191:Generated_Source\PSoC5/cyfitter_cfg.c **** *  contain relatively sparse data.
  192:Generated_Source\PSoC5/cyfitter_cfg.c **** *
- 193:Generated_Source\PSoC5/cyfitter_cfg.c **** * Return:
+ 193:Generated_Source\PSoC5/cyfitter_cfg.c **** * Parameters:
  194:Generated_Source\PSoC5/cyfitter_cfg.c **** *   void
  195:Generated_Source\PSoC5/cyfitter_cfg.c **** *
- 196:Generated_Source\PSoC5/cyfitter_cfg.c **** *******************************************************************************/
- 197:Generated_Source\PSoC5/cyfitter_cfg.c **** static void cfg_write_bytes32(const uint32 addr_table[], const cy_cfg_addrvalue_t data_table[]);
- 198:Generated_Source\PSoC5/cyfitter_cfg.c **** static void cfg_write_bytes32(const uint32 addr_table[], const cy_cfg_addrvalue_t data_table[])
- 199:Generated_Source\PSoC5/cyfitter_cfg.c **** {
- 167              		.loc 1 199 0
+ 196:Generated_Source\PSoC5/cyfitter_cfg.c **** * Return:
+ 197:Generated_Source\PSoC5/cyfitter_cfg.c **** *   void
+ 198:Generated_Source\PSoC5/cyfitter_cfg.c **** *
+ 199:Generated_Source\PSoC5/cyfitter_cfg.c **** *******************************************************************************/
+ 200:Generated_Source\PSoC5/cyfitter_cfg.c **** static void cfg_write_bytes32(const uint32 addr_table[], const cy_cfg_addrvalue_t data_table[]);
+ 201:Generated_Source\PSoC5/cyfitter_cfg.c **** static void cfg_write_bytes32(const uint32 addr_table[], const cy_cfg_addrvalue_t data_table[])
+ 202:Generated_Source\PSoC5/cyfitter_cfg.c **** {
+ 167              		.loc 1 202 0
  168              		.cfi_startproc
  169              		@ args = 0, pretend = 0, frame = 24
  170              		@ frame_needed = 1, uses_anonymous_args = 0
@@ -398,46 +401,46 @@ ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccOfPsew.s 			page 1
  178              		.cfi_def_cfa_register 7
  179 0006 7860     		str	r0, [r7, #4]
  180 0008 3960     		str	r1, [r7]
- 200:Generated_Source\PSoC5/cyfitter_cfg.c **** 	/* For 32-bit little-endian architectures */
- 201:Generated_Source\PSoC5/cyfitter_cfg.c **** 	uint32 i, j = 0u;
- 181              		.loc 1 201 0
+ 203:Generated_Source\PSoC5/cyfitter_cfg.c **** 	/* For 32-bit little-endian architectures */
+ 204:Generated_Source\PSoC5/cyfitter_cfg.c **** 	uint32 i, j = 0u;
+ 181              		.loc 1 204 0
  182 000a 0023     		movs	r3, #0
  183 000c 3B61     		str	r3, [r7, #16]
- 202:Generated_Source\PSoC5/cyfitter_cfg.c **** 	for (i = 0u; i < CY_CFG_BASE_ADDR_COUNT; i++)
- 184              		.loc 1 202 0
+ 205:Generated_Source\PSoC5/cyfitter_cfg.c **** 	for (i = 0u; i < CY_CFG_BASE_ADDR_COUNT; i++)
+ 184              		.loc 1 205 0
  185 000e 0023     		movs	r3, #0
  186 0010 7B61     		str	r3, [r7, #20]
  187 0012 27E0     		b	.L7
  188              	.L10:
  189              	.LBB2:
- 203:Generated_Source\PSoC5/cyfitter_cfg.c **** 	{
- 204:Generated_Source\PSoC5/cyfitter_cfg.c **** 		uint32 baseAddr = addr_table[i];
- 190              		.loc 1 204 0
+ 206:Generated_Source\PSoC5/cyfitter_cfg.c **** 	{
+ 207:Generated_Source\PSoC5/cyfitter_cfg.c **** 		uint32 baseAddr = addr_table[i];
+ 190              		.loc 1 207 0
  191 0014 7B69     		ldr	r3, [r7, #20]
  192 0016 9B00     		lsls	r3, r3, #2
+ARM GAS  C:\Users\JENNEW~1\AppData\Local\Temp\ccsNPYyj.s 			page 8
+
+
  193 0018 7A68     		ldr	r2, [r7, #4]
  194 001a 1344     		add	r3, r3, r2
  195 001c 1B68     		ldr	r3, [r3]
-ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccOfPsew.s 			page 8
-
-
  196 001e BB60     		str	r3, [r7, #8]
- 205:Generated_Source\PSoC5/cyfitter_cfg.c **** 		uint8 count = (uint8)baseAddr;
- 197              		.loc 1 205 0
+ 208:Generated_Source\PSoC5/cyfitter_cfg.c **** 		uint8 count = (uint8)baseAddr;
+ 197              		.loc 1 208 0
  198 0020 BB68     		ldr	r3, [r7, #8]
  199 0022 FB73     		strb	r3, [r7, #15]
- 206:Generated_Source\PSoC5/cyfitter_cfg.c **** 		baseAddr &= 0xFFFFFF00u;
- 200              		.loc 1 206 0
+ 209:Generated_Source\PSoC5/cyfitter_cfg.c **** 		baseAddr &= 0xFFFFFF00u;
+ 200              		.loc 1 209 0
  201 0024 BB68     		ldr	r3, [r7, #8]
  202 0026 23F0FF03 		bic	r3, r3, #255
  203 002a BB60     		str	r3, [r7, #8]
- 207:Generated_Source\PSoC5/cyfitter_cfg.c **** 		while (count != 0u)
- 204              		.loc 1 207 0
+ 210:Generated_Source\PSoC5/cyfitter_cfg.c **** 		while (count != 0u)
+ 204              		.loc 1 210 0
  205 002c 14E0     		b	.L8
  206              	.L9:
- 208:Generated_Source\PSoC5/cyfitter_cfg.c **** 		{
- 209:Generated_Source\PSoC5/cyfitter_cfg.c **** 			CY_SET_REG8((void *)(baseAddr + data_table[j].offset), data_table[j].value);
- 207              		.loc 1 209 0
+ 211:Generated_Source\PSoC5/cyfitter_cfg.c **** 		{
+ 212:Generated_Source\PSoC5/cyfitter_cfg.c **** 			CY_SET_REG8((void *)(baseAddr + data_table[j].offset), data_table[j].value);
+ 207              		.loc 1 212 0
  208 002e 3B69     		ldr	r3, [r7, #16]
  209 0030 5B00     		lsls	r3, r3, #1
  210 0032 3A68     		ldr	r2, [r7]
@@ -453,41 +456,41 @@ ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccOfPsew.s 			page 1
  220 0046 1344     		add	r3, r3, r2
  221 0048 5B78     		ldrb	r3, [r3, #1]	@ zero_extendqisi2
  222 004a 0B70     		strb	r3, [r1]
- 210:Generated_Source\PSoC5/cyfitter_cfg.c **** 			j++;
- 223              		.loc 1 210 0
+ 213:Generated_Source\PSoC5/cyfitter_cfg.c **** 			j++;
+ 223              		.loc 1 213 0
  224 004c 3B69     		ldr	r3, [r7, #16]
  225 004e 0133     		adds	r3, r3, #1
  226 0050 3B61     		str	r3, [r7, #16]
- 211:Generated_Source\PSoC5/cyfitter_cfg.c **** 			count--;
- 227              		.loc 1 211 0
+ 214:Generated_Source\PSoC5/cyfitter_cfg.c **** 			count--;
+ 227              		.loc 1 214 0
  228 0052 FB7B     		ldrb	r3, [r7, #15]	@ zero_extendqisi2
  229 0054 013B     		subs	r3, r3, #1
  230 0056 FB73     		strb	r3, [r7, #15]
  231              	.L8:
- 207:Generated_Source\PSoC5/cyfitter_cfg.c **** 		{
- 232              		.loc 1 207 0
+ 210:Generated_Source\PSoC5/cyfitter_cfg.c **** 		{
+ 232              		.loc 1 210 0
  233 0058 FB7B     		ldrb	r3, [r7, #15]	@ zero_extendqisi2
  234 005a 002B     		cmp	r3, #0
  235 005c E7D1     		bne	.L9
  236              	.LBE2:
- 202:Generated_Source\PSoC5/cyfitter_cfg.c **** 	{
- 237              		.loc 1 202 0 discriminator 2
+ 205:Generated_Source\PSoC5/cyfitter_cfg.c **** 	{
+ 237              		.loc 1 205 0 discriminator 2
  238 005e 7B69     		ldr	r3, [r7, #20]
  239 0060 0133     		adds	r3, r3, #1
  240 0062 7B61     		str	r3, [r7, #20]
+ARM GAS  C:\Users\JENNEW~1\AppData\Local\Temp\ccsNPYyj.s 			page 9
+
+
  241              	.L7:
- 202:Generated_Source\PSoC5/cyfitter_cfg.c **** 	{
- 242              		.loc 1 202 0 is_stmt 0 discriminator 1
-ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccOfPsew.s 			page 9
-
-
+ 205:Generated_Source\PSoC5/cyfitter_cfg.c **** 	{
+ 242              		.loc 1 205 0 is_stmt 0 discriminator 1
  243 0064 7B69     		ldr	r3, [r7, #20]
- 244 0066 232B     		cmp	r3, #35
+ 244 0066 1D2B     		cmp	r3, #29
  245 0068 D4D9     		bls	.L10
- 212:Generated_Source\PSoC5/cyfitter_cfg.c **** 		}
- 213:Generated_Source\PSoC5/cyfitter_cfg.c **** 	}
- 214:Generated_Source\PSoC5/cyfitter_cfg.c **** }
- 246              		.loc 1 214 0 is_stmt 1
+ 215:Generated_Source\PSoC5/cyfitter_cfg.c **** 		}
+ 216:Generated_Source\PSoC5/cyfitter_cfg.c **** 	}
+ 217:Generated_Source\PSoC5/cyfitter_cfg.c **** }
+ 246              		.loc 1 217 0 is_stmt 1
  247 006a 00BF     		nop
  248 006c 1C37     		adds	r7, r7, #28
  249              		.cfi_def_cfa_offset 4
@@ -508,2258 +511,2239 @@ ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccOfPsew.s 			page 1
  264              		.type	ClockSetup, %function
  265              	ClockSetup:
  266              	.LFB5:
- 215:Generated_Source\PSoC5/cyfitter_cfg.c **** 
- 216:Generated_Source\PSoC5/cyfitter_cfg.c **** /*******************************************************************************
- 217:Generated_Source\PSoC5/cyfitter_cfg.c **** * Function Name: ClockSetup
- 218:Generated_Source\PSoC5/cyfitter_cfg.c **** ********************************************************************************
- 219:Generated_Source\PSoC5/cyfitter_cfg.c **** *
- 220:Generated_Source\PSoC5/cyfitter_cfg.c **** * Summary:
- 221:Generated_Source\PSoC5/cyfitter_cfg.c **** *  Performs the initialization of all of the clocks in the device based on the
- 222:Generated_Source\PSoC5/cyfitter_cfg.c **** *  settings in the Clock tab of the DWR.  This includes enabling the requested
- 223:Generated_Source\PSoC5/cyfitter_cfg.c **** *  clocks and setting the necessary dividers to produce the desired frequency. 
- 224:Generated_Source\PSoC5/cyfitter_cfg.c **** *
- 225:Generated_Source\PSoC5/cyfitter_cfg.c **** * Parameters:
- 226:Generated_Source\PSoC5/cyfitter_cfg.c **** *  void
+ 218:Generated_Source\PSoC5/cyfitter_cfg.c **** 
+ 219:Generated_Source\PSoC5/cyfitter_cfg.c **** /*******************************************************************************
+ 220:Generated_Source\PSoC5/cyfitter_cfg.c **** * Function Name: ClockSetup
+ 221:Generated_Source\PSoC5/cyfitter_cfg.c **** ********************************************************************************
+ 222:Generated_Source\PSoC5/cyfitter_cfg.c **** *
+ 223:Generated_Source\PSoC5/cyfitter_cfg.c **** * Summary:
+ 224:Generated_Source\PSoC5/cyfitter_cfg.c **** *  Performs the initialization of all of the clocks in the device based on the
+ 225:Generated_Source\PSoC5/cyfitter_cfg.c **** *  settings in the Clock tab of the DWR.  This includes enabling the requested
+ 226:Generated_Source\PSoC5/cyfitter_cfg.c **** *  clocks and setting the necessary dividers to produce the desired frequency. 
  227:Generated_Source\PSoC5/cyfitter_cfg.c **** *
- 228:Generated_Source\PSoC5/cyfitter_cfg.c **** * Return:
+ 228:Generated_Source\PSoC5/cyfitter_cfg.c **** * Parameters:
  229:Generated_Source\PSoC5/cyfitter_cfg.c **** *  void
  230:Generated_Source\PSoC5/cyfitter_cfg.c **** *
- 231:Generated_Source\PSoC5/cyfitter_cfg.c **** *******************************************************************************/
- 232:Generated_Source\PSoC5/cyfitter_cfg.c **** static void ClockSetup(void);
- 233:Generated_Source\PSoC5/cyfitter_cfg.c **** static void ClockSetup(void)
- 234:Generated_Source\PSoC5/cyfitter_cfg.c **** {
- 267              		.loc 1 234 0
+ 231:Generated_Source\PSoC5/cyfitter_cfg.c **** * Return:
+ 232:Generated_Source\PSoC5/cyfitter_cfg.c **** *  void
+ 233:Generated_Source\PSoC5/cyfitter_cfg.c **** *
+ 234:Generated_Source\PSoC5/cyfitter_cfg.c **** *******************************************************************************/
+ 235:Generated_Source\PSoC5/cyfitter_cfg.c **** static void ClockSetup(void);
+ 236:Generated_Source\PSoC5/cyfitter_cfg.c **** static void ClockSetup(void)
+ 237:Generated_Source\PSoC5/cyfitter_cfg.c **** {
+ 267              		.loc 1 237 0
  268              		.cfi_startproc
  269              		@ args = 0, pretend = 0, frame = 8
  270              		@ frame_needed = 1, uses_anonymous_args = 0
  271 0000 80B5     		push	{r7, lr}
  272              		.cfi_def_cfa_offset 8
  273              		.cfi_offset 7, -8
+ARM GAS  C:\Users\JENNEW~1\AppData\Local\Temp\ccsNPYyj.s 			page 10
+
+
  274              		.cfi_offset 14, -4
  275 0002 82B0     		sub	sp, sp, #8
  276              		.cfi_def_cfa_offset 16
-ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccOfPsew.s 			page 10
-
-
  277 0004 00AF     		add	r7, sp, #0
  278              		.cfi_def_cfa_register 7
- 235:Generated_Source\PSoC5/cyfitter_cfg.c **** 	uint32 timeout;
- 236:Generated_Source\PSoC5/cyfitter_cfg.c **** 	uint8 pllLock;
- 237:Generated_Source\PSoC5/cyfitter_cfg.c **** 
- 238:Generated_Source\PSoC5/cyfitter_cfg.c **** 
- 239:Generated_Source\PSoC5/cyfitter_cfg.c **** 	/* Configure Digital Clocks based on settings from Clock DWR */
- 240:Generated_Source\PSoC5/cyfitter_cfg.c **** 	CY_SET_XTND_REG16((void CYFAR *)(CYREG_CLKDIST_DCFG0_CFG0), 0x0001u);
- 279              		.loc 1 240 0
- 280 0006 364B     		ldr	r3, .L16
- 281 0008 0122     		movs	r2, #1
+ 238:Generated_Source\PSoC5/cyfitter_cfg.c **** 	uint32 timeout;
+ 239:Generated_Source\PSoC5/cyfitter_cfg.c **** 	uint8 pllLock;
+ 240:Generated_Source\PSoC5/cyfitter_cfg.c **** 
+ 241:Generated_Source\PSoC5/cyfitter_cfg.c **** 
+ 242:Generated_Source\PSoC5/cyfitter_cfg.c **** 	/* Configure Digital Clocks based on settings from Clock DWR */
+ 243:Generated_Source\PSoC5/cyfitter_cfg.c **** 	CY_SET_XTND_REG16((void CYFAR *)(CYREG_CLKDIST_DCFG0_CFG0), 0x0019u);
+ 279              		.loc 1 243 0
+ 280 0006 334B     		ldr	r3, .L16
+ 281 0008 1922     		movs	r2, #25
  282 000a 1A80     		strh	r2, [r3]	@ movhi
- 241:Generated_Source\PSoC5/cyfitter_cfg.c **** 	CY_SET_XTND_REG8((void CYFAR *)(CYREG_CLKDIST_DCFG0_CFG0 + 0x2u), 0x18u);
- 283              		.loc 1 241 0
- 284 000c 354B     		ldr	r3, .L16+4
+ 244:Generated_Source\PSoC5/cyfitter_cfg.c **** 	CY_SET_XTND_REG8((void CYFAR *)(CYREG_CLKDIST_DCFG0_CFG0 + 0x2u), 0x18u);
+ 283              		.loc 1 244 0
+ 284 000c 324B     		ldr	r3, .L16+4
  285 000e 1822     		movs	r2, #24
  286 0010 1A70     		strb	r2, [r3]
- 242:Generated_Source\PSoC5/cyfitter_cfg.c **** 	CY_SET_XTND_REG16((void CYFAR *)(CYREG_CLKDIST_DCFG1_CFG0), 0x0019u);
- 287              		.loc 1 242 0
- 288 0012 354B     		ldr	r3, .L16+8
- 289 0014 1922     		movs	r2, #25
+ 245:Generated_Source\PSoC5/cyfitter_cfg.c **** 	CY_SET_XTND_REG16((void CYFAR *)(CYREG_CLKDIST_DCFG1_CFG0), 0x001Au);
+ 287              		.loc 1 245 0
+ 288 0012 324B     		ldr	r3, .L16+8
+ 289 0014 1A22     		movs	r2, #26
  290 0016 1A80     		strh	r2, [r3]	@ movhi
- 243:Generated_Source\PSoC5/cyfitter_cfg.c **** 	CY_SET_XTND_REG8((void CYFAR *)(CYREG_CLKDIST_DCFG1_CFG0 + 0x2u), 0x18u);
- 291              		.loc 1 243 0
- 292 0018 344B     		ldr	r3, .L16+12
+ 246:Generated_Source\PSoC5/cyfitter_cfg.c **** 	CY_SET_XTND_REG8((void CYFAR *)(CYREG_CLKDIST_DCFG1_CFG0 + 0x2u), 0x18u);
+ 291              		.loc 1 246 0
+ 292 0018 314B     		ldr	r3, .L16+12
  293 001a 1822     		movs	r2, #24
  294 001c 1A70     		strb	r2, [r3]
- 244:Generated_Source\PSoC5/cyfitter_cfg.c **** 	CY_SET_XTND_REG16((void CYFAR *)(CYREG_CLKDIST_DCFG2_CFG0), 0x001Au);
- 295              		.loc 1 244 0
- 296 001e 344B     		ldr	r3, .L16+16
- 297 0020 1A22     		movs	r2, #26
- 298 0022 1A80     		strh	r2, [r3]	@ movhi
- 245:Generated_Source\PSoC5/cyfitter_cfg.c **** 	CY_SET_XTND_REG8((void CYFAR *)(CYREG_CLKDIST_DCFG2_CFG0 + 0x2u), 0x18u);
- 299              		.loc 1 245 0
- 300 0024 334B     		ldr	r3, .L16+20
- 301 0026 1822     		movs	r2, #24
+ 247:Generated_Source\PSoC5/cyfitter_cfg.c **** 
+ 248:Generated_Source\PSoC5/cyfitter_cfg.c **** 	/* Configure ILO based on settings from Clock DWR */
+ 249:Generated_Source\PSoC5/cyfitter_cfg.c **** 	CY_SET_XTND_REG8((void CYFAR *)(CYREG_SLOWCLK_ILO_CR0), 0x06u);
+ 295              		.loc 1 249 0
+ 296 001e 314B     		ldr	r3, .L16+16
+ 297 0020 0622     		movs	r2, #6
+ 298 0022 1A70     		strb	r2, [r3]
+ 250:Generated_Source\PSoC5/cyfitter_cfg.c **** 
+ 251:Generated_Source\PSoC5/cyfitter_cfg.c **** 	/* Configure IMO based on settings from Clock DWR */
+ 252:Generated_Source\PSoC5/cyfitter_cfg.c **** 	CY_SET_XTND_REG8((void CYFAR *)(CYREG_FASTCLK_IMO_CR), 0x52u);
+ 299              		.loc 1 252 0
+ 300 0024 304B     		ldr	r3, .L16+20
+ 301 0026 5222     		movs	r2, #82
  302 0028 1A70     		strb	r2, [r3]
- 246:Generated_Source\PSoC5/cyfitter_cfg.c **** 
- 247:Generated_Source\PSoC5/cyfitter_cfg.c **** 	/* Configure ILO based on settings from Clock DWR */
- 248:Generated_Source\PSoC5/cyfitter_cfg.c **** 	CY_SET_XTND_REG8((void CYFAR *)(CYREG_SLOWCLK_ILO_CR0), 0x06u);
- 303              		.loc 1 248 0
- 304 002a 334B     		ldr	r3, .L16+24
- 305 002c 0622     		movs	r2, #6
- 306 002e 1A70     		strb	r2, [r3]
- 249:Generated_Source\PSoC5/cyfitter_cfg.c **** 
- 250:Generated_Source\PSoC5/cyfitter_cfg.c **** 	/* Configure IMO based on settings from Clock DWR */
- 251:Generated_Source\PSoC5/cyfitter_cfg.c **** 	CY_SET_XTND_REG8((void CYFAR *)(CYREG_FASTCLK_IMO_CR), 0x52u);
- 307              		.loc 1 251 0
- 308 0030 324B     		ldr	r3, .L16+28
- 309 0032 5222     		movs	r2, #82
- 310 0034 1A70     		strb	r2, [r3]
- 252:Generated_Source\PSoC5/cyfitter_cfg.c **** 	CY_SET_XTND_REG8((void CYFAR *)(CYREG_IMO_TR1), (CY_GET_XTND_REG8((void CYFAR *)CYREG_FLSHID_CUST_
- 311              		.loc 1 252 0
- 312 0036 324B     		ldr	r3, .L16+32
- 313 0038 324A     		ldr	r2, .L16+36
- 314 003a 1278     		ldrb	r2, [r2]
- 315 003c D2B2     		uxtb	r2, r2
-ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccOfPsew.s 			page 11
+ 253:Generated_Source\PSoC5/cyfitter_cfg.c **** 	CY_SET_XTND_REG8((void CYFAR *)(CYREG_IMO_TR1), (CY_GET_XTND_REG8((void CYFAR *)CYREG_FLSHID_CUST_
+ 303              		.loc 1 253 0
+ 304 002a 304B     		ldr	r3, .L16+24
+ 305 002c 304A     		ldr	r2, .L16+28
+ 306 002e 1278     		ldrb	r2, [r2]
+ 307 0030 D2B2     		uxtb	r2, r2
+ 308 0032 1A70     		strb	r2, [r3]
+ 254:Generated_Source\PSoC5/cyfitter_cfg.c **** 
+ 255:Generated_Source\PSoC5/cyfitter_cfg.c **** 	/* Configure PLL based on settings from Clock DWR */
+ 256:Generated_Source\PSoC5/cyfitter_cfg.c **** 	CY_SET_XTND_REG16((void CYFAR *)(CYREG_FASTCLK_PLL_P), 0x0708u);
+ 309              		.loc 1 256 0
+ 310 0034 2F4B     		ldr	r3, .L16+32
+ 311 0036 4FF4E162 		mov	r2, #1800
+ARM GAS  C:\Users\JENNEW~1\AppData\Local\Temp\ccsNPYyj.s 			page 11
 
 
- 316 003e 1A70     		strb	r2, [r3]
- 253:Generated_Source\PSoC5/cyfitter_cfg.c **** 
- 254:Generated_Source\PSoC5/cyfitter_cfg.c **** 	/* Configure PLL based on settings from Clock DWR */
- 255:Generated_Source\PSoC5/cyfitter_cfg.c **** 	CY_SET_XTND_REG16((void CYFAR *)(CYREG_FASTCLK_PLL_P), 0x0708u);
- 317              		.loc 1 255 0
- 318 0040 314B     		ldr	r3, .L16+40
- 319 0042 4FF4E162 		mov	r2, #1800
- 320 0046 1A80     		strh	r2, [r3]	@ movhi
- 256:Generated_Source\PSoC5/cyfitter_cfg.c **** 	CY_SET_XTND_REG16((void CYFAR *)(CYREG_FASTCLK_PLL_CFG0), 0x1251u);
- 321              		.loc 1 256 0
- 322 0048 304B     		ldr	r3, .L16+44
- 323 004a 41F25122 		movw	r2, #4689
- 324 004e 1A80     		strh	r2, [r3]	@ movhi
- 257:Generated_Source\PSoC5/cyfitter_cfg.c **** 	/* Wait up to 250us for the PLL to lock */
- 258:Generated_Source\PSoC5/cyfitter_cfg.c **** 	pllLock = 0u;
- 325              		.loc 1 258 0
- 326 0050 0023     		movs	r3, #0
- 327 0052 FB70     		strb	r3, [r7, #3]
- 259:Generated_Source\PSoC5/cyfitter_cfg.c **** 	for (timeout = 250u / 10u; (timeout > 0u) && (pllLock != 0x03u); timeout--)
- 328              		.loc 1 259 0
- 329 0054 1923     		movs	r3, #25
- 330 0056 7B60     		str	r3, [r7, #4]
- 331 0058 14E0     		b	.L12
- 332              	.L14:
- 260:Generated_Source\PSoC5/cyfitter_cfg.c **** 	{ 
- 261:Generated_Source\PSoC5/cyfitter_cfg.c **** 		pllLock = 0x03u & ((uint8)((uint8)pllLock << 1) | ((CY_GET_XTND_REG8((void CYFAR *)CYREG_FASTCLK_
- 333              		.loc 1 261 0 discriminator 4
- 334 005a FB78     		ldrb	r3, [r7, #3]
- 335 005c 5B00     		lsls	r3, r3, #1
- 336 005e DAB2     		uxtb	r2, r3
- 337 0060 2B4B     		ldr	r3, .L16+48
- 338 0062 1B78     		ldrb	r3, [r3]
- 339 0064 DBB2     		uxtb	r3, r3
- 340 0066 03F00103 		and	r3, r3, #1
- 341 006a DBB2     		uxtb	r3, r3
- 342 006c 1343     		orrs	r3, r3, r2
- 343 006e DBB2     		uxtb	r3, r3
- 344 0070 03F00303 		and	r3, r3, #3
- 345 0074 FB70     		strb	r3, [r7, #3]
- 262:Generated_Source\PSoC5/cyfitter_cfg.c **** 		CyDelayCycles(10u * 48u); /* Delay 10us based on 48MHz clock */
- 346              		.loc 1 262 0 discriminator 4
- 347 0076 4FF4F070 		mov	r0, #480
- 348 007a FFF7FEFF 		bl	CyDelayCycles
- 259:Generated_Source\PSoC5/cyfitter_cfg.c **** 	for (timeout = 250u / 10u; (timeout > 0u) && (pllLock != 0x03u); timeout--)
- 349              		.loc 1 259 0 discriminator 4
- 350 007e 7B68     		ldr	r3, [r7, #4]
- 351 0080 013B     		subs	r3, r3, #1
- 352 0082 7B60     		str	r3, [r7, #4]
- 353              	.L12:
- 259:Generated_Source\PSoC5/cyfitter_cfg.c **** 	for (timeout = 250u / 10u; (timeout > 0u) && (pllLock != 0x03u); timeout--)
- 354              		.loc 1 259 0 is_stmt 0 discriminator 1
- 355 0084 7B68     		ldr	r3, [r7, #4]
- 356 0086 002B     		cmp	r3, #0
- 357 0088 02D0     		beq	.L13
- 259:Generated_Source\PSoC5/cyfitter_cfg.c **** 	for (timeout = 250u / 10u; (timeout > 0u) && (pllLock != 0x03u); timeout--)
- 358              		.loc 1 259 0 discriminator 3
- 359 008a FB78     		ldrb	r3, [r7, #3]	@ zero_extendqisi2
-ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccOfPsew.s 			page 12
+ 312 003a 1A80     		strh	r2, [r3]	@ movhi
+ 257:Generated_Source\PSoC5/cyfitter_cfg.c **** 	CY_SET_XTND_REG16((void CYFAR *)(CYREG_FASTCLK_PLL_CFG0), 0x1251u);
+ 313              		.loc 1 257 0
+ 314 003c 2E4B     		ldr	r3, .L16+36
+ 315 003e 41F25122 		movw	r2, #4689
+ 316 0042 1A80     		strh	r2, [r3]	@ movhi
+ 258:Generated_Source\PSoC5/cyfitter_cfg.c **** 	/* Wait up to 250us for the PLL to lock */
+ 259:Generated_Source\PSoC5/cyfitter_cfg.c **** 	pllLock = 0u;
+ 317              		.loc 1 259 0
+ 318 0044 0023     		movs	r3, #0
+ 319 0046 FB70     		strb	r3, [r7, #3]
+ 260:Generated_Source\PSoC5/cyfitter_cfg.c **** 	for (timeout = 250u / 10u; (timeout > 0u) && (pllLock != 0x03u); timeout--)
+ 320              		.loc 1 260 0
+ 321 0048 1923     		movs	r3, #25
+ 322 004a 7B60     		str	r3, [r7, #4]
+ 323 004c 14E0     		b	.L12
+ 324              	.L14:
+ 261:Generated_Source\PSoC5/cyfitter_cfg.c **** 	{ 
+ 262:Generated_Source\PSoC5/cyfitter_cfg.c **** 		pllLock = 0x03u & ((uint8)((uint8)pllLock << 1) | ((CY_GET_XTND_REG8((void CYFAR *)CYREG_FASTCLK_
+ 325              		.loc 1 262 0 discriminator 4
+ 326 004e FB78     		ldrb	r3, [r7, #3]
+ 327 0050 5B00     		lsls	r3, r3, #1
+ 328 0052 DAB2     		uxtb	r2, r3
+ 329 0054 294B     		ldr	r3, .L16+40
+ 330 0056 1B78     		ldrb	r3, [r3]
+ 331 0058 DBB2     		uxtb	r3, r3
+ 332 005a 03F00103 		and	r3, r3, #1
+ 333 005e DBB2     		uxtb	r3, r3
+ 334 0060 1343     		orrs	r3, r3, r2
+ 335 0062 DBB2     		uxtb	r3, r3
+ 336 0064 03F00303 		and	r3, r3, #3
+ 337 0068 FB70     		strb	r3, [r7, #3]
+ 263:Generated_Source\PSoC5/cyfitter_cfg.c **** 		CyDelayCycles(10u * 48u); /* Delay 10us based on 48MHz clock */
+ 338              		.loc 1 263 0 discriminator 4
+ 339 006a 4FF4F070 		mov	r0, #480
+ 340 006e FFF7FEFF 		bl	CyDelayCycles
+ 260:Generated_Source\PSoC5/cyfitter_cfg.c **** 	for (timeout = 250u / 10u; (timeout > 0u) && (pllLock != 0x03u); timeout--)
+ 341              		.loc 1 260 0 discriminator 4
+ 342 0072 7B68     		ldr	r3, [r7, #4]
+ 343 0074 013B     		subs	r3, r3, #1
+ 344 0076 7B60     		str	r3, [r7, #4]
+ 345              	.L12:
+ 260:Generated_Source\PSoC5/cyfitter_cfg.c **** 	for (timeout = 250u / 10u; (timeout > 0u) && (pllLock != 0x03u); timeout--)
+ 346              		.loc 1 260 0 is_stmt 0 discriminator 1
+ 347 0078 7B68     		ldr	r3, [r7, #4]
+ 348 007a 002B     		cmp	r3, #0
+ 349 007c 02D0     		beq	.L13
+ 260:Generated_Source\PSoC5/cyfitter_cfg.c **** 	for (timeout = 250u / 10u; (timeout > 0u) && (pllLock != 0x03u); timeout--)
+ 350              		.loc 1 260 0 discriminator 3
+ 351 007e FB78     		ldrb	r3, [r7, #3]	@ zero_extendqisi2
+ 352 0080 032B     		cmp	r3, #3
+ 353 0082 E4D1     		bne	.L14
+ 354              	.L13:
+ 264:Generated_Source\PSoC5/cyfitter_cfg.c **** 	}
+ 265:Generated_Source\PSoC5/cyfitter_cfg.c **** 	/* If we ran out of time the PLL didn't lock so go to the error function */
+ 266:Generated_Source\PSoC5/cyfitter_cfg.c **** 	if (timeout == 0u)
+ 355              		.loc 1 266 0 is_stmt 1
+ARM GAS  C:\Users\JENNEW~1\AppData\Local\Temp\ccsNPYyj.s 			page 12
 
 
- 360 008c 032B     		cmp	r3, #3
- 361 008e E4D1     		bne	.L14
- 362              	.L13:
- 263:Generated_Source\PSoC5/cyfitter_cfg.c **** 	}
- 264:Generated_Source\PSoC5/cyfitter_cfg.c **** 	/* If we ran out of time the PLL didn't lock so go to the error function */
- 265:Generated_Source\PSoC5/cyfitter_cfg.c **** 	if (timeout == 0u)
- 363              		.loc 1 265 0 is_stmt 1
- 364 0090 7B68     		ldr	r3, [r7, #4]
- 365 0092 002B     		cmp	r3, #0
- 366 0094 02D1     		bne	.L15
- 266:Generated_Source\PSoC5/cyfitter_cfg.c **** 	{
- 267:Generated_Source\PSoC5/cyfitter_cfg.c **** 		CyClockStartupError(CYCLOCKSTART_PLL_ERROR);
- 367              		.loc 1 267 0
- 368 0096 0320     		movs	r0, #3
- 369 0098 FFF7FEFF 		bl	CyClockStartupError
- 370              	.L15:
- 268:Generated_Source\PSoC5/cyfitter_cfg.c **** 	}
- 269:Generated_Source\PSoC5/cyfitter_cfg.c **** 
- 270:Generated_Source\PSoC5/cyfitter_cfg.c **** 	/* Configure Bus/Master Clock based on settings from Clock DWR */
- 271:Generated_Source\PSoC5/cyfitter_cfg.c **** 	CY_SET_XTND_REG16((void CYFAR *)(CYREG_CLKDIST_MSTR0), 0x0100u);
- 371              		.loc 1 271 0
- 372 009c 1D4B     		ldr	r3, .L16+52
- 373 009e 4FF48072 		mov	r2, #256
- 374 00a2 1A80     		strh	r2, [r3]	@ movhi
- 272:Generated_Source\PSoC5/cyfitter_cfg.c **** 	CY_SET_XTND_REG8((void CYFAR *)(CYREG_CLKDIST_MSTR0), 0x07u);
- 375              		.loc 1 272 0
- 376 00a4 1B4B     		ldr	r3, .L16+52
- 377 00a6 0722     		movs	r2, #7
+ 356 0084 7B68     		ldr	r3, [r7, #4]
+ 357 0086 002B     		cmp	r3, #0
+ 358 0088 02D1     		bne	.L15
+ 267:Generated_Source\PSoC5/cyfitter_cfg.c **** 	{
+ 268:Generated_Source\PSoC5/cyfitter_cfg.c **** 		CyClockStartupError(CYCLOCKSTART_PLL_ERROR);
+ 359              		.loc 1 268 0
+ 360 008a 0320     		movs	r0, #3
+ 361 008c FFF7FEFF 		bl	CyClockStartupError
+ 362              	.L15:
+ 269:Generated_Source\PSoC5/cyfitter_cfg.c **** 	}
+ 270:Generated_Source\PSoC5/cyfitter_cfg.c **** 
+ 271:Generated_Source\PSoC5/cyfitter_cfg.c **** 	/* Configure Bus/Master Clock based on settings from Clock DWR */
+ 272:Generated_Source\PSoC5/cyfitter_cfg.c **** 	CY_SET_XTND_REG16((void CYFAR *)(CYREG_CLKDIST_MSTR0), 0x0100u);
+ 363              		.loc 1 272 0
+ 364 0090 1B4B     		ldr	r3, .L16+44
+ 365 0092 4FF48072 		mov	r2, #256
+ 366 0096 1A80     		strh	r2, [r3]	@ movhi
+ 273:Generated_Source\PSoC5/cyfitter_cfg.c **** 	CY_SET_XTND_REG8((void CYFAR *)(CYREG_CLKDIST_MSTR0), 0x07u);
+ 367              		.loc 1 273 0
+ 368 0098 194B     		ldr	r3, .L16+44
+ 369 009a 0722     		movs	r2, #7
+ 370 009c 1A70     		strb	r2, [r3]
+ 274:Generated_Source\PSoC5/cyfitter_cfg.c **** 	CY_SET_XTND_REG8((void CYFAR *)(CYREG_CLKDIST_BCFG0), 0x00u);
+ 371              		.loc 1 274 0
+ 372 009e 194B     		ldr	r3, .L16+48
+ 373 00a0 0022     		movs	r2, #0
+ 374 00a2 1A70     		strb	r2, [r3]
+ 275:Generated_Source\PSoC5/cyfitter_cfg.c **** 	CY_SET_XTND_REG8((void CYFAR *)(CYREG_CLKDIST_BCFG2), 0x48u);
+ 375              		.loc 1 275 0
+ 376 00a4 184B     		ldr	r3, .L16+52
+ 377 00a6 4822     		movs	r2, #72
  378 00a8 1A70     		strb	r2, [r3]
- 273:Generated_Source\PSoC5/cyfitter_cfg.c **** 	CY_SET_XTND_REG8((void CYFAR *)(CYREG_CLKDIST_BCFG0), 0x00u);
- 379              		.loc 1 273 0
- 380 00aa 1B4B     		ldr	r3, .L16+56
+ 276:Generated_Source\PSoC5/cyfitter_cfg.c **** 	CY_SET_XTND_REG8((void CYFAR *)(CYREG_CLKDIST_MSTR0), 0x00u);
+ 379              		.loc 1 276 0
+ 380 00aa 154B     		ldr	r3, .L16+44
  381 00ac 0022     		movs	r2, #0
  382 00ae 1A70     		strb	r2, [r3]
- 274:Generated_Source\PSoC5/cyfitter_cfg.c **** 	CY_SET_XTND_REG8((void CYFAR *)(CYREG_CLKDIST_BCFG2), 0x48u);
- 383              		.loc 1 274 0
- 384 00b0 1A4B     		ldr	r3, .L16+60
- 385 00b2 4822     		movs	r2, #72
+ 277:Generated_Source\PSoC5/cyfitter_cfg.c **** 
+ 278:Generated_Source\PSoC5/cyfitter_cfg.c **** 	/* Configure USB Clock based on settings from Clock DWR */
+ 279:Generated_Source\PSoC5/cyfitter_cfg.c **** 	CY_SET_XTND_REG8((void CYFAR *)(CYREG_CLKDIST_UCFG), 0x00u);
+ 383              		.loc 1 279 0
+ 384 00b0 164B     		ldr	r3, .L16+56
+ 385 00b2 0022     		movs	r2, #0
  386 00b4 1A70     		strb	r2, [r3]
- 275:Generated_Source\PSoC5/cyfitter_cfg.c **** 	CY_SET_XTND_REG8((void CYFAR *)(CYREG_CLKDIST_MSTR0), 0x00u);
- 387              		.loc 1 275 0
- 388 00b6 174B     		ldr	r3, .L16+52
- 389 00b8 0022     		movs	r2, #0
+ 280:Generated_Source\PSoC5/cyfitter_cfg.c **** 	CY_SET_XTND_REG8((void CYFAR *)(CYREG_CLKDIST_LD), 0x02u);
+ 387              		.loc 1 280 0
+ 388 00b6 164B     		ldr	r3, .L16+60
+ 389 00b8 0222     		movs	r2, #2
  390 00ba 1A70     		strb	r2, [r3]
- 276:Generated_Source\PSoC5/cyfitter_cfg.c **** 
- 277:Generated_Source\PSoC5/cyfitter_cfg.c **** 	/* Configure USB Clock based on settings from Clock DWR */
- 278:Generated_Source\PSoC5/cyfitter_cfg.c **** 	CY_SET_XTND_REG8((void CYFAR *)(CYREG_CLKDIST_UCFG), 0x00u);
- 391              		.loc 1 278 0
- 392 00bc 184B     		ldr	r3, .L16+64
- 393 00be 0022     		movs	r2, #0
- 394 00c0 1A70     		strb	r2, [r3]
- 279:Generated_Source\PSoC5/cyfitter_cfg.c **** 	CY_SET_XTND_REG8((void CYFAR *)(CYREG_CLKDIST_LD), 0x02u);
- 395              		.loc 1 279 0
- 396 00c2 184B     		ldr	r3, .L16+68
- 397 00c4 0222     		movs	r2, #2
- 398 00c6 1A70     		strb	r2, [r3]
- 280:Generated_Source\PSoC5/cyfitter_cfg.c **** 
-ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccOfPsew.s 			page 13
+ 281:Generated_Source\PSoC5/cyfitter_cfg.c **** 
+ 282:Generated_Source\PSoC5/cyfitter_cfg.c **** 	CY_SET_XTND_REG8((void CYFAR *)(CYREG_PM_ACT_CFG2), ((CY_GET_XTND_REG8((void CYFAR *)CYREG_PM_ACT_
+ 391              		.loc 1 282 0
+ 392 00bc 154A     		ldr	r2, .L16+64
+ 393 00be 154B     		ldr	r3, .L16+64
+ 394 00c0 1B78     		ldrb	r3, [r3]
+ 395 00c2 DBB2     		uxtb	r3, r3
+ 396 00c4 43F00303 		orr	r3, r3, #3
+ARM GAS  C:\Users\JENNEW~1\AppData\Local\Temp\ccsNPYyj.s 			page 13
 
 
- 281:Generated_Source\PSoC5/cyfitter_cfg.c **** 	CY_SET_XTND_REG8((void CYFAR *)(CYREG_PM_ACT_CFG2), ((CY_GET_XTND_REG8((void CYFAR *)CYREG_PM_ACT_
- 399              		.loc 1 281 0
- 400 00c8 174A     		ldr	r2, .L16+72
- 401 00ca 174B     		ldr	r3, .L16+72
- 402 00cc 1B78     		ldrb	r3, [r3]
- 403 00ce DBB2     		uxtb	r3, r3
- 404 00d0 43F00703 		orr	r3, r3, #7
- 405 00d4 DBB2     		uxtb	r3, r3
- 406 00d6 1370     		strb	r3, [r2]
- 282:Generated_Source\PSoC5/cyfitter_cfg.c **** }
- 407              		.loc 1 282 0
- 408 00d8 00BF     		nop
- 409 00da 0837     		adds	r7, r7, #8
- 410              		.cfi_def_cfa_offset 8
- 411 00dc BD46     		mov	sp, r7
- 412              		.cfi_def_cfa_register 13
- 413              		@ sp needed
- 414 00de 80BD     		pop	{r7, pc}
- 415              	.L17:
- 416              		.align	2
- 417              	.L16:
- 418 00e0 80400040 		.word	1073758336
- 419 00e4 82400040 		.word	1073758338
- 420 00e8 84400040 		.word	1073758340
- 421 00ec 86400040 		.word	1073758342
- 422 00f0 88400040 		.word	1073758344
- 423 00f4 8A400040 		.word	1073758346
- 424 00f8 00430040 		.word	1073758976
- 425 00fc 00420040 		.word	1073758720
- 426 0100 A1460040 		.word	1073759905
- 427 0104 0F010049 		.word	1224737039
- 428 0108 22420040 		.word	1073758754
- 429 010c 20420040 		.word	1073758752
- 430 0110 25420040 		.word	1073758757
- 431 0114 04400040 		.word	1073758212
- 432 0118 06400040 		.word	1073758214
- 433 011c 08400040 		.word	1073758216
- 434 0120 09400040 		.word	1073758217
- 435 0124 01400040 		.word	1073758209
- 436 0128 A2430040 		.word	1073759138
- 437              		.cfi_endproc
- 438              	.LFE5:
- 439              		.size	ClockSetup, .-ClockSetup
- 440              		.section	.text.AnalogSetDefault,"ax",%progbits
- 441              		.align	2
- 442              		.thumb
- 443              		.thumb_func
- 444              		.type	AnalogSetDefault, %function
- 445              	AnalogSetDefault:
- 446              	.LFB6:
- 283:Generated_Source\PSoC5/cyfitter_cfg.c **** 
+ 397 00c8 DBB2     		uxtb	r3, r3
+ 398 00ca 1370     		strb	r3, [r2]
+ 283:Generated_Source\PSoC5/cyfitter_cfg.c **** }
+ 399              		.loc 1 283 0
+ 400 00cc 00BF     		nop
+ 401 00ce 0837     		adds	r7, r7, #8
+ 402              		.cfi_def_cfa_offset 8
+ 403 00d0 BD46     		mov	sp, r7
+ 404              		.cfi_def_cfa_register 13
+ 405              		@ sp needed
+ 406 00d2 80BD     		pop	{r7, pc}
+ 407              	.L17:
+ 408              		.align	2
+ 409              	.L16:
+ 410 00d4 80400040 		.word	1073758336
+ 411 00d8 82400040 		.word	1073758338
+ 412 00dc 84400040 		.word	1073758340
+ 413 00e0 86400040 		.word	1073758342
+ 414 00e4 00430040 		.word	1073758976
+ 415 00e8 00420040 		.word	1073758720
+ 416 00ec A1460040 		.word	1073759905
+ 417 00f0 0F010049 		.word	1224737039
+ 418 00f4 22420040 		.word	1073758754
+ 419 00f8 20420040 		.word	1073758752
+ 420 00fc 25420040 		.word	1073758757
+ 421 0100 04400040 		.word	1073758212
+ 422 0104 06400040 		.word	1073758214
+ 423 0108 08400040 		.word	1073758216
+ 424 010c 09400040 		.word	1073758217
+ 425 0110 01400040 		.word	1073758209
+ 426 0114 A2430040 		.word	1073759138
+ 427              		.cfi_endproc
+ 428              	.LFE5:
+ 429              		.size	ClockSetup, .-ClockSetup
+ 430              		.section	.text.AnalogSetDefault,"ax",%progbits
+ 431              		.align	2
+ 432              		.thumb
+ 433              		.thumb_func
+ 434              		.type	AnalogSetDefault, %function
+ 435              	AnalogSetDefault:
+ 436              	.LFB6:
  284:Generated_Source\PSoC5/cyfitter_cfg.c **** 
- 285:Generated_Source\PSoC5/cyfitter_cfg.c **** /* Analog API Functions */
- 286:Generated_Source\PSoC5/cyfitter_cfg.c **** 
+ 285:Generated_Source\PSoC5/cyfitter_cfg.c **** 
+ 286:Generated_Source\PSoC5/cyfitter_cfg.c **** /* Analog API Functions */
  287:Generated_Source\PSoC5/cyfitter_cfg.c **** 
- 288:Generated_Source\PSoC5/cyfitter_cfg.c **** /*******************************************************************************
- 289:Generated_Source\PSoC5/cyfitter_cfg.c **** * Function Name: AnalogSetDefault
-ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccOfPsew.s 			page 14
+ 288:Generated_Source\PSoC5/cyfitter_cfg.c **** 
+ 289:Generated_Source\PSoC5/cyfitter_cfg.c **** /*******************************************************************************
+ 290:Generated_Source\PSoC5/cyfitter_cfg.c **** * Function Name: AnalogSetDefault
+ 291:Generated_Source\PSoC5/cyfitter_cfg.c **** ********************************************************************************
+ 292:Generated_Source\PSoC5/cyfitter_cfg.c **** *
+ 293:Generated_Source\PSoC5/cyfitter_cfg.c **** * Summary:
+ 294:Generated_Source\PSoC5/cyfitter_cfg.c **** *  Sets up the analog portions of the chip to default values based on chip
+ 295:Generated_Source\PSoC5/cyfitter_cfg.c **** *  configuration options from the project.
+ 296:Generated_Source\PSoC5/cyfitter_cfg.c **** *
+ 297:Generated_Source\PSoC5/cyfitter_cfg.c **** * Parameters:
+ 298:Generated_Source\PSoC5/cyfitter_cfg.c **** *  void
+ 299:Generated_Source\PSoC5/cyfitter_cfg.c **** *
+ARM GAS  C:\Users\JENNEW~1\AppData\Local\Temp\ccsNPYyj.s 			page 14
 
 
- 290:Generated_Source\PSoC5/cyfitter_cfg.c **** ********************************************************************************
- 291:Generated_Source\PSoC5/cyfitter_cfg.c **** *
- 292:Generated_Source\PSoC5/cyfitter_cfg.c **** * Summary:
- 293:Generated_Source\PSoC5/cyfitter_cfg.c **** *  Sets up the analog portions of the chip to default values based on chip
- 294:Generated_Source\PSoC5/cyfitter_cfg.c **** *  configuration options from the project.
- 295:Generated_Source\PSoC5/cyfitter_cfg.c **** *
- 296:Generated_Source\PSoC5/cyfitter_cfg.c **** * Parameters:
- 297:Generated_Source\PSoC5/cyfitter_cfg.c **** *  void
- 298:Generated_Source\PSoC5/cyfitter_cfg.c **** *
- 299:Generated_Source\PSoC5/cyfitter_cfg.c **** * Return:
- 300:Generated_Source\PSoC5/cyfitter_cfg.c **** *  void
- 301:Generated_Source\PSoC5/cyfitter_cfg.c **** *
- 302:Generated_Source\PSoC5/cyfitter_cfg.c **** *******************************************************************************/
- 303:Generated_Source\PSoC5/cyfitter_cfg.c **** static void AnalogSetDefault(void);
- 304:Generated_Source\PSoC5/cyfitter_cfg.c **** static void AnalogSetDefault(void)
- 305:Generated_Source\PSoC5/cyfitter_cfg.c **** {
- 447              		.loc 1 305 0
- 448              		.cfi_startproc
- 449              		@ args = 0, pretend = 0, frame = 8
- 450              		@ frame_needed = 1, uses_anonymous_args = 0
- 451              		@ link register save eliminated.
- 452 0000 80B4     		push	{r7}
- 453              		.cfi_def_cfa_offset 4
- 454              		.cfi_offset 7, -4
- 455 0002 83B0     		sub	sp, sp, #12
- 456              		.cfi_def_cfa_offset 16
- 457 0004 00AF     		add	r7, sp, #0
- 458              		.cfi_def_cfa_register 7
- 306:Generated_Source\PSoC5/cyfitter_cfg.c **** 	uint8 bg_xover_inl_trim = CY_GET_XTND_REG8((void CYFAR *)(CYREG_FLSHID_MFG_CFG_BG_XOVER_INL_TRIM +
- 459              		.loc 1 306 0
- 460 0006 0F4B     		ldr	r3, .L19
- 461 0008 1B78     		ldrb	r3, [r3]
- 462 000a FB71     		strb	r3, [r7, #7]
- 307:Generated_Source\PSoC5/cyfitter_cfg.c **** 	CY_SET_XTND_REG8((void CYFAR *)(CYREG_BG_DFT0), (bg_xover_inl_trim & 0x07u));
- 463              		.loc 1 307 0
- 464 000c 0E4A     		ldr	r2, .L19+4
- 465 000e FB79     		ldrb	r3, [r7, #7]
- 466 0010 03F00703 		and	r3, r3, #7
- 467 0014 DBB2     		uxtb	r3, r3
- 468 0016 1370     		strb	r3, [r2]
- 308:Generated_Source\PSoC5/cyfitter_cfg.c **** 	CY_SET_XTND_REG8((void CYFAR *)(CYREG_BG_DFT1), ((bg_xover_inl_trim >> 4) & 0x0Fu));
- 469              		.loc 1 308 0
- 470 0018 0C4A     		ldr	r2, .L19+8
- 471 001a FB79     		ldrb	r3, [r7, #7]	@ zero_extendqisi2
- 472 001c 1B09     		lsrs	r3, r3, #4
- 473 001e DBB2     		uxtb	r3, r3
- 474 0020 1370     		strb	r3, [r2]
- 309:Generated_Source\PSoC5/cyfitter_cfg.c **** 	CY_SET_XTND_REG8((void CYFAR *)CYREG_PRT12_AG, 0x24u);
- 475              		.loc 1 309 0
- 476 0022 0B4B     		ldr	r3, .L19+12
- 477 0024 2422     		movs	r2, #36
- 478 0026 1A70     		strb	r2, [r3]
- 310:Generated_Source\PSoC5/cyfitter_cfg.c **** 	CY_SET_XTND_REG8((void CYFAR *)CYREG_DAC2_SW0, 0x10u);
- 479              		.loc 1 310 0
- 480 0028 0A4B     		ldr	r3, .L19+16
- 481 002a 1022     		movs	r2, #16
- 482 002c 1A70     		strb	r2, [r3]
-ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccOfPsew.s 			page 15
+ 300:Generated_Source\PSoC5/cyfitter_cfg.c **** * Return:
+ 301:Generated_Source\PSoC5/cyfitter_cfg.c **** *  void
+ 302:Generated_Source\PSoC5/cyfitter_cfg.c **** *
+ 303:Generated_Source\PSoC5/cyfitter_cfg.c **** *******************************************************************************/
+ 304:Generated_Source\PSoC5/cyfitter_cfg.c **** static void AnalogSetDefault(void);
+ 305:Generated_Source\PSoC5/cyfitter_cfg.c **** static void AnalogSetDefault(void)
+ 306:Generated_Source\PSoC5/cyfitter_cfg.c **** {
+ 437              		.loc 1 306 0
+ 438              		.cfi_startproc
+ 439              		@ args = 0, pretend = 0, frame = 8
+ 440              		@ frame_needed = 1, uses_anonymous_args = 0
+ 441              		@ link register save eliminated.
+ 442 0000 80B4     		push	{r7}
+ 443              		.cfi_def_cfa_offset 4
+ 444              		.cfi_offset 7, -4
+ 445 0002 83B0     		sub	sp, sp, #12
+ 446              		.cfi_def_cfa_offset 16
+ 447 0004 00AF     		add	r7, sp, #0
+ 448              		.cfi_def_cfa_register 7
+ 307:Generated_Source\PSoC5/cyfitter_cfg.c **** 	uint8 bg_xover_inl_trim = CY_GET_XTND_REG8((void CYFAR *)(CYREG_FLSHID_MFG_CFG_BG_XOVER_INL_TRIM +
+ 449              		.loc 1 307 0
+ 450 0006 0F4B     		ldr	r3, .L19
+ 451 0008 1B78     		ldrb	r3, [r3]
+ 452 000a FB71     		strb	r3, [r7, #7]
+ 308:Generated_Source\PSoC5/cyfitter_cfg.c **** 	CY_SET_XTND_REG8((void CYFAR *)(CYREG_BG_DFT0), (bg_xover_inl_trim & 0x07u));
+ 453              		.loc 1 308 0
+ 454 000c 0E4A     		ldr	r2, .L19+4
+ 455 000e FB79     		ldrb	r3, [r7, #7]
+ 456 0010 03F00703 		and	r3, r3, #7
+ 457 0014 DBB2     		uxtb	r3, r3
+ 458 0016 1370     		strb	r3, [r2]
+ 309:Generated_Source\PSoC5/cyfitter_cfg.c **** 	CY_SET_XTND_REG8((void CYFAR *)(CYREG_BG_DFT1), ((bg_xover_inl_trim >> 4) & 0x0Fu));
+ 459              		.loc 1 309 0
+ 460 0018 0C4A     		ldr	r2, .L19+8
+ 461 001a FB79     		ldrb	r3, [r7, #7]	@ zero_extendqisi2
+ 462 001c 1B09     		lsrs	r3, r3, #4
+ 463 001e DBB2     		uxtb	r3, r3
+ 464 0020 1370     		strb	r3, [r2]
+ 310:Generated_Source\PSoC5/cyfitter_cfg.c **** 	CY_SET_XTND_REG8((void CYFAR *)CYREG_PRT12_AG, 0x14u);
+ 465              		.loc 1 310 0
+ 466 0022 0B4B     		ldr	r3, .L19+12
+ 467 0024 1422     		movs	r2, #20
+ 468 0026 1A70     		strb	r2, [r3]
+ 311:Generated_Source\PSoC5/cyfitter_cfg.c **** 	CY_SET_XTND_REG8((void CYFAR *)CYREG_DAC2_SW0, 0x10u);
+ 469              		.loc 1 311 0
+ 470 0028 0A4B     		ldr	r3, .L19+16
+ 471 002a 1022     		movs	r2, #16
+ 472 002c 1A70     		strb	r2, [r3]
+ 312:Generated_Source\PSoC5/cyfitter_cfg.c **** 	CY_SET_XTND_REG8((void CYFAR *)CYREG_DSM0_SW0, 0x11u);
+ 473              		.loc 1 312 0
+ 474 002e 0A4B     		ldr	r3, .L19+20
+ 475 0030 1122     		movs	r2, #17
+ 476 0032 1A70     		strb	r2, [r3]
+ 313:Generated_Source\PSoC5/cyfitter_cfg.c **** 	CY_SET_XTND_REG8((void CYFAR *)CYREG_PUMP_CR0, 0x44u);
+ 477              		.loc 1 313 0
+ 478 0034 094B     		ldr	r3, .L19+24
+ 479 0036 4422     		movs	r2, #68
+ARM GAS  C:\Users\JENNEW~1\AppData\Local\Temp\ccsNPYyj.s 			page 15
 
 
- 311:Generated_Source\PSoC5/cyfitter_cfg.c **** 	CY_SET_XTND_REG8((void CYFAR *)CYREG_DSM0_SW0, 0x12u);
- 483              		.loc 1 311 0
- 484 002e 0A4B     		ldr	r3, .L19+20
- 485 0030 1222     		movs	r2, #18
- 486 0032 1A70     		strb	r2, [r3]
- 312:Generated_Source\PSoC5/cyfitter_cfg.c **** 	CY_SET_XTND_REG8((void CYFAR *)CYREG_PUMP_CR0, 0x44u);
- 487              		.loc 1 312 0
- 488 0034 094B     		ldr	r3, .L19+24
- 489 0036 4422     		movs	r2, #68
- 490 0038 1A70     		strb	r2, [r3]
- 313:Generated_Source\PSoC5/cyfitter_cfg.c **** }
- 491              		.loc 1 313 0
- 492 003a 00BF     		nop
- 493 003c 0C37     		adds	r7, r7, #12
- 494              		.cfi_def_cfa_offset 4
- 495 003e BD46     		mov	sp, r7
- 496              		.cfi_def_cfa_register 13
- 497              		@ sp needed
- 498 0040 80BC     		pop	{r7}
- 499              		.cfi_restore 7
- 500              		.cfi_def_cfa_offset 0
- 501 0042 7047     		bx	lr
- 502              	.L20:
- 503              		.align	2
- 504              	.L19:
- 505 0044 CF010049 		.word	1224737231
- 506 0048 6E580040 		.word	1073764462
- 507 004c 6F580040 		.word	1073764463
- 508 0050 CD510040 		.word	1073762765
- 509 0054 905A0040 		.word	1073765008
- 510 0058 005B0040 		.word	1073765120
- 511 005c 76580040 		.word	1073764470
- 512              		.cfi_endproc
- 513              	.LFE6:
- 514              		.size	AnalogSetDefault, .-AnalogSetDefault
- 515              		.section	.text.SetAnalogRoutingPumps,"ax",%progbits
- 516              		.align	2
- 517              		.global	SetAnalogRoutingPumps
- 518              		.thumb
- 519              		.thumb_func
- 520              		.type	SetAnalogRoutingPumps, %function
- 521              	SetAnalogRoutingPumps:
- 522              	.LFB7:
- 314:Generated_Source\PSoC5/cyfitter_cfg.c **** 
+ 480 0038 1A70     		strb	r2, [r3]
+ 314:Generated_Source\PSoC5/cyfitter_cfg.c **** }
+ 481              		.loc 1 314 0
+ 482 003a 00BF     		nop
+ 483 003c 0C37     		adds	r7, r7, #12
+ 484              		.cfi_def_cfa_offset 4
+ 485 003e BD46     		mov	sp, r7
+ 486              		.cfi_def_cfa_register 13
+ 487              		@ sp needed
+ 488 0040 80BC     		pop	{r7}
+ 489              		.cfi_restore 7
+ 490              		.cfi_def_cfa_offset 0
+ 491 0042 7047     		bx	lr
+ 492              	.L20:
+ 493              		.align	2
+ 494              	.L19:
+ 495 0044 CF010049 		.word	1224737231
+ 496 0048 6E580040 		.word	1073764462
+ 497 004c 6F580040 		.word	1073764463
+ 498 0050 CD510040 		.word	1073762765
+ 499 0054 905A0040 		.word	1073765008
+ 500 0058 005B0040 		.word	1073765120
+ 501 005c 76580040 		.word	1073764470
+ 502              		.cfi_endproc
+ 503              	.LFE6:
+ 504              		.size	AnalogSetDefault, .-AnalogSetDefault
+ 505              		.section	.text.SetAnalogRoutingPumps,"ax",%progbits
+ 506              		.align	2
+ 507              		.global	SetAnalogRoutingPumps
+ 508              		.thumb
+ 509              		.thumb_func
+ 510              		.type	SetAnalogRoutingPumps, %function
+ 511              	SetAnalogRoutingPumps:
+ 512              	.LFB7:
  315:Generated_Source\PSoC5/cyfitter_cfg.c **** 
- 316:Generated_Source\PSoC5/cyfitter_cfg.c **** /*******************************************************************************
- 317:Generated_Source\PSoC5/cyfitter_cfg.c **** * Function Name: SetAnalogRoutingPumps
- 318:Generated_Source\PSoC5/cyfitter_cfg.c **** ********************************************************************************
- 319:Generated_Source\PSoC5/cyfitter_cfg.c **** *
- 320:Generated_Source\PSoC5/cyfitter_cfg.c **** * Summary:
- 321:Generated_Source\PSoC5/cyfitter_cfg.c **** * Enables or disables the analog pumps feeding analog routing switches.
- 322:Generated_Source\PSoC5/cyfitter_cfg.c **** * Intended to be called at startup, based on the Vdda system configuration;
- 323:Generated_Source\PSoC5/cyfitter_cfg.c **** * may be called during operation when the user informs us that the Vdda voltage
- 324:Generated_Source\PSoC5/cyfitter_cfg.c **** * crossed the pump threshold.
- 325:Generated_Source\PSoC5/cyfitter_cfg.c **** *
- 326:Generated_Source\PSoC5/cyfitter_cfg.c **** * Parameters:
- 327:Generated_Source\PSoC5/cyfitter_cfg.c **** *  enabled - 1 to enable the pumps, 0 to disable the pumps
-ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccOfPsew.s 			page 16
+ 316:Generated_Source\PSoC5/cyfitter_cfg.c **** 
+ 317:Generated_Source\PSoC5/cyfitter_cfg.c **** /*******************************************************************************
+ 318:Generated_Source\PSoC5/cyfitter_cfg.c **** * Function Name: SetAnalogRoutingPumps
+ 319:Generated_Source\PSoC5/cyfitter_cfg.c **** ********************************************************************************
+ 320:Generated_Source\PSoC5/cyfitter_cfg.c **** *
+ 321:Generated_Source\PSoC5/cyfitter_cfg.c **** * Summary:
+ 322:Generated_Source\PSoC5/cyfitter_cfg.c **** * Enables or disables the analog pumps feeding analog routing switches.
+ 323:Generated_Source\PSoC5/cyfitter_cfg.c **** * Intended to be called at startup, based on the Vdda system configuration;
+ 324:Generated_Source\PSoC5/cyfitter_cfg.c **** * may be called during operation when the user informs us that the Vdda voltage
+ 325:Generated_Source\PSoC5/cyfitter_cfg.c **** * crossed the pump threshold.
+ 326:Generated_Source\PSoC5/cyfitter_cfg.c **** *
+ 327:Generated_Source\PSoC5/cyfitter_cfg.c **** * Parameters:
+ 328:Generated_Source\PSoC5/cyfitter_cfg.c **** *  enabled - 1 to enable the pumps, 0 to disable the pumps
+ 329:Generated_Source\PSoC5/cyfitter_cfg.c **** *
+ 330:Generated_Source\PSoC5/cyfitter_cfg.c **** * Return:
+ 331:Generated_Source\PSoC5/cyfitter_cfg.c **** *  void
+ 332:Generated_Source\PSoC5/cyfitter_cfg.c **** *
+ 333:Generated_Source\PSoC5/cyfitter_cfg.c **** *******************************************************************************/
+ 334:Generated_Source\PSoC5/cyfitter_cfg.c **** void SetAnalogRoutingPumps(uint8 enabled)
+ 335:Generated_Source\PSoC5/cyfitter_cfg.c **** {
+ 513              		.loc 1 335 0
+ 514              		.cfi_startproc
+ARM GAS  C:\Users\JENNEW~1\AppData\Local\Temp\ccsNPYyj.s 			page 16
 
 
- 328:Generated_Source\PSoC5/cyfitter_cfg.c **** *
- 329:Generated_Source\PSoC5/cyfitter_cfg.c **** * Return:
- 330:Generated_Source\PSoC5/cyfitter_cfg.c **** *  void
- 331:Generated_Source\PSoC5/cyfitter_cfg.c **** *
- 332:Generated_Source\PSoC5/cyfitter_cfg.c **** *******************************************************************************/
- 333:Generated_Source\PSoC5/cyfitter_cfg.c **** void SetAnalogRoutingPumps(uint8 enabled)
- 334:Generated_Source\PSoC5/cyfitter_cfg.c **** {
- 523              		.loc 1 334 0
- 524              		.cfi_startproc
- 525              		@ args = 0, pretend = 0, frame = 16
- 526              		@ frame_needed = 1, uses_anonymous_args = 0
- 527              		@ link register save eliminated.
- 528 0000 80B4     		push	{r7}
- 529              		.cfi_def_cfa_offset 4
- 530              		.cfi_offset 7, -4
- 531 0002 85B0     		sub	sp, sp, #20
- 532              		.cfi_def_cfa_offset 24
- 533 0004 00AF     		add	r7, sp, #0
- 534              		.cfi_def_cfa_register 7
- 535 0006 0346     		mov	r3, r0
- 536 0008 FB71     		strb	r3, [r7, #7]
- 335:Generated_Source\PSoC5/cyfitter_cfg.c **** 	uint8 regValue = CY_GET_XTND_REG8((void CYFAR *)CYREG_PUMP_CR0);
- 537              		.loc 1 335 0
- 538 000a 0B4B     		ldr	r3, .L24
- 539 000c 1B78     		ldrb	r3, [r3]
- 540 000e FB73     		strb	r3, [r7, #15]
- 336:Generated_Source\PSoC5/cyfitter_cfg.c **** 	if (enabled != 0u)
- 541              		.loc 1 336 0
- 542 0010 FB79     		ldrb	r3, [r7, #7]	@ zero_extendqisi2
- 543 0012 002B     		cmp	r3, #0
- 544 0014 04D0     		beq	.L22
- 337:Generated_Source\PSoC5/cyfitter_cfg.c **** 	{
- 338:Generated_Source\PSoC5/cyfitter_cfg.c **** 		regValue |= 0x22u;
- 545              		.loc 1 338 0
- 546 0016 FB7B     		ldrb	r3, [r7, #15]
- 547 0018 43F02203 		orr	r3, r3, #34
- 548 001c FB73     		strb	r3, [r7, #15]
- 549 001e 03E0     		b	.L23
- 550              	.L22:
- 339:Generated_Source\PSoC5/cyfitter_cfg.c **** 	}
- 340:Generated_Source\PSoC5/cyfitter_cfg.c **** 	else
- 341:Generated_Source\PSoC5/cyfitter_cfg.c **** 	{
- 342:Generated_Source\PSoC5/cyfitter_cfg.c **** 		regValue &= (uint8)~0x22u;
- 551              		.loc 1 342 0
- 552 0020 FB7B     		ldrb	r3, [r7, #15]
- 553 0022 23F02203 		bic	r3, r3, #34
- 554 0026 FB73     		strb	r3, [r7, #15]
- 555              	.L23:
- 343:Generated_Source\PSoC5/cyfitter_cfg.c **** 	}
- 344:Generated_Source\PSoC5/cyfitter_cfg.c **** 	CY_SET_XTND_REG8((void CYFAR *)CYREG_PUMP_CR0, regValue);
- 556              		.loc 1 344 0
- 557 0028 034A     		ldr	r2, .L24
- 558 002a FB7B     		ldrb	r3, [r7, #15]
- 559 002c 1370     		strb	r3, [r2]
- 345:Generated_Source\PSoC5/cyfitter_cfg.c **** }
- 560              		.loc 1 345 0
- 561 002e 00BF     		nop
-ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccOfPsew.s 			page 17
+ 515              		@ args = 0, pretend = 0, frame = 16
+ 516              		@ frame_needed = 1, uses_anonymous_args = 0
+ 517              		@ link register save eliminated.
+ 518 0000 80B4     		push	{r7}
+ 519              		.cfi_def_cfa_offset 4
+ 520              		.cfi_offset 7, -4
+ 521 0002 85B0     		sub	sp, sp, #20
+ 522              		.cfi_def_cfa_offset 24
+ 523 0004 00AF     		add	r7, sp, #0
+ 524              		.cfi_def_cfa_register 7
+ 525 0006 0346     		mov	r3, r0
+ 526 0008 FB71     		strb	r3, [r7, #7]
+ 336:Generated_Source\PSoC5/cyfitter_cfg.c **** 	uint8 regValue = CY_GET_XTND_REG8((void CYFAR *)CYREG_PUMP_CR0);
+ 527              		.loc 1 336 0
+ 528 000a 0B4B     		ldr	r3, .L24
+ 529 000c 1B78     		ldrb	r3, [r3]
+ 530 000e FB73     		strb	r3, [r7, #15]
+ 337:Generated_Source\PSoC5/cyfitter_cfg.c **** 	if (enabled != 0u)
+ 531              		.loc 1 337 0
+ 532 0010 FB79     		ldrb	r3, [r7, #7]	@ zero_extendqisi2
+ 533 0012 002B     		cmp	r3, #0
+ 534 0014 04D0     		beq	.L22
+ 338:Generated_Source\PSoC5/cyfitter_cfg.c **** 	{
+ 339:Generated_Source\PSoC5/cyfitter_cfg.c **** 		regValue |= 0x22u;
+ 535              		.loc 1 339 0
+ 536 0016 FB7B     		ldrb	r3, [r7, #15]
+ 537 0018 43F02203 		orr	r3, r3, #34
+ 538 001c FB73     		strb	r3, [r7, #15]
+ 539 001e 03E0     		b	.L23
+ 540              	.L22:
+ 340:Generated_Source\PSoC5/cyfitter_cfg.c **** 	}
+ 341:Generated_Source\PSoC5/cyfitter_cfg.c **** 	else
+ 342:Generated_Source\PSoC5/cyfitter_cfg.c **** 	{
+ 343:Generated_Source\PSoC5/cyfitter_cfg.c **** 		regValue &= (uint8)~0x22u;
+ 541              		.loc 1 343 0
+ 542 0020 FB7B     		ldrb	r3, [r7, #15]
+ 543 0022 23F02203 		bic	r3, r3, #34
+ 544 0026 FB73     		strb	r3, [r7, #15]
+ 545              	.L23:
+ 344:Generated_Source\PSoC5/cyfitter_cfg.c **** 	}
+ 345:Generated_Source\PSoC5/cyfitter_cfg.c **** 	CY_SET_XTND_REG8((void CYFAR *)CYREG_PUMP_CR0, regValue);
+ 546              		.loc 1 345 0
+ 547 0028 034A     		ldr	r2, .L24
+ 548 002a FB7B     		ldrb	r3, [r7, #15]
+ 549 002c 1370     		strb	r3, [r2]
+ 346:Generated_Source\PSoC5/cyfitter_cfg.c **** }
+ 550              		.loc 1 346 0
+ 551 002e 00BF     		nop
+ 552 0030 1437     		adds	r7, r7, #20
+ 553              		.cfi_def_cfa_offset 4
+ 554 0032 BD46     		mov	sp, r7
+ 555              		.cfi_def_cfa_register 13
+ 556              		@ sp needed
+ 557 0034 80BC     		pop	{r7}
+ 558              		.cfi_restore 7
+ 559              		.cfi_def_cfa_offset 0
+ 560 0036 7047     		bx	lr
+ARM GAS  C:\Users\JENNEW~1\AppData\Local\Temp\ccsNPYyj.s 			page 17
 
 
- 562 0030 1437     		adds	r7, r7, #20
- 563              		.cfi_def_cfa_offset 4
- 564 0032 BD46     		mov	sp, r7
- 565              		.cfi_def_cfa_register 13
- 566              		@ sp needed
- 567 0034 80BC     		pop	{r7}
- 568              		.cfi_restore 7
- 569              		.cfi_def_cfa_offset 0
- 570 0036 7047     		bx	lr
- 571              	.L25:
- 572              		.align	2
- 573              	.L24:
- 574 0038 76580040 		.word	1073764470
- 575              		.cfi_endproc
- 576              	.LFE7:
- 577              		.size	SetAnalogRoutingPumps, .-SetAnalogRoutingPumps
- 578              		.section	.text.cyfitter_cfg,"ax",%progbits
- 579              		.align	2
- 580              		.global	cyfitter_cfg
- 581              		.thumb
- 582              		.thumb_func
- 583              		.type	cyfitter_cfg, %function
- 584              	cyfitter_cfg:
- 585              	.LFB8:
- 346:Generated_Source\PSoC5/cyfitter_cfg.c **** 
+ 561              	.L25:
+ 562              		.align	2
+ 563              	.L24:
+ 564 0038 76580040 		.word	1073764470
+ 565              		.cfi_endproc
+ 566              	.LFE7:
+ 567              		.size	SetAnalogRoutingPumps, .-SetAnalogRoutingPumps
+ 568              		.section	.text.cyfitter_cfg,"ax",%progbits
+ 569              		.align	2
+ 570              		.global	cyfitter_cfg
+ 571              		.thumb
+ 572              		.thumb_func
+ 573              		.type	cyfitter_cfg, %function
+ 574              	cyfitter_cfg:
+ 575              	.LFB8:
  347:Generated_Source\PSoC5/cyfitter_cfg.c **** 
  348:Generated_Source\PSoC5/cyfitter_cfg.c **** 
  349:Generated_Source\PSoC5/cyfitter_cfg.c **** 
- 350:Generated_Source\PSoC5/cyfitter_cfg.c **** /*******************************************************************************
- 351:Generated_Source\PSoC5/cyfitter_cfg.c **** * Function Name: cyfitter_cfg
- 352:Generated_Source\PSoC5/cyfitter_cfg.c **** ********************************************************************************
- 353:Generated_Source\PSoC5/cyfitter_cfg.c **** * Summary:
- 354:Generated_Source\PSoC5/cyfitter_cfg.c **** *  This function is called by the start-up code for the selected device. It
- 355:Generated_Source\PSoC5/cyfitter_cfg.c **** *  performs all of the necessary device configuration based on the design
- 356:Generated_Source\PSoC5/cyfitter_cfg.c **** *  settings.  This includes settings from the Design Wide Resources (DWR) such
- 357:Generated_Source\PSoC5/cyfitter_cfg.c **** *  as Clocks and Pins as well as any component configuration that is necessary.
- 358:Generated_Source\PSoC5/cyfitter_cfg.c **** *
- 359:Generated_Source\PSoC5/cyfitter_cfg.c **** * Parameters:
- 360:Generated_Source\PSoC5/cyfitter_cfg.c **** *   void
- 361:Generated_Source\PSoC5/cyfitter_cfg.c **** *
- 362:Generated_Source\PSoC5/cyfitter_cfg.c **** * Return:
- 363:Generated_Source\PSoC5/cyfitter_cfg.c **** *   void
- 364:Generated_Source\PSoC5/cyfitter_cfg.c **** *
- 365:Generated_Source\PSoC5/cyfitter_cfg.c **** *******************************************************************************/
- 366:Generated_Source\PSoC5/cyfitter_cfg.c **** 
- 367:Generated_Source\PSoC5/cyfitter_cfg.c **** void cyfitter_cfg(void)
- 368:Generated_Source\PSoC5/cyfitter_cfg.c **** {
- 586              		.loc 1 368 0
- 587              		.cfi_startproc
- 588              		@ args = 0, pretend = 0, frame = 24
- 589              		@ frame_needed = 1, uses_anonymous_args = 0
- 590 0000 80B5     		push	{r7, lr}
- 591              		.cfi_def_cfa_offset 8
- 592              		.cfi_offset 7, -8
- 593              		.cfi_offset 14, -4
- 594 0002 86B0     		sub	sp, sp, #24
- 595              		.cfi_def_cfa_offset 32
-ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccOfPsew.s 			page 18
+ 350:Generated_Source\PSoC5/cyfitter_cfg.c **** 
+ 351:Generated_Source\PSoC5/cyfitter_cfg.c **** /*******************************************************************************
+ 352:Generated_Source\PSoC5/cyfitter_cfg.c **** * Function Name: cyfitter_cfg
+ 353:Generated_Source\PSoC5/cyfitter_cfg.c **** ********************************************************************************
+ 354:Generated_Source\PSoC5/cyfitter_cfg.c **** * Summary:
+ 355:Generated_Source\PSoC5/cyfitter_cfg.c **** *  This function is called by the start-up code for the selected device. It
+ 356:Generated_Source\PSoC5/cyfitter_cfg.c **** *  performs all of the necessary device configuration based on the design
+ 357:Generated_Source\PSoC5/cyfitter_cfg.c **** *  settings.  This includes settings from the Design Wide Resources (DWR) such
+ 358:Generated_Source\PSoC5/cyfitter_cfg.c **** *  as Clocks and Pins as well as any component configuration that is necessary.
+ 359:Generated_Source\PSoC5/cyfitter_cfg.c **** *
+ 360:Generated_Source\PSoC5/cyfitter_cfg.c **** * Parameters:
+ 361:Generated_Source\PSoC5/cyfitter_cfg.c **** *   void
+ 362:Generated_Source\PSoC5/cyfitter_cfg.c **** *
+ 363:Generated_Source\PSoC5/cyfitter_cfg.c **** * Return:
+ 364:Generated_Source\PSoC5/cyfitter_cfg.c **** *   void
+ 365:Generated_Source\PSoC5/cyfitter_cfg.c **** *
+ 366:Generated_Source\PSoC5/cyfitter_cfg.c **** *******************************************************************************/
+ 367:Generated_Source\PSoC5/cyfitter_cfg.c **** 
+ 368:Generated_Source\PSoC5/cyfitter_cfg.c **** void cyfitter_cfg(void)
+ 369:Generated_Source\PSoC5/cyfitter_cfg.c **** {
+ 576              		.loc 1 369 0
+ 577              		.cfi_startproc
+ 578              		@ args = 0, pretend = 0, frame = 24
+ 579              		@ frame_needed = 1, uses_anonymous_args = 0
+ 580 0000 80B5     		push	{r7, lr}
+ 581              		.cfi_def_cfa_offset 8
+ 582              		.cfi_offset 7, -8
+ 583              		.cfi_offset 14, -4
+ 584 0002 86B0     		sub	sp, sp, #24
+ 585              		.cfi_def_cfa_offset 32
+ 586 0004 00AF     		add	r7, sp, #0
+ 587              		.cfi_def_cfa_register 7
+ 370:Generated_Source\PSoC5/cyfitter_cfg.c **** #ifdef CYGlobalIntDisable
+ 371:Generated_Source\PSoC5/cyfitter_cfg.c **** 	/* Disable interrupts by default. Let user enable if/when they want. */
+ 372:Generated_Source\PSoC5/cyfitter_cfg.c **** 	CYGlobalIntDisable
+ 588              		.loc 1 372 0
+ 589              		.syntax unified
+ 590              	@ 372 "Generated_Source\PSoC5\cyfitter_cfg.c" 1
+ 591 0006 72B6     		CPSID   i
+ARM GAS  C:\Users\JENNEW~1\AppData\Local\Temp\ccsNPYyj.s 			page 18
 
 
- 596 0004 00AF     		add	r7, sp, #0
- 597              		.cfi_def_cfa_register 7
- 369:Generated_Source\PSoC5/cyfitter_cfg.c **** #ifdef CYGlobalIntDisable
- 370:Generated_Source\PSoC5/cyfitter_cfg.c **** 	/* Disable interrupts by default. Let user enable if/when they want. */
- 371:Generated_Source\PSoC5/cyfitter_cfg.c **** 	CYGlobalIntDisable
- 598              		.loc 1 371 0
- 599              		.syntax unified
- 600              	@ 371 "Generated_Source\PSoC5\cyfitter_cfg.c" 1
- 601 0006 72B6     		CPSID   i
- 602              	@ 0 "" 2
- 372:Generated_Source\PSoC5/cyfitter_cfg.c **** #endif
- 373:Generated_Source\PSoC5/cyfitter_cfg.c **** 
- 374:Generated_Source\PSoC5/cyfitter_cfg.c **** 	/* Enable/Disable Debug functionality based on settings from System DWR */
- 375:Generated_Source\PSoC5/cyfitter_cfg.c **** 	CY_SET_XTND_REG8((void CYFAR *)CYREG_MLOGIC_DEBUG, (CY_GET_XTND_REG8((void CYFAR *)CYREG_MLOGIC_DE
- 603              		.loc 1 375 0
- 604              		.thumb
- 605              		.syntax unified
- 606 0008 514A     		ldr	r2, .L31
- 607 000a 514B     		ldr	r3, .L31
- 608 000c 1B78     		ldrb	r3, [r3]
- 609 000e DBB2     		uxtb	r3, r3
- 610 0010 43F00403 		orr	r3, r3, #4
- 611 0014 DBB2     		uxtb	r3, r3
- 612 0016 1370     		strb	r3, [r2]
- 613              	.LBB3:
+ 592              	@ 0 "" 2
+ 593              		.thumb
+ 594              		.syntax unified
+ 595              	.LBB3:
+ 373:Generated_Source\PSoC5/cyfitter_cfg.c **** #endif
+ 374:Generated_Source\PSoC5/cyfitter_cfg.c **** 
+ 375:Generated_Source\PSoC5/cyfitter_cfg.c **** 	{
  376:Generated_Source\PSoC5/cyfitter_cfg.c **** 
- 377:Generated_Source\PSoC5/cyfitter_cfg.c **** 	{
- 378:Generated_Source\PSoC5/cyfitter_cfg.c **** 
- 379:Generated_Source\PSoC5/cyfitter_cfg.c **** 		CYPACKED typedef struct {
- 380:Generated_Source\PSoC5/cyfitter_cfg.c **** 			void CYFAR *address;
- 381:Generated_Source\PSoC5/cyfitter_cfg.c **** 			uint16 size;
- 382:Generated_Source\PSoC5/cyfitter_cfg.c **** 		} CYPACKED_ATTR cfg_memset_t;
- 383:Generated_Source\PSoC5/cyfitter_cfg.c **** 
- 384:Generated_Source\PSoC5/cyfitter_cfg.c **** 
- 385:Generated_Source\PSoC5/cyfitter_cfg.c **** 		CYPACKED typedef struct {
- 386:Generated_Source\PSoC5/cyfitter_cfg.c **** 			void CYFAR *dest;
- 387:Generated_Source\PSoC5/cyfitter_cfg.c **** 			const void CYFAR *src;
- 388:Generated_Source\PSoC5/cyfitter_cfg.c **** 			uint16 size;
- 389:Generated_Source\PSoC5/cyfitter_cfg.c **** 		} CYPACKED_ATTR cfg_memcpy_t;
- 390:Generated_Source\PSoC5/cyfitter_cfg.c **** 
- 391:Generated_Source\PSoC5/cyfitter_cfg.c **** 		static const cfg_memset_t CYCODE cfg_memset_list[] = {
- 392:Generated_Source\PSoC5/cyfitter_cfg.c **** 			/* address, size */
- 393:Generated_Source\PSoC5/cyfitter_cfg.c **** 			{(void CYFAR *)(CYREG_TMR0_CFG0), 12u},
- 394:Generated_Source\PSoC5/cyfitter_cfg.c **** 			{(void CYFAR *)(CYREG_PRT3_DR), 64u},
- 395:Generated_Source\PSoC5/cyfitter_cfg.c **** 			{(void CYFAR *)(CYDEV_UCFG_B0_P0_U0_BASE), 4096u},
- 396:Generated_Source\PSoC5/cyfitter_cfg.c **** 			{(void CYFAR *)(CYDEV_UCFG_B1_P2_U0_BASE), 2048u},
- 397:Generated_Source\PSoC5/cyfitter_cfg.c **** 			{(void CYFAR *)(CYDEV_UCFG_DSI0_BASE), 2560u},
- 398:Generated_Source\PSoC5/cyfitter_cfg.c **** 			{(void CYFAR *)(CYDEV_UCFG_DSI12_BASE), 512u},
- 399:Generated_Source\PSoC5/cyfitter_cfg.c **** 			{(void CYFAR *)(CYREG_BCTL0_MDCLK_EN), 32u},
- 400:Generated_Source\PSoC5/cyfitter_cfg.c **** 		};
- 401:Generated_Source\PSoC5/cyfitter_cfg.c **** 
- 402:Generated_Source\PSoC5/cyfitter_cfg.c **** 		static const cfg_memcpy_t CYCODE cfg_memcpy_list [] = {
- 403:Generated_Source\PSoC5/cyfitter_cfg.c **** 			/* dest, src, size */
- 404:Generated_Source\PSoC5/cyfitter_cfg.c **** 			{(void CYFAR *)(CYDEV_PRTDSI_PRT12_BASE), BS_IOPORT_7_VAL, 6u},
+ 377:Generated_Source\PSoC5/cyfitter_cfg.c **** 		CYPACKED typedef struct {
+ 378:Generated_Source\PSoC5/cyfitter_cfg.c **** 			void CYFAR *address;
+ 379:Generated_Source\PSoC5/cyfitter_cfg.c **** 			uint16 size;
+ 380:Generated_Source\PSoC5/cyfitter_cfg.c **** 		} CYPACKED_ATTR cfg_memset_t;
+ 381:Generated_Source\PSoC5/cyfitter_cfg.c **** 
+ 382:Generated_Source\PSoC5/cyfitter_cfg.c **** 
+ 383:Generated_Source\PSoC5/cyfitter_cfg.c **** 		CYPACKED typedef struct {
+ 384:Generated_Source\PSoC5/cyfitter_cfg.c **** 			void CYFAR *dest;
+ 385:Generated_Source\PSoC5/cyfitter_cfg.c **** 			const void CYFAR *src;
+ 386:Generated_Source\PSoC5/cyfitter_cfg.c **** 			uint16 size;
+ 387:Generated_Source\PSoC5/cyfitter_cfg.c **** 		} CYPACKED_ATTR cfg_memcpy_t;
+ 388:Generated_Source\PSoC5/cyfitter_cfg.c **** 
+ 389:Generated_Source\PSoC5/cyfitter_cfg.c **** 		static const cfg_memset_t CYCODE cfg_memset_list[] = {
+ 390:Generated_Source\PSoC5/cyfitter_cfg.c **** 			/* address, size */
+ 391:Generated_Source\PSoC5/cyfitter_cfg.c **** 			{(void CYFAR *)(CYREG_TMR0_CFG0), 12u},
+ 392:Generated_Source\PSoC5/cyfitter_cfg.c **** 			{(void CYFAR *)(CYREG_PRT3_DR), 64u},
+ 393:Generated_Source\PSoC5/cyfitter_cfg.c **** 			{(void CYFAR *)(CYDEV_UCFG_B0_P0_U0_BASE), 1024u},
+ 394:Generated_Source\PSoC5/cyfitter_cfg.c **** 			{(void CYFAR *)(CYDEV_UCFG_B0_P2_U1_BASE), 2944u},
+ 395:Generated_Source\PSoC5/cyfitter_cfg.c **** 			{(void CYFAR *)(CYDEV_UCFG_B1_P2_U0_BASE), 2048u},
+ 396:Generated_Source\PSoC5/cyfitter_cfg.c **** 			{(void CYFAR *)(CYDEV_UCFG_DSI0_BASE), 2560u},
+ 397:Generated_Source\PSoC5/cyfitter_cfg.c **** 			{(void CYFAR *)(CYDEV_UCFG_DSI12_BASE), 512u},
+ 398:Generated_Source\PSoC5/cyfitter_cfg.c **** 			{(void CYFAR *)(CYREG_BCTL0_MDCLK_EN), 32u},
+ 399:Generated_Source\PSoC5/cyfitter_cfg.c **** 		};
+ 400:Generated_Source\PSoC5/cyfitter_cfg.c **** 
+ 401:Generated_Source\PSoC5/cyfitter_cfg.c **** 		static const cfg_memcpy_t CYCODE cfg_memcpy_list [] = {
+ 402:Generated_Source\PSoC5/cyfitter_cfg.c **** 			/* dest, src, size */
+ 403:Generated_Source\PSoC5/cyfitter_cfg.c **** 			{(void CYFAR *)(CYDEV_PRTDSI_PRT12_BASE), BS_IOPORT_7_VAL, 6u},
+ 404:Generated_Source\PSoC5/cyfitter_cfg.c **** 			{(void CYFAR *)(CYDEV_UCFG_B0_P2_U0_BASE), BS_UDB_1_3_0_CONFIG_VAL, 128u},
  405:Generated_Source\PSoC5/cyfitter_cfg.c **** 		};
  406:Generated_Source\PSoC5/cyfitter_cfg.c **** 
  407:Generated_Source\PSoC5/cyfitter_cfg.c **** 		uint8 CYDATA i;
-ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccOfPsew.s 			page 19
-
-
  408:Generated_Source\PSoC5/cyfitter_cfg.c **** 
  409:Generated_Source\PSoC5/cyfitter_cfg.c **** 		/* Zero out critical memory blocks before beginning configuration */
  410:Generated_Source\PSoC5/cyfitter_cfg.c **** 		for (i = 0u; i < (sizeof(cfg_memset_list)/sizeof(cfg_memset_list[0])); i++)
- 614              		.loc 1 410 0
- 615 0018 0023     		movs	r3, #0
- 616 001a FB75     		strb	r3, [r7, #23]
- 617 001c 13E0     		b	.L27
- 618              	.L28:
- 619              	.LBB4:
+ 596              		.loc 1 410 0
+ 597 0008 0023     		movs	r3, #0
+ 598 000a FB75     		strb	r3, [r7, #23]
+ 599 000c 13E0     		b	.L27
+ 600              	.L28:
+ 601              	.LBB4:
  411:Generated_Source\PSoC5/cyfitter_cfg.c **** 		{
  412:Generated_Source\PSoC5/cyfitter_cfg.c **** 			const cfg_memset_t CYCODE * CYDATA ms = &cfg_memset_list[i];
- 620              		.loc 1 412 0 discriminator 3
- 621 001e FA7D     		ldrb	r2, [r7, #23]	@ zero_extendqisi2
- 622 0020 1346     		mov	r3, r2
- 623 0022 5B00     		lsls	r3, r3, #1
- 624 0024 1344     		add	r3, r3, r2
- 625 0026 5B00     		lsls	r3, r3, #1
- 626 0028 4A4A     		ldr	r2, .L31+4
- 627 002a 1344     		add	r3, r3, r2
- 628 002c 3B61     		str	r3, [r7, #16]
+ 602              		.loc 1 412 0 discriminator 3
+ 603 000e FA7D     		ldrb	r2, [r7, #23]	@ zero_extendqisi2
+ 604 0010 1346     		mov	r3, r2
+ 605 0012 5B00     		lsls	r3, r3, #1
+ 606 0014 1344     		add	r3, r3, r2
+ 607 0016 5B00     		lsls	r3, r3, #1
+ 608 0018 494A     		ldr	r2, .L31
+ARM GAS  C:\Users\JENNEW~1\AppData\Local\Temp\ccsNPYyj.s 			page 19
+
+
+ 609 001a 1344     		add	r3, r3, r2
+ 610 001c 3B61     		str	r3, [r7, #16]
  413:Generated_Source\PSoC5/cyfitter_cfg.c **** 			CYMEMZERO(ms->address, (size_t)(uint32)(ms->size));
- 629              		.loc 1 413 0 discriminator 3
- 630 002e 3B69     		ldr	r3, [r7, #16]
- 631 0030 1A68     		ldr	r2, [r3]	@ unaligned
- 632 0032 3B69     		ldr	r3, [r7, #16]
- 633 0034 9B88     		ldrh	r3, [r3, #4]	@ unaligned
- 634 0036 9BB2     		uxth	r3, r3
- 635 0038 1946     		mov	r1, r3
- 636 003a 1046     		mov	r0, r2
- 637 003c FFF7FEFF 		bl	CYMEMZERO
- 638              	.LBE4:
+ 611              		.loc 1 413 0 discriminator 3
+ 612 001e 3B69     		ldr	r3, [r7, #16]
+ 613 0020 1A68     		ldr	r2, [r3]	@ unaligned
+ 614 0022 3B69     		ldr	r3, [r7, #16]
+ 615 0024 9B88     		ldrh	r3, [r3, #4]	@ unaligned
+ 616 0026 9BB2     		uxth	r3, r3
+ 617 0028 1946     		mov	r1, r3
+ 618 002a 1046     		mov	r0, r2
+ 619 002c FFF7FEFF 		bl	CYMEMZERO
+ 620              	.LBE4:
  410:Generated_Source\PSoC5/cyfitter_cfg.c **** 		{
- 639              		.loc 1 410 0 discriminator 3
- 640 0040 FB7D     		ldrb	r3, [r7, #23]	@ zero_extendqisi2
- 641 0042 0133     		adds	r3, r3, #1
- 642 0044 FB75     		strb	r3, [r7, #23]
- 643              	.L27:
+ 621              		.loc 1 410 0 discriminator 3
+ 622 0030 FB7D     		ldrb	r3, [r7, #23]	@ zero_extendqisi2
+ 623 0032 0133     		adds	r3, r3, #1
+ 624 0034 FB75     		strb	r3, [r7, #23]
+ 625              	.L27:
  410:Generated_Source\PSoC5/cyfitter_cfg.c **** 		{
- 644              		.loc 1 410 0 is_stmt 0 discriminator 1
- 645 0046 FB7D     		ldrb	r3, [r7, #23]	@ zero_extendqisi2
- 646 0048 062B     		cmp	r3, #6
- 647 004a E8D9     		bls	.L28
+ 626              		.loc 1 410 0 is_stmt 0 discriminator 1
+ 627 0036 FB7D     		ldrb	r3, [r7, #23]	@ zero_extendqisi2
+ 628 0038 072B     		cmp	r3, #7
+ 629 003a E8D9     		bls	.L28
  414:Generated_Source\PSoC5/cyfitter_cfg.c **** 		}
  415:Generated_Source\PSoC5/cyfitter_cfg.c **** 
  416:Generated_Source\PSoC5/cyfitter_cfg.c **** 		/* Copy device configuration data into registers */
  417:Generated_Source\PSoC5/cyfitter_cfg.c **** 		for (i = 0u; i < (sizeof(cfg_memcpy_list)/sizeof(cfg_memcpy_list[0])); i++)
- 648              		.loc 1 417 0 is_stmt 1
- 649 004c 0023     		movs	r3, #0
- 650 004e FB75     		strb	r3, [r7, #23]
- 651 0050 1CE0     		b	.L29
- 652              	.L30:
- 653              	.LBB5:
+ 630              		.loc 1 417 0 is_stmt 1
+ 631 003c 0023     		movs	r3, #0
+ 632 003e FB75     		strb	r3, [r7, #23]
+ 633 0040 1CE0     		b	.L29
+ 634              	.L30:
+ 635              	.LBB5:
  418:Generated_Source\PSoC5/cyfitter_cfg.c **** 		{
  419:Generated_Source\PSoC5/cyfitter_cfg.c **** 			const cfg_memcpy_t CYCODE * CYDATA mc = &cfg_memcpy_list[i];
- 654              		.loc 1 419 0 discriminator 3
- 655 0052 FA7D     		ldrb	r2, [r7, #23]	@ zero_extendqisi2
- 656 0054 1346     		mov	r3, r2
-ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccOfPsew.s 			page 20
-
-
- 657 0056 9B00     		lsls	r3, r3, #2
- 658 0058 1344     		add	r3, r3, r2
- 659 005a 5B00     		lsls	r3, r3, #1
- 660 005c 3E4A     		ldr	r2, .L31+8
- 661 005e 1344     		add	r3, r3, r2
- 662 0060 FB60     		str	r3, [r7, #12]
+ 636              		.loc 1 419 0 discriminator 3
+ 637 0042 FA7D     		ldrb	r2, [r7, #23]	@ zero_extendqisi2
+ 638 0044 1346     		mov	r3, r2
+ 639 0046 9B00     		lsls	r3, r3, #2
+ 640 0048 1344     		add	r3, r3, r2
+ 641 004a 5B00     		lsls	r3, r3, #1
+ 642 004c 3D4A     		ldr	r2, .L31+4
+ 643 004e 1344     		add	r3, r3, r2
+ 644 0050 FB60     		str	r3, [r7, #12]
  420:Generated_Source\PSoC5/cyfitter_cfg.c **** 			void * CYDATA destPtr = mc->dest;
- 663              		.loc 1 420 0 discriminator 3
- 664 0062 FB68     		ldr	r3, [r7, #12]
- 665 0064 1B68     		ldr	r3, [r3]	@ unaligned
- 666 0066 BB60     		str	r3, [r7, #8]
+ 645              		.loc 1 420 0 discriminator 3
+ 646 0052 FB68     		ldr	r3, [r7, #12]
+ 647 0054 1B68     		ldr	r3, [r3]	@ unaligned
+ 648 0056 BB60     		str	r3, [r7, #8]
  421:Generated_Source\PSoC5/cyfitter_cfg.c **** 			const void * CYDATA srcPtr = mc->src;
- 667              		.loc 1 421 0 discriminator 3
- 668 0068 FB68     		ldr	r3, [r7, #12]
- 669 006a 5B68     		ldr	r3, [r3, #4]	@ unaligned
- 670 006c 7B60     		str	r3, [r7, #4]
+ 649              		.loc 1 421 0 discriminator 3
+ 650 0058 FB68     		ldr	r3, [r7, #12]
+ 651 005a 5B68     		ldr	r3, [r3, #4]	@ unaligned
+ 652 005c 7B60     		str	r3, [r7, #4]
  422:Generated_Source\PSoC5/cyfitter_cfg.c **** 			uint16 CYDATA numBytes = mc->size;
- 671              		.loc 1 422 0 discriminator 3
- 672 006e FB68     		ldr	r3, [r7, #12]
- 673 0070 1A7A     		ldrb	r2, [r3, #8]	@ zero_extendqisi2
- 674 0072 5B7A     		ldrb	r3, [r3, #9]	@ zero_extendqisi2
- 675 0074 1B02     		lsls	r3, r3, #8
- 676 0076 1343     		orrs	r3, r3, r2
- 677 0078 7B80     		strh	r3, [r7, #2]	@ movhi
+ 653              		.loc 1 422 0 discriminator 3
+ARM GAS  C:\Users\JENNEW~1\AppData\Local\Temp\ccsNPYyj.s 			page 20
+
+
+ 654 005e FB68     		ldr	r3, [r7, #12]
+ 655 0060 1A7A     		ldrb	r2, [r3, #8]	@ zero_extendqisi2
+ 656 0062 5B7A     		ldrb	r3, [r3, #9]	@ zero_extendqisi2
+ 657 0064 1B02     		lsls	r3, r3, #8
+ 658 0066 1343     		orrs	r3, r3, r2
+ 659 0068 7B80     		strh	r3, [r7, #2]	@ movhi
  423:Generated_Source\PSoC5/cyfitter_cfg.c **** 			CYCONFIGCPY(destPtr, srcPtr, numBytes);
- 678              		.loc 1 423 0 discriminator 3
- 679 007a 7B88     		ldrh	r3, [r7, #2]
- 680 007c 1A46     		mov	r2, r3
- 681 007e 7968     		ldr	r1, [r7, #4]
- 682 0080 B868     		ldr	r0, [r7, #8]
- 683 0082 FFF7FEFF 		bl	CYCONFIGCPY
- 684              	.LBE5:
+ 660              		.loc 1 423 0 discriminator 3
+ 661 006a 7B88     		ldrh	r3, [r7, #2]
+ 662 006c 1A46     		mov	r2, r3
+ 663 006e 7968     		ldr	r1, [r7, #4]
+ 664 0070 B868     		ldr	r0, [r7, #8]
+ 665 0072 FFF7FEFF 		bl	CYCONFIGCPY
+ 666              	.LBE5:
  417:Generated_Source\PSoC5/cyfitter_cfg.c **** 		{
- 685              		.loc 1 417 0 discriminator 3
- 686 0086 FB7D     		ldrb	r3, [r7, #23]	@ zero_extendqisi2
- 687 0088 0133     		adds	r3, r3, #1
- 688 008a FB75     		strb	r3, [r7, #23]
- 689              	.L29:
+ 667              		.loc 1 417 0 discriminator 3
+ 668 0076 FB7D     		ldrb	r3, [r7, #23]	@ zero_extendqisi2
+ 669 0078 0133     		adds	r3, r3, #1
+ 670 007a FB75     		strb	r3, [r7, #23]
+ 671              	.L29:
  417:Generated_Source\PSoC5/cyfitter_cfg.c **** 		{
- 690              		.loc 1 417 0 is_stmt 0 discriminator 1
- 691 008c FB7D     		ldrb	r3, [r7, #23]	@ zero_extendqisi2
- 692 008e 002B     		cmp	r3, #0
- 693 0090 DFD0     		beq	.L30
+ 672              		.loc 1 417 0 is_stmt 0 discriminator 1
+ 673 007c FB7D     		ldrb	r3, [r7, #23]	@ zero_extendqisi2
+ 674 007e 012B     		cmp	r3, #1
+ 675 0080 DFD9     		bls	.L30
  424:Generated_Source\PSoC5/cyfitter_cfg.c **** 		}
  425:Generated_Source\PSoC5/cyfitter_cfg.c **** 
  426:Generated_Source\PSoC5/cyfitter_cfg.c **** 		cfg_write_bytes32(cy_cfg_addr_table, cy_cfg_data_table);
- 694              		.loc 1 426 0 is_stmt 1
- 695 0092 3249     		ldr	r1, .L31+12
- 696 0094 4FF09040 		mov	r0, #1207959552
- 697 0098 FFF7FEFF 		bl	cfg_write_bytes32
+ 676              		.loc 1 426 0 is_stmt 1
+ 677 0082 3149     		ldr	r1, .L31+8
+ 678 0084 4FF09040 		mov	r0, #1207959552
+ 679 0088 FFF7FEFF 		bl	cfg_write_bytes32
  427:Generated_Source\PSoC5/cyfitter_cfg.c **** 
  428:Generated_Source\PSoC5/cyfitter_cfg.c **** 		/* Enable digital routing */
  429:Generated_Source\PSoC5/cyfitter_cfg.c **** 		CY_SET_XTND_REG8((void CYFAR *)CYREG_BCTL0_BANK_CTL, CY_GET_XTND_REG8((void CYFAR *)CYREG_BCTL0_B
- 698              		.loc 1 429 0
- 699 009c 304A     		ldr	r2, .L31+16
- 700 009e 304B     		ldr	r3, .L31+16
- 701 00a0 1B78     		ldrb	r3, [r3]
-ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccOfPsew.s 			page 21
-
-
- 702 00a2 DBB2     		uxtb	r3, r3
- 703 00a4 43F00203 		orr	r3, r3, #2
- 704 00a8 DBB2     		uxtb	r3, r3
- 705 00aa 1370     		strb	r3, [r2]
+ 680              		.loc 1 429 0
+ 681 008c 2F4A     		ldr	r2, .L31+12
+ 682 008e 2F4B     		ldr	r3, .L31+12
+ 683 0090 1B78     		ldrb	r3, [r3]
+ 684 0092 DBB2     		uxtb	r3, r3
+ 685 0094 43F00203 		orr	r3, r3, #2
+ 686 0098 DBB2     		uxtb	r3, r3
+ 687 009a 1370     		strb	r3, [r2]
  430:Generated_Source\PSoC5/cyfitter_cfg.c **** 		CY_SET_XTND_REG8((void CYFAR *)CYREG_BCTL1_BANK_CTL, CY_GET_XTND_REG8((void CYFAR *)CYREG_BCTL1_B
- 706              		.loc 1 430 0
- 707 00ac 2D4A     		ldr	r2, .L31+20
- 708 00ae 2D4B     		ldr	r3, .L31+20
- 709 00b0 1B78     		ldrb	r3, [r3]
- 710 00b2 DBB2     		uxtb	r3, r3
- 711 00b4 43F00203 		orr	r3, r3, #2
- 712 00b8 DBB2     		uxtb	r3, r3
- 713 00ba 1370     		strb	r3, [r2]
+ 688              		.loc 1 430 0
+ 689 009c 2C4A     		ldr	r2, .L31+16
+ 690 009e 2C4B     		ldr	r3, .L31+16
+ 691 00a0 1B78     		ldrb	r3, [r3]
+ 692 00a2 DBB2     		uxtb	r3, r3
+ 693 00a4 43F00203 		orr	r3, r3, #2
+ 694 00a8 DBB2     		uxtb	r3, r3
+ 695 00aa 1370     		strb	r3, [r2]
  431:Generated_Source\PSoC5/cyfitter_cfg.c **** 
  432:Generated_Source\PSoC5/cyfitter_cfg.c **** 		/* Enable UDB array */
  433:Generated_Source\PSoC5/cyfitter_cfg.c **** 		CY_SET_XTND_REG8((void CYFAR *)CYREG_PM_ACT_CFG0, CY_GET_XTND_REG8((void CYFAR *)CYREG_PM_ACT_CFG
- 714              		.loc 1 433 0
- 715 00bc 2A4A     		ldr	r2, .L31+24
- 716 00be 2A4B     		ldr	r3, .L31+24
- 717 00c0 1B78     		ldrb	r3, [r3]
- 718 00c2 DBB2     		uxtb	r3, r3
- 719 00c4 43F04003 		orr	r3, r3, #64
- 720 00c8 DBB2     		uxtb	r3, r3
- 721 00ca 1370     		strb	r3, [r2]
+ 696              		.loc 1 433 0
+ 697 00ac 294A     		ldr	r2, .L31+20
+ARM GAS  C:\Users\JENNEW~1\AppData\Local\Temp\ccsNPYyj.s 			page 21
+
+
+ 698 00ae 294B     		ldr	r3, .L31+20
+ 699 00b0 1B78     		ldrb	r3, [r3]
+ 700 00b2 DBB2     		uxtb	r3, r3
+ 701 00b4 43F04003 		orr	r3, r3, #64
+ 702 00b8 DBB2     		uxtb	r3, r3
+ 703 00ba 1370     		strb	r3, [r2]
  434:Generated_Source\PSoC5/cyfitter_cfg.c **** 		CY_SET_XTND_REG8((void CYFAR *)CYREG_PM_AVAIL_CR2, CY_GET_XTND_REG8((void CYFAR *)CYREG_PM_AVAIL_
- 722              		.loc 1 434 0
- 723 00cc 274A     		ldr	r2, .L31+28
- 724 00ce 274B     		ldr	r3, .L31+28
- 725 00d0 1B78     		ldrb	r3, [r3]
- 726 00d2 DBB2     		uxtb	r3, r3
- 727 00d4 43F01003 		orr	r3, r3, #16
- 728 00d8 DBB2     		uxtb	r3, r3
- 729 00da 1370     		strb	r3, [r2]
- 730              	.LBE3:
+ 704              		.loc 1 434 0
+ 705 00bc 264A     		ldr	r2, .L31+24
+ 706 00be 264B     		ldr	r3, .L31+24
+ 707 00c0 1B78     		ldrb	r3, [r3]
+ 708 00c2 DBB2     		uxtb	r3, r3
+ 709 00c4 43F01003 		orr	r3, r3, #16
+ 710 00c8 DBB2     		uxtb	r3, r3
+ 711 00ca 1370     		strb	r3, [r2]
+ 712              	.LBE3:
  435:Generated_Source\PSoC5/cyfitter_cfg.c **** 	}
  436:Generated_Source\PSoC5/cyfitter_cfg.c **** 
  437:Generated_Source\PSoC5/cyfitter_cfg.c **** 
  438:Generated_Source\PSoC5/cyfitter_cfg.c **** 	/* Perform second pass device configuration. These items must be configured in specific order afte
  439:Generated_Source\PSoC5/cyfitter_cfg.c **** 	CYCONFIGCPY((void CYFAR *)(CYREG_PRT0_DM0), (const void CYFAR *)(BS_IOPINS0_0_VAL), 8u);
- 731              		.loc 1 439 0
- 732 00dc 0822     		movs	r2, #8
- 733 00de 2449     		ldr	r1, .L31+32
- 734 00e0 2448     		ldr	r0, .L31+36
- 735 00e2 FFF7FEFF 		bl	CYCONFIGCPY
+ 713              		.loc 1 439 0
+ 714 00cc 0822     		movs	r2, #8
+ 715 00ce 2349     		ldr	r1, .L31+28
+ 716 00d0 2348     		ldr	r0, .L31+32
+ 717 00d2 FFF7FEFF 		bl	CYCONFIGCPY
  440:Generated_Source\PSoC5/cyfitter_cfg.c **** 	CYCONFIGCPY((void CYFAR *)(CYREG_PRT12_DR), (const void CYFAR *)(BS_IOPINS0_7_VAL), 10u);
- 736              		.loc 1 440 0
- 737 00e6 0A22     		movs	r2, #10
- 738 00e8 2349     		ldr	r1, .L31+40
- 739 00ea 2448     		ldr	r0, .L31+44
- 740 00ec FFF7FEFF 		bl	CYCONFIGCPY
+ 718              		.loc 1 440 0
+ 719 00d6 0A22     		movs	r2, #10
+ 720 00d8 2249     		ldr	r1, .L31+36
+ 721 00da 2348     		ldr	r0, .L31+40
+ 722 00dc FFF7FEFF 		bl	CYCONFIGCPY
  441:Generated_Source\PSoC5/cyfitter_cfg.c **** 	CYCONFIGCPY((void CYFAR *)(CYREG_PRT12_DR + 0x0000000Bu), (const void CYFAR *)(BS_IOPINS1_7_VAL), 
- 741              		.loc 1 441 0
- 742 00f0 0522     		movs	r2, #5
- 743 00f2 2349     		ldr	r1, .L31+48
- 744 00f4 2348     		ldr	r0, .L31+52
- 745 00f6 FFF7FEFF 		bl	CYCONFIGCPY
+ 723              		.loc 1 441 0
+ 724 00e0 0522     		movs	r2, #5
+ 725 00e2 2249     		ldr	r1, .L31+44
+ 726 00e4 2248     		ldr	r0, .L31+48
+ 727 00e6 FFF7FEFF 		bl	CYCONFIGCPY
  442:Generated_Source\PSoC5/cyfitter_cfg.c **** 	CYCONFIGCPY((void CYFAR *)(CYREG_PRT15_DR), (const void CYFAR *)(BS_IOPINS0_8_VAL), 10u);
-ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccOfPsew.s 			page 22
-
-
- 746              		.loc 1 442 0
- 747 00fa 0A22     		movs	r2, #10
- 748 00fc 2249     		ldr	r1, .L31+56
- 749 00fe 2348     		ldr	r0, .L31+60
- 750 0100 FFF7FEFF 		bl	CYCONFIGCPY
+ 728              		.loc 1 442 0
+ 729 00ea 0A22     		movs	r2, #10
+ 730 00ec 2149     		ldr	r1, .L31+52
+ 731 00ee 2248     		ldr	r0, .L31+56
+ 732 00f0 FFF7FEFF 		bl	CYCONFIGCPY
  443:Generated_Source\PSoC5/cyfitter_cfg.c **** 	CYCONFIGCPY((void CYFAR *)(CYREG_PRT1_DM0), (const void CYFAR *)(BS_IOPINS0_1_VAL), 8u);
- 751              		.loc 1 443 0
- 752 0104 0822     		movs	r2, #8
- 753 0106 2249     		ldr	r1, .L31+64
- 754 0108 2248     		ldr	r0, .L31+68
- 755 010a FFF7FEFF 		bl	CYCONFIGCPY
+ 733              		.loc 1 443 0
+ 734 00f4 0822     		movs	r2, #8
+ 735 00f6 2149     		ldr	r1, .L31+60
+ 736 00f8 2148     		ldr	r0, .L31+64
+ 737 00fa FFF7FEFF 		bl	CYCONFIGCPY
  444:Generated_Source\PSoC5/cyfitter_cfg.c **** 	CYCONFIGCPY((void CYFAR *)(CYREG_PRT2_DM0), (const void CYFAR *)(BS_IOPINS0_2_VAL), 8u);
- 756              		.loc 1 444 0
- 757 010e 0822     		movs	r2, #8
- 758 0110 2149     		ldr	r1, .L31+72
- 759 0112 2248     		ldr	r0, .L31+76
- 760 0114 FFF7FEFF 		bl	CYCONFIGCPY
+ 738              		.loc 1 444 0
+ 739 00fe 0822     		movs	r2, #8
+ 740 0100 2049     		ldr	r1, .L31+68
+ 741 0102 2148     		ldr	r0, .L31+72
+ 742 0104 FFF7FEFF 		bl	CYCONFIGCPY
  445:Generated_Source\PSoC5/cyfitter_cfg.c **** 	/* Switch Boost to the precision bandgap reference from its internal reference */
+ARM GAS  C:\Users\JENNEW~1\AppData\Local\Temp\ccsNPYyj.s 			page 22
+
+
  446:Generated_Source\PSoC5/cyfitter_cfg.c **** 	CY_SET_REG8((void CYXDATA *)CYREG_BOOST_CR2, (CY_GET_REG8((void CYXDATA *)CYREG_BOOST_CR2) | 0x08u
- 761              		.loc 1 446 0
- 762 0118 214A     		ldr	r2, .L31+80
- 763 011a 214B     		ldr	r3, .L31+80
- 764 011c 1B78     		ldrb	r3, [r3]
- 765 011e DBB2     		uxtb	r3, r3
- 766 0120 43F00803 		orr	r3, r3, #8
- 767 0124 DBB2     		uxtb	r3, r3
- 768 0126 1370     		strb	r3, [r2]
+ 743              		.loc 1 446 0
+ 744 0108 204A     		ldr	r2, .L31+76
+ 745 010a 204B     		ldr	r3, .L31+76
+ 746 010c 1B78     		ldrb	r3, [r3]
+ 747 010e DBB2     		uxtb	r3, r3
+ 748 0110 43F00803 		orr	r3, r3, #8
+ 749 0114 DBB2     		uxtb	r3, r3
+ 750 0116 1370     		strb	r3, [r2]
  447:Generated_Source\PSoC5/cyfitter_cfg.c **** 
  448:Generated_Source\PSoC5/cyfitter_cfg.c **** 	/* Set Flash Cycles based on max possible frequency in case a glitch occurs during ClockSetup(). *
  449:Generated_Source\PSoC5/cyfitter_cfg.c **** 	CY_SET_XTND_REG8((void CYFAR *)(CYREG_CACHE_CC_CTL), (((CYDEV_INSTRUCT_CACHE_ENABLED) != 0) ? 0x61
- 769              		.loc 1 449 0
- 770 0128 1E4B     		ldr	r3, .L31+84
- 771 012a 6022     		movs	r2, #96
- 772 012c 1A70     		strb	r2, [r3]
+ 751              		.loc 1 449 0
+ 752 0118 1D4B     		ldr	r3, .L31+80
+ 753 011a 6022     		movs	r2, #96
+ 754 011c 1A70     		strb	r2, [r3]
  450:Generated_Source\PSoC5/cyfitter_cfg.c **** 	/* Setup clocks based on selections from Clock DWR */
  451:Generated_Source\PSoC5/cyfitter_cfg.c **** 	ClockSetup();
- 773              		.loc 1 451 0
- 774 012e FFF7FEFF 		bl	ClockSetup
+ 755              		.loc 1 451 0
+ 756 011e FFF7FEFF 		bl	ClockSetup
  452:Generated_Source\PSoC5/cyfitter_cfg.c **** 	/* Set Flash Cycles based on newly configured 24.00MHz Bus Clock. */
  453:Generated_Source\PSoC5/cyfitter_cfg.c **** 	CY_SET_XTND_REG8((void CYFAR *)(CYREG_CACHE_CC_CTL), (((CYDEV_INSTRUCT_CACHE_ENABLED) != 0) ? 0x81
- 775              		.loc 1 453 0
- 776 0132 1C4B     		ldr	r3, .L31+84
- 777 0134 8022     		movs	r2, #128
- 778 0136 1A70     		strb	r2, [r3]
+ 757              		.loc 1 453 0
+ 758 0122 1B4B     		ldr	r3, .L31+80
+ 759 0124 8022     		movs	r2, #128
+ 760 0126 1A70     		strb	r2, [r3]
  454:Generated_Source\PSoC5/cyfitter_cfg.c **** 
  455:Generated_Source\PSoC5/cyfitter_cfg.c **** 	/* Perform basic analog initialization to defaults */
  456:Generated_Source\PSoC5/cyfitter_cfg.c **** 	AnalogSetDefault();
- 779              		.loc 1 456 0
- 780 0138 FFF7FEFF 		bl	AnalogSetDefault
+ 761              		.loc 1 456 0
+ 762 0128 FFF7FEFF 		bl	AnalogSetDefault
  457:Generated_Source\PSoC5/cyfitter_cfg.c **** 
  458:Generated_Source\PSoC5/cyfitter_cfg.c **** 	/* Configure alternate active mode */
  459:Generated_Source\PSoC5/cyfitter_cfg.c **** 	CYCONFIGCPY((void CYFAR *)CYDEV_PM_STBY_BASE, (const void CYFAR *)CYDEV_PM_ACT_BASE, 14u);
- 781              		.loc 1 459 0
- 782 013c 0E22     		movs	r2, #14
- 783 013e 0A49     		ldr	r1, .L31+24
- 784 0140 1948     		ldr	r0, .L31+88
- 785 0142 FFF7FEFF 		bl	CYCONFIGCPY
-ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccOfPsew.s 			page 23
-
-
+ 763              		.loc 1 459 0
+ 764 012c 0E22     		movs	r2, #14
+ 765 012e 0949     		ldr	r1, .L31+20
+ 766 0130 1848     		ldr	r0, .L31+84
+ 767 0132 FFF7FEFF 		bl	CYCONFIGCPY
  460:Generated_Source\PSoC5/cyfitter_cfg.c **** }
- 786              		.loc 1 460 0
- 787 0146 00BF     		nop
- 788 0148 1837     		adds	r7, r7, #24
- 789              		.cfi_def_cfa_offset 8
- 790 014a BD46     		mov	sp, r7
- 791              		.cfi_def_cfa_register 13
- 792              		@ sp needed
- 793 014c 80BD     		pop	{r7, pc}
- 794              	.L32:
- 795 014e 00BF     		.align	2
- 796              	.L31:
- 797 0150 E8460040 		.word	1073759976
- 798 0154 00000000 		.word	cfg_memset_list.5018
- 799 0158 2C000000 		.word	cfg_memcpy_list.5019
- 800 015c 90000048 		.word	1207959696
- 801 0160 03500140 		.word	1073827843
- 802 0164 13500140 		.word	1073827859
- 803 0168 A0430040 		.word	1073759136
- 804 016c C2430040 		.word	1073759170
- 805 0170 7C070048 		.word	1207961468
- 806 0174 02510040 		.word	1073762562
- 807 0178 84070048 		.word	1207961476
- 808 017c C0510040 		.word	1073762752
- 809 0180 90070048 		.word	1207961488
- 810 0184 CB510040 		.word	1073762763
- 811 0188 98070048 		.word	1207961496
- 812 018c F0510040 		.word	1073762800
- 813 0190 A4070048 		.word	1207961508
- 814 0194 12510040 		.word	1073762578
- 815 0198 AC070048 		.word	1207961516
- 816 019c 22510040 		.word	1073762594
- 817 01a0 22430040 		.word	1073759010
- 818 01a4 00480040 		.word	1073760256
- 819 01a8 B0430040 		.word	1073759152
- 820              		.cfi_endproc
- 821              	.LFE8:
- 822              		.size	cyfitter_cfg, .-cyfitter_cfg
- 823              		.section	.rodata
- 824              		.align	2
- 825              		.type	cfg_memset_list.5018, %object
- 826              		.size	cfg_memset_list.5018, 42
- 827              	cfg_memset_list.5018:
- 828 0000 004F0040 		.word	1073762048
- 829 0004 0C00     		.short	12
- 830 0006 30510040 		.4byte	1073762608
- 831 000a 4000     		.short	64
- 832 000c 00000140 		.word	1073807360
- 833 0010 0010     		.short	4096
- 834 0012 00140140 		.4byte	1073812480
- 835 0016 0008     		.short	2048
- 836 0018 00400140 		.word	1073823744
- 837 001c 000A     		.short	2560
- 838 001e 004C0140 		.4byte	1073826816
- 839 0022 0002     		.short	512
- 840 0024 00500140 		.word	1073827840
- 841 0028 2000     		.short	32
-ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccOfPsew.s 			page 24
+ 768              		.loc 1 460 0
+ 769 0136 00BF     		nop
+ 770 0138 1837     		adds	r7, r7, #24
+ 771              		.cfi_def_cfa_offset 8
+ 772 013a BD46     		mov	sp, r7
+ 773              		.cfi_def_cfa_register 13
+ 774              		@ sp needed
+ 775 013c 80BD     		pop	{r7, pc}
+ 776              	.L32:
+ 777 013e 00BF     		.align	2
+ 778              	.L31:
+ 779 0140 00000000 		.word	cfg_memset_list.5018
+ 780 0144 30000000 		.word	cfg_memcpy_list.5019
+ 781 0148 78000048 		.word	1207959672
+ 782 014c 03500140 		.word	1073827843
+ 783 0150 13500140 		.word	1073827859
+ 784 0154 A0430040 		.word	1073759136
+ARM GAS  C:\Users\JENNEW~1\AppData\Local\Temp\ccsNPYyj.s 			page 23
 
 
- 842 002a 0000     		.align	2
- 843              		.type	cfg_memcpy_list.5019, %object
- 844              		.size	cfg_memcpy_list.5019, 10
- 845              	cfg_memcpy_list.5019:
- 846 002c 60520040 		.word	1073762912
- 847 0030 74070048 		.word	1207961460
- 848 0034 0600     		.short	6
- 849              		.text
- 850              	.Letext0:
- 851              		.file 2 "c:\\program files (x86)\\cypress\\psoc creator\\4.4\\psoc creator\\import\\gnu\\arm\\5.4.
- 852              		.file 3 "Generated_Source\\PSoC5\\cytypes.h"
- 853              		.section	.debug_info,"",%progbits
- 854              	.Ldebug_info0:
- 855 0000 4E040000 		.4byte	0x44e
- 856 0004 0400     		.2byte	0x4
- 857 0006 00000000 		.4byte	.Ldebug_abbrev0
- 858 000a 04       		.byte	0x4
- 859 000b 01       		.uleb128 0x1
- 860 000c 6C000000 		.4byte	.LASF50
- 861 0010 0C       		.byte	0xc
- 862 0011 0B010000 		.4byte	.LASF51
- 863 0015 00000000 		.4byte	.LASF52
- 864 0019 00000000 		.4byte	.Ldebug_ranges0+0
- 865 001d 00000000 		.4byte	0
- 866 0021 00000000 		.4byte	.Ldebug_line0
- 867 0025 02       		.uleb128 0x2
- 868 0026 04       		.byte	0x4
- 869 0027 05       		.byte	0x5
- 870 0028 696E7400 		.ascii	"int\000"
- 871 002c 03       		.uleb128 0x3
- 872 002d 65000000 		.4byte	.LASF12
- 873 0031 02       		.byte	0x2
- 874 0032 D8       		.byte	0xd8
- 875 0033 37000000 		.4byte	0x37
- 876 0037 04       		.uleb128 0x4
- 877 0038 04       		.byte	0x4
- 878 0039 07       		.byte	0x7
- 879 003a 70020000 		.4byte	.LASF0
- 880 003e 04       		.uleb128 0x4
- 881 003f 08       		.byte	0x8
- 882 0040 05       		.byte	0x5
- 883 0041 BB020000 		.4byte	.LASF1
- 884 0045 04       		.uleb128 0x4
- 885 0046 08       		.byte	0x8
- 886 0047 04       		.byte	0x4
- 887 0048 1E030000 		.4byte	.LASF2
- 888 004c 04       		.uleb128 0x4
- 889 004d 01       		.byte	0x1
- 890 004e 06       		.byte	0x6
- 891 004f 2A030000 		.4byte	.LASF3
- 892 0053 04       		.uleb128 0x4
- 893 0054 01       		.byte	0x1
- 894 0055 08       		.byte	0x8
- 895 0056 62020000 		.4byte	.LASF4
- 896 005a 04       		.uleb128 0x4
- 897 005b 02       		.byte	0x2
- 898 005c 05       		.byte	0x5
-ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccOfPsew.s 			page 25
+ 785 0158 C2430040 		.word	1073759170
+ 786 015c E4060048 		.word	1207961316
+ 787 0160 02510040 		.word	1073762562
+ 788 0164 EC060048 		.word	1207961324
+ 789 0168 C0510040 		.word	1073762752
+ 790 016c F8060048 		.word	1207961336
+ 791 0170 CB510040 		.word	1073762763
+ 792 0174 00070048 		.word	1207961344
+ 793 0178 F0510040 		.word	1073762800
+ 794 017c 0C070048 		.word	1207961356
+ 795 0180 12510040 		.word	1073762578
+ 796 0184 14070048 		.word	1207961364
+ 797 0188 22510040 		.word	1073762594
+ 798 018c 22430040 		.word	1073759010
+ 799 0190 00480040 		.word	1073760256
+ 800 0194 B0430040 		.word	1073759152
+ 801              		.cfi_endproc
+ 802              	.LFE8:
+ 803              		.size	cyfitter_cfg, .-cyfitter_cfg
+ 804              		.section	.rodata
+ 805              		.align	2
+ 806              		.type	cfg_memset_list.5018, %object
+ 807              		.size	cfg_memset_list.5018, 48
+ 808              	cfg_memset_list.5018:
+ 809 0000 004F0040 		.word	1073762048
+ 810 0004 0C00     		.short	12
+ 811 0006 30510040 		.4byte	1073762608
+ 812 000a 4000     		.short	64
+ 813 000c 00000140 		.word	1073807360
+ 814 0010 0004     		.short	1024
+ 815 0012 80040140 		.4byte	1073808512
+ 816 0016 800B     		.short	2944
+ 817 0018 00140140 		.word	1073812480
+ 818 001c 0008     		.short	2048
+ 819 001e 00400140 		.4byte	1073823744
+ 820 0022 000A     		.short	2560
+ 821 0024 004C0140 		.word	1073826816
+ 822 0028 0002     		.short	512
+ 823 002a 00500140 		.4byte	1073827840
+ 824 002e 2000     		.short	32
+ 825              		.align	2
+ 826              		.type	cfg_memcpy_list.5019, %object
+ 827              		.size	cfg_memcpy_list.5019, 20
+ 828              	cfg_memcpy_list.5019:
+ 829 0030 60520040 		.word	1073762912
+ 830 0034 5C060048 		.word	1207961180
+ 831 0038 0600     		.short	6
+ 832 003a 00040140 		.4byte	1073808384
+ 833 003e 64060048 		.4byte	1207961188
+ 834 0042 8000     		.short	128
+ 835              		.text
+ 836              	.Letext0:
+ 837              		.file 2 "c:\\program files (x86)\\cypress\\psoc creator\\4.4\\psoc creator\\import\\gnu\\arm\\5.4.
+ 838              		.file 3 "Generated_Source\\PSoC5\\cytypes.h"
+ 839              		.section	.debug_info,"",%progbits
+ 840              	.Ldebug_info0:
+ 841 0000 4E040000 		.4byte	0x44e
+ARM GAS  C:\Users\JENNEW~1\AppData\Local\Temp\ccsNPYyj.s 			page 24
 
 
- 899 005d EB020000 		.4byte	.LASF5
- 900 0061 04       		.uleb128 0x4
- 901 0062 02       		.byte	0x2
- 902 0063 07       		.byte	0x7
- 903 0064 58010000 		.4byte	.LASF6
- 904 0068 04       		.uleb128 0x4
- 905 0069 04       		.byte	0x4
- 906 006a 05       		.byte	0x5
- 907 006b 10030000 		.4byte	.LASF7
- 908 006f 04       		.uleb128 0x4
- 909 0070 04       		.byte	0x4
- 910 0071 07       		.byte	0x7
- 911 0072 CE010000 		.4byte	.LASF8
- 912 0076 04       		.uleb128 0x4
- 913 0077 08       		.byte	0x8
- 914 0078 07       		.byte	0x7
- 915 0079 85020000 		.4byte	.LASF9
- 916 007d 04       		.uleb128 0x4
- 917 007e 04       		.byte	0x4
- 918 007f 07       		.byte	0x7
- 919 0080 B2020000 		.4byte	.LASF10
- 920 0084 05       		.uleb128 0x5
- 921 0085 04       		.byte	0x4
- 922 0086 04       		.uleb128 0x4
- 923 0087 01       		.byte	0x1
- 924 0088 08       		.byte	0x8
- 925 0089 19030000 		.4byte	.LASF11
- 926 008d 06       		.uleb128 0x6
- 927 008e E0010000 		.4byte	.LASF13
- 928 0092 03       		.byte	0x3
- 929 0093 E901     		.2byte	0x1e9
- 930 0095 53000000 		.4byte	0x53
- 931 0099 06       		.uleb128 0x6
- 932 009a 3F020000 		.4byte	.LASF14
- 933 009e 03       		.byte	0x3
- 934 009f EA01     		.2byte	0x1ea
- 935 00a1 61000000 		.4byte	0x61
- 936 00a5 06       		.uleb128 0x6
- 937 00a6 5B020000 		.4byte	.LASF15
- 938 00aa 03       		.byte	0x3
- 939 00ab EB01     		.2byte	0x1eb
- 940 00ad 6F000000 		.4byte	0x6f
- 941 00b1 04       		.uleb128 0x4
- 942 00b2 04       		.byte	0x4
- 943 00b3 04       		.byte	0x4
- 944 00b4 95010000 		.4byte	.LASF16
- 945 00b8 04       		.uleb128 0x4
- 946 00b9 08       		.byte	0x8
- 947 00ba 04       		.byte	0x4
- 948 00bb 0E020000 		.4byte	.LASF17
- 949 00bf 06       		.uleb128 0x6
- 950 00c0 C9010000 		.4byte	.LASF18
- 951 00c4 03       		.byte	0x3
- 952 00c5 9302     		.2byte	0x293
- 953 00c7 CB000000 		.4byte	0xcb
- 954 00cb 07       		.uleb128 0x7
- 955 00cc 8D000000 		.4byte	0x8d
-ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccOfPsew.s 			page 26
+ 842 0004 0400     		.2byte	0x4
+ 843 0006 00000000 		.4byte	.Ldebug_abbrev0
+ 844 000a 04       		.byte	0x4
+ 845 000b 01       		.uleb128 0x1
+ 846 000c 0D000000 		.4byte	.LASF50
+ 847 0010 0C       		.byte	0xc
+ 848 0011 AC000000 		.4byte	.LASF51
+ 849 0015 C8010000 		.4byte	.LASF52
+ 850 0019 00000000 		.4byte	.Ldebug_ranges0+0
+ 851 001d 00000000 		.4byte	0
+ 852 0021 00000000 		.4byte	.Ldebug_line0
+ 853 0025 02       		.uleb128 0x2
+ 854 0026 04       		.byte	0x4
+ 855 0027 05       		.byte	0x5
+ 856 0028 696E7400 		.ascii	"int\000"
+ 857 002c 03       		.uleb128 0x3
+ 858 002d 06000000 		.4byte	.LASF12
+ 859 0031 02       		.byte	0x2
+ 860 0032 D8       		.byte	0xd8
+ 861 0033 37000000 		.4byte	0x37
+ 862 0037 04       		.uleb128 0x4
+ 863 0038 04       		.byte	0x4
+ 864 0039 07       		.byte	0x7
+ 865 003a 6D020000 		.4byte	.LASF0
+ 866 003e 04       		.uleb128 0x4
+ 867 003f 08       		.byte	0x8
+ 868 0040 05       		.byte	0x5
+ 869 0041 C5020000 		.4byte	.LASF1
+ 870 0045 04       		.uleb128 0x4
+ 871 0046 08       		.byte	0x8
+ 872 0047 04       		.byte	0x4
+ 873 0048 22030000 		.4byte	.LASF2
+ 874 004c 04       		.uleb128 0x4
+ 875 004d 01       		.byte	0x1
+ 876 004e 06       		.byte	0x6
+ 877 004f 2E030000 		.4byte	.LASF3
+ 878 0053 04       		.uleb128 0x4
+ 879 0054 01       		.byte	0x1
+ 880 0055 08       		.byte	0x8
+ 881 0056 5F020000 		.4byte	.LASF4
+ 882 005a 04       		.uleb128 0x4
+ 883 005b 02       		.byte	0x2
+ 884 005c 05       		.byte	0x5
+ 885 005d F5020000 		.4byte	.LASF5
+ 886 0061 04       		.uleb128 0x4
+ 887 0062 02       		.byte	0x2
+ 888 0063 07       		.byte	0x7
+ 889 0064 F9000000 		.4byte	.LASF6
+ 890 0068 04       		.uleb128 0x4
+ 891 0069 04       		.byte	0x4
+ 892 006a 05       		.byte	0x5
+ 893 006b 14030000 		.4byte	.LASF7
+ 894 006f 04       		.uleb128 0x4
+ 895 0070 04       		.byte	0x4
+ 896 0071 07       		.byte	0x7
+ 897 0072 6F010000 		.4byte	.LASF8
+ 898 0076 04       		.uleb128 0x4
+ARM GAS  C:\Users\JENNEW~1\AppData\Local\Temp\ccsNPYyj.s 			page 25
 
 
- 956 00d0 06       		.uleb128 0x6
- 957 00d1 F5020000 		.4byte	.LASF19
- 958 00d5 03       		.byte	0x3
- 959 00d6 9402     		.2byte	0x294
- 960 00d8 DC000000 		.4byte	0xdc
- 961 00dc 07       		.uleb128 0x7
- 962 00dd 99000000 		.4byte	0x99
- 963 00e1 08       		.uleb128 0x8
- 964 00e2 02       		.byte	0x2
- 965 00e3 01       		.byte	0x1
- 966 00e4 98       		.byte	0x98
- 967 00e5 02010000 		.4byte	0x102
- 968 00e9 09       		.uleb128 0x9
- 969 00ea E4020000 		.4byte	.LASF20
- 970 00ee 01       		.byte	0x1
- 971 00ef 9A       		.byte	0x9a
- 972 00f0 8D000000 		.4byte	0x8d
- 973 00f4 00       		.byte	0
- 974 00f5 09       		.uleb128 0x9
- 975 00f6 31010000 		.4byte	.LASF21
- 976 00fa 01       		.byte	0x1
- 977 00fb 9B       		.byte	0x9b
- 978 00fc 8D000000 		.4byte	0x8d
- 979 0100 01       		.byte	0x1
- 980 0101 00       		.byte	0
- 981 0102 03       		.uleb128 0x3
- 982 0103 D1020000 		.4byte	.LASF22
- 983 0107 01       		.byte	0x1
- 984 0108 9C       		.byte	0x9c
- 985 0109 E1000000 		.4byte	0xe1
- 986 010d 0A       		.uleb128 0xa
- 987 010e E6010000 		.4byte	.LASF23
- 988 0112 01       		.byte	0x1
- 989 0113 4D       		.byte	0x4d
- 990 0114 00000000 		.4byte	.LFB0
- 991 0118 1C000000 		.4byte	.LFE0-.LFB0
- 992 011c 01       		.uleb128 0x1
- 993 011d 9C       		.byte	0x9c
- 994 011e 3B010000 		.4byte	0x13b
- 995 0122 0B       		.uleb128 0xb
- 996 0123 7300     		.ascii	"s\000"
- 997 0125 01       		.byte	0x1
- 998 0126 4D       		.byte	0x4d
- 999 0127 84000000 		.4byte	0x84
- 1000 012b 02       		.uleb128 0x2
- 1001 012c 91       		.byte	0x91
- 1002 012d 74       		.sleb128 -12
- 1003 012e 0B       		.uleb128 0xb
- 1004 012f 6E00     		.ascii	"n\000"
- 1005 0131 01       		.byte	0x1
- 1006 0132 4D       		.byte	0x4d
- 1007 0133 2C000000 		.4byte	0x2c
- 1008 0137 02       		.uleb128 0x2
- 1009 0138 91       		.byte	0x91
- 1010 0139 70       		.sleb128 -16
- 1011 013a 00       		.byte	0
- 1012 013b 0A       		.uleb128 0xa
-ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccOfPsew.s 			page 27
+ 899 0077 08       		.byte	0x8
+ 900 0078 07       		.byte	0x7
+ 901 0079 8F020000 		.4byte	.LASF9
+ 902 007d 04       		.uleb128 0x4
+ 903 007e 04       		.byte	0x4
+ 904 007f 07       		.byte	0x7
+ 905 0080 BC020000 		.4byte	.LASF10
+ 906 0084 05       		.uleb128 0x5
+ 907 0085 04       		.byte	0x4
+ 908 0086 04       		.uleb128 0x4
+ 909 0087 01       		.byte	0x1
+ 910 0088 08       		.byte	0x8
+ 911 0089 1D030000 		.4byte	.LASF11
+ 912 008d 06       		.uleb128 0x6
+ 913 008e 81010000 		.4byte	.LASF13
+ 914 0092 03       		.byte	0x3
+ 915 0093 E901     		.2byte	0x1e9
+ 916 0095 53000000 		.4byte	0x53
+ 917 0099 06       		.uleb128 0x6
+ 918 009a 3C020000 		.4byte	.LASF14
+ 919 009e 03       		.byte	0x3
+ 920 009f EA01     		.2byte	0x1ea
+ 921 00a1 61000000 		.4byte	0x61
+ 922 00a5 06       		.uleb128 0x6
+ 923 00a6 58020000 		.4byte	.LASF15
+ 924 00aa 03       		.byte	0x3
+ 925 00ab EB01     		.2byte	0x1eb
+ 926 00ad 6F000000 		.4byte	0x6f
+ 927 00b1 04       		.uleb128 0x4
+ 928 00b2 04       		.byte	0x4
+ 929 00b3 04       		.byte	0x4
+ 930 00b4 36010000 		.4byte	.LASF16
+ 931 00b8 04       		.uleb128 0x4
+ 932 00b9 08       		.byte	0x8
+ 933 00ba 04       		.byte	0x4
+ 934 00bb AF010000 		.4byte	.LASF17
+ 935 00bf 06       		.uleb128 0x6
+ 936 00c0 6A010000 		.4byte	.LASF18
+ 937 00c4 03       		.byte	0x3
+ 938 00c5 9302     		.2byte	0x293
+ 939 00c7 CB000000 		.4byte	0xcb
+ 940 00cb 07       		.uleb128 0x7
+ 941 00cc 8D000000 		.4byte	0x8d
+ 942 00d0 06       		.uleb128 0x6
+ 943 00d1 00000000 		.4byte	.LASF19
+ 944 00d5 03       		.byte	0x3
+ 945 00d6 9402     		.2byte	0x294
+ 946 00d8 DC000000 		.4byte	0xdc
+ 947 00dc 07       		.uleb128 0x7
+ 948 00dd 99000000 		.4byte	0x99
+ 949 00e1 08       		.uleb128 0x8
+ 950 00e2 02       		.byte	0x2
+ 951 00e3 01       		.byte	0x1
+ 952 00e4 98       		.byte	0x98
+ 953 00e5 02010000 		.4byte	0x102
+ 954 00e9 09       		.uleb128 0x9
+ 955 00ea EE020000 		.4byte	.LASF20
+ARM GAS  C:\Users\JENNEW~1\AppData\Local\Temp\ccsNPYyj.s 			page 26
 
 
- 1013 013c 4F030000 		.4byte	.LASF24
- 1014 0140 01       		.byte	0x1
- 1015 0141 54       		.byte	0x54
- 1016 0142 00000000 		.4byte	.LFB1
- 1017 0146 1E000000 		.4byte	.LFE1-.LFB1
- 1018 014a 01       		.uleb128 0x1
- 1019 014b 9C       		.byte	0x9c
- 1020 014c 79010000 		.4byte	0x179
- 1021 0150 0C       		.uleb128 0xc
- 1022 0151 AF010000 		.4byte	.LASF25
- 1023 0155 01       		.byte	0x1
- 1024 0156 54       		.byte	0x54
- 1025 0157 84000000 		.4byte	0x84
- 1026 015b 02       		.uleb128 0x2
- 1027 015c 91       		.byte	0x91
- 1028 015d 74       		.sleb128 -12
- 1029 015e 0B       		.uleb128 0xb
- 1030 015f 73726300 		.ascii	"src\000"
- 1031 0163 01       		.byte	0x1
- 1032 0164 54       		.byte	0x54
- 1033 0165 79010000 		.4byte	0x179
- 1034 0169 02       		.uleb128 0x2
- 1035 016a 91       		.byte	0x91
- 1036 016b 70       		.sleb128 -16
- 1037 016c 0B       		.uleb128 0xb
- 1038 016d 6E00     		.ascii	"n\000"
- 1039 016f 01       		.byte	0x1
- 1040 0170 54       		.byte	0x54
- 1041 0171 2C000000 		.4byte	0x2c
- 1042 0175 02       		.uleb128 0x2
- 1043 0176 91       		.byte	0x91
- 1044 0177 6C       		.sleb128 -20
- 1045 0178 00       		.byte	0
- 1046 0179 0D       		.uleb128 0xd
- 1047 017a 04       		.byte	0x4
- 1048 017b 7F010000 		.4byte	0x17f
- 1049 017f 0E       		.uleb128 0xe
- 1050 0180 0A       		.uleb128 0xa
- 1051 0181 6B010000 		.4byte	.LASF26
- 1052 0185 01       		.byte	0x1
- 1053 0186 5B       		.byte	0x5b
- 1054 0187 00000000 		.4byte	.LFB2
- 1055 018b 1E000000 		.4byte	.LFE2-.LFB2
- 1056 018f 01       		.uleb128 0x1
- 1057 0190 9C       		.byte	0x9c
- 1058 0191 BE010000 		.4byte	0x1be
- 1059 0195 0C       		.uleb128 0xc
- 1060 0196 AF010000 		.4byte	.LASF25
- 1061 019a 01       		.byte	0x1
- 1062 019b 5B       		.byte	0x5b
- 1063 019c 84000000 		.4byte	0x84
- 1064 01a0 02       		.uleb128 0x2
- 1065 01a1 91       		.byte	0x91
- 1066 01a2 74       		.sleb128 -12
- 1067 01a3 0B       		.uleb128 0xb
- 1068 01a4 73726300 		.ascii	"src\000"
- 1069 01a8 01       		.byte	0x1
-ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccOfPsew.s 			page 28
+ 956 00ee 01       		.byte	0x1
+ 957 00ef 9A       		.byte	0x9a
+ 958 00f0 8D000000 		.4byte	0x8d
+ 959 00f4 00       		.byte	0
+ 960 00f5 09       		.uleb128 0x9
+ 961 00f6 D2000000 		.4byte	.LASF21
+ 962 00fa 01       		.byte	0x1
+ 963 00fb 9B       		.byte	0x9b
+ 964 00fc 8D000000 		.4byte	0x8d
+ 965 0100 01       		.byte	0x1
+ 966 0101 00       		.byte	0
+ 967 0102 03       		.uleb128 0x3
+ 968 0103 DB020000 		.4byte	.LASF22
+ 969 0107 01       		.byte	0x1
+ 970 0108 9C       		.byte	0x9c
+ 971 0109 E1000000 		.4byte	0xe1
+ 972 010d 0A       		.uleb128 0xa
+ 973 010e 87010000 		.4byte	.LASF23
+ 974 0112 01       		.byte	0x1
+ 975 0113 4D       		.byte	0x4d
+ 976 0114 00000000 		.4byte	.LFB0
+ 977 0118 1C000000 		.4byte	.LFE0-.LFB0
+ 978 011c 01       		.uleb128 0x1
+ 979 011d 9C       		.byte	0x9c
+ 980 011e 3B010000 		.4byte	0x13b
+ 981 0122 0B       		.uleb128 0xb
+ 982 0123 7300     		.ascii	"s\000"
+ 983 0125 01       		.byte	0x1
+ 984 0126 4D       		.byte	0x4d
+ 985 0127 84000000 		.4byte	0x84
+ 986 012b 02       		.uleb128 0x2
+ 987 012c 91       		.byte	0x91
+ 988 012d 74       		.sleb128 -12
+ 989 012e 0B       		.uleb128 0xb
+ 990 012f 6E00     		.ascii	"n\000"
+ 991 0131 01       		.byte	0x1
+ 992 0132 4D       		.byte	0x4d
+ 993 0133 2C000000 		.4byte	0x2c
+ 994 0137 02       		.uleb128 0x2
+ 995 0138 91       		.byte	0x91
+ 996 0139 70       		.sleb128 -16
+ 997 013a 00       		.byte	0
+ 998 013b 0A       		.uleb128 0xa
+ 999 013c 53030000 		.4byte	.LASF24
+ 1000 0140 01       		.byte	0x1
+ 1001 0141 54       		.byte	0x54
+ 1002 0142 00000000 		.4byte	.LFB1
+ 1003 0146 1E000000 		.4byte	.LFE1-.LFB1
+ 1004 014a 01       		.uleb128 0x1
+ 1005 014b 9C       		.byte	0x9c
+ 1006 014c 79010000 		.4byte	0x179
+ 1007 0150 0C       		.uleb128 0xc
+ 1008 0151 50010000 		.4byte	.LASF25
+ 1009 0155 01       		.byte	0x1
+ 1010 0156 54       		.byte	0x54
+ 1011 0157 84000000 		.4byte	0x84
+ 1012 015b 02       		.uleb128 0x2
+ARM GAS  C:\Users\JENNEW~1\AppData\Local\Temp\ccsNPYyj.s 			page 27
 
 
- 1070 01a9 5B       		.byte	0x5b
- 1071 01aa 79010000 		.4byte	0x179
- 1072 01ae 02       		.uleb128 0x2
- 1073 01af 91       		.byte	0x91
- 1074 01b0 70       		.sleb128 -16
- 1075 01b1 0B       		.uleb128 0xb
- 1076 01b2 6E00     		.ascii	"n\000"
- 1077 01b4 01       		.byte	0x1
- 1078 01b5 5B       		.byte	0x5b
- 1079 01b6 2C000000 		.4byte	0x2c
- 1080 01ba 02       		.uleb128 0x2
- 1081 01bb 91       		.byte	0x91
- 1082 01bc 6C       		.sleb128 -20
- 1083 01bd 00       		.byte	0
- 1084 01be 0F       		.uleb128 0xf
- 1085 01bf 9B010000 		.4byte	.LASF27
- 1086 01c3 01       		.byte	0x1
- 1087 01c4 7F       		.byte	0x7f
- 1088 01c5 00000000 		.4byte	.LFB3
- 1089 01c9 0C000000 		.4byte	.LFE3-.LFB3
- 1090 01cd 01       		.uleb128 0x1
- 1091 01ce 9C       		.byte	0x9c
- 1092 01cf E2010000 		.4byte	0x1e2
- 1093 01d3 0C       		.uleb128 0xc
- 1094 01d4 51020000 		.4byte	.LASF28
- 1095 01d8 01       		.byte	0x1
- 1096 01d9 7F       		.byte	0x7f
- 1097 01da 8D000000 		.4byte	0x8d
- 1098 01de 02       		.uleb128 0x2
- 1099 01df 91       		.byte	0x91
- 1100 01e0 77       		.sleb128 -9
- 1101 01e1 00       		.byte	0
- 1102 01e2 0F       		.uleb128 0xf
- 1103 01e3 15020000 		.4byte	.LASF29
- 1104 01e7 01       		.byte	0x1
- 1105 01e8 C6       		.byte	0xc6
- 1106 01e9 00000000 		.4byte	.LFB4
- 1107 01ed 74000000 		.4byte	.LFE4-.LFB4
- 1108 01f1 01       		.uleb128 0x1
- 1109 01f2 9C       		.byte	0x9c
- 1110 01f3 52020000 		.4byte	0x252
- 1111 01f7 0C       		.uleb128 0xc
- 1112 01f8 34020000 		.4byte	.LASF30
- 1113 01fc 01       		.byte	0x1
- 1114 01fd C6       		.byte	0xc6
- 1115 01fe 52020000 		.4byte	0x252
- 1116 0202 02       		.uleb128 0x2
- 1117 0203 91       		.byte	0x91
- 1118 0204 64       		.sleb128 -28
- 1119 0205 0C       		.uleb128 0xc
- 1120 0206 46020000 		.4byte	.LASF31
- 1121 020a 01       		.byte	0x1
- 1122 020b C6       		.byte	0xc6
- 1123 020c 5D020000 		.4byte	0x25d
- 1124 0210 02       		.uleb128 0x2
- 1125 0211 91       		.byte	0x91
- 1126 0212 60       		.sleb128 -32
-ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccOfPsew.s 			page 29
+ 1013 015c 91       		.byte	0x91
+ 1014 015d 74       		.sleb128 -12
+ 1015 015e 0B       		.uleb128 0xb
+ 1016 015f 73726300 		.ascii	"src\000"
+ 1017 0163 01       		.byte	0x1
+ 1018 0164 54       		.byte	0x54
+ 1019 0165 79010000 		.4byte	0x179
+ 1020 0169 02       		.uleb128 0x2
+ 1021 016a 91       		.byte	0x91
+ 1022 016b 70       		.sleb128 -16
+ 1023 016c 0B       		.uleb128 0xb
+ 1024 016d 6E00     		.ascii	"n\000"
+ 1025 016f 01       		.byte	0x1
+ 1026 0170 54       		.byte	0x54
+ 1027 0171 2C000000 		.4byte	0x2c
+ 1028 0175 02       		.uleb128 0x2
+ 1029 0176 91       		.byte	0x91
+ 1030 0177 6C       		.sleb128 -20
+ 1031 0178 00       		.byte	0
+ 1032 0179 0D       		.uleb128 0xd
+ 1033 017a 04       		.byte	0x4
+ 1034 017b 7F010000 		.4byte	0x17f
+ 1035 017f 0E       		.uleb128 0xe
+ 1036 0180 0A       		.uleb128 0xa
+ 1037 0181 0C010000 		.4byte	.LASF26
+ 1038 0185 01       		.byte	0x1
+ 1039 0186 5B       		.byte	0x5b
+ 1040 0187 00000000 		.4byte	.LFB2
+ 1041 018b 1E000000 		.4byte	.LFE2-.LFB2
+ 1042 018f 01       		.uleb128 0x1
+ 1043 0190 9C       		.byte	0x9c
+ 1044 0191 BE010000 		.4byte	0x1be
+ 1045 0195 0C       		.uleb128 0xc
+ 1046 0196 50010000 		.4byte	.LASF25
+ 1047 019a 01       		.byte	0x1
+ 1048 019b 5B       		.byte	0x5b
+ 1049 019c 84000000 		.4byte	0x84
+ 1050 01a0 02       		.uleb128 0x2
+ 1051 01a1 91       		.byte	0x91
+ 1052 01a2 74       		.sleb128 -12
+ 1053 01a3 0B       		.uleb128 0xb
+ 1054 01a4 73726300 		.ascii	"src\000"
+ 1055 01a8 01       		.byte	0x1
+ 1056 01a9 5B       		.byte	0x5b
+ 1057 01aa 79010000 		.4byte	0x179
+ 1058 01ae 02       		.uleb128 0x2
+ 1059 01af 91       		.byte	0x91
+ 1060 01b0 70       		.sleb128 -16
+ 1061 01b1 0B       		.uleb128 0xb
+ 1062 01b2 6E00     		.ascii	"n\000"
+ 1063 01b4 01       		.byte	0x1
+ 1064 01b5 5B       		.byte	0x5b
+ 1065 01b6 2C000000 		.4byte	0x2c
+ 1066 01ba 02       		.uleb128 0x2
+ 1067 01bb 91       		.byte	0x91
+ 1068 01bc 6C       		.sleb128 -20
+ 1069 01bd 00       		.byte	0
+ARM GAS  C:\Users\JENNEW~1\AppData\Local\Temp\ccsNPYyj.s 			page 28
 
 
- 1127 0213 10       		.uleb128 0x10
- 1128 0214 6900     		.ascii	"i\000"
- 1129 0216 01       		.byte	0x1
- 1130 0217 C9       		.byte	0xc9
- 1131 0218 A5000000 		.4byte	0xa5
- 1132 021c 02       		.uleb128 0x2
- 1133 021d 91       		.byte	0x91
- 1134 021e 74       		.sleb128 -12
- 1135 021f 10       		.uleb128 0x10
- 1136 0220 6A00     		.ascii	"j\000"
- 1137 0222 01       		.byte	0x1
- 1138 0223 C9       		.byte	0xc9
- 1139 0224 A5000000 		.4byte	0xa5
- 1140 0228 02       		.uleb128 0x2
- 1141 0229 91       		.byte	0x91
- 1142 022a 70       		.sleb128 -16
- 1143 022b 11       		.uleb128 0x11
- 1144 022c 14000000 		.4byte	.LBB2
- 1145 0230 4A000000 		.4byte	.LBE2-.LBB2
- 1146 0234 12       		.uleb128 0x12
- 1147 0235 A9020000 		.4byte	.LASF32
- 1148 0239 01       		.byte	0x1
- 1149 023a CC       		.byte	0xcc
- 1150 023b A5000000 		.4byte	0xa5
- 1151 023f 02       		.uleb128 0x2
- 1152 0240 91       		.byte	0x91
- 1153 0241 68       		.sleb128 -24
- 1154 0242 12       		.uleb128 0x12
- 1155 0243 37010000 		.4byte	.LASF33
- 1156 0247 01       		.byte	0x1
- 1157 0248 CD       		.byte	0xcd
- 1158 0249 8D000000 		.4byte	0x8d
- 1159 024d 02       		.uleb128 0x2
- 1160 024e 91       		.byte	0x91
- 1161 024f 6F       		.sleb128 -17
- 1162 0250 00       		.byte	0
- 1163 0251 00       		.byte	0
- 1164 0252 0D       		.uleb128 0xd
- 1165 0253 04       		.byte	0x4
- 1166 0254 58020000 		.4byte	0x258
- 1167 0258 13       		.uleb128 0x13
- 1168 0259 A5000000 		.4byte	0xa5
- 1169 025d 0D       		.uleb128 0xd
- 1170 025e 04       		.byte	0x4
- 1171 025f 63020000 		.4byte	0x263
- 1172 0263 13       		.uleb128 0x13
- 1173 0264 02010000 		.4byte	0x102
- 1174 0268 0A       		.uleb128 0xa
- 1175 0269 3D010000 		.4byte	.LASF34
- 1176 026d 01       		.byte	0x1
- 1177 026e E9       		.byte	0xe9
- 1178 026f 00000000 		.4byte	.LFB5
- 1179 0273 2C010000 		.4byte	.LFE5-.LFB5
- 1180 0277 01       		.uleb128 0x1
- 1181 0278 9C       		.byte	0x9c
- 1182 0279 9A020000 		.4byte	0x29a
- 1183 027d 12       		.uleb128 0x12
-ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccOfPsew.s 			page 30
+ 1070 01be 0F       		.uleb128 0xf
+ 1071 01bf 3C010000 		.4byte	.LASF27
+ 1072 01c3 01       		.byte	0x1
+ 1073 01c4 7F       		.byte	0x7f
+ 1074 01c5 00000000 		.4byte	.LFB3
+ 1075 01c9 0C000000 		.4byte	.LFE3-.LFB3
+ 1076 01cd 01       		.uleb128 0x1
+ 1077 01ce 9C       		.byte	0x9c
+ 1078 01cf E2010000 		.4byte	0x1e2
+ 1079 01d3 0C       		.uleb128 0xc
+ 1080 01d4 4E020000 		.4byte	.LASF28
+ 1081 01d8 01       		.byte	0x1
+ 1082 01d9 7F       		.byte	0x7f
+ 1083 01da 8D000000 		.4byte	0x8d
+ 1084 01de 02       		.uleb128 0x2
+ 1085 01df 91       		.byte	0x91
+ 1086 01e0 77       		.sleb128 -9
+ 1087 01e1 00       		.byte	0
+ 1088 01e2 0F       		.uleb128 0xf
+ 1089 01e3 B6010000 		.4byte	.LASF29
+ 1090 01e7 01       		.byte	0x1
+ 1091 01e8 C9       		.byte	0xc9
+ 1092 01e9 00000000 		.4byte	.LFB4
+ 1093 01ed 74000000 		.4byte	.LFE4-.LFB4
+ 1094 01f1 01       		.uleb128 0x1
+ 1095 01f2 9C       		.byte	0x9c
+ 1096 01f3 52020000 		.4byte	0x252
+ 1097 01f7 0C       		.uleb128 0xc
+ 1098 01f8 31020000 		.4byte	.LASF30
+ 1099 01fc 01       		.byte	0x1
+ 1100 01fd C9       		.byte	0xc9
+ 1101 01fe 52020000 		.4byte	0x252
+ 1102 0202 02       		.uleb128 0x2
+ 1103 0203 91       		.byte	0x91
+ 1104 0204 64       		.sleb128 -28
+ 1105 0205 0C       		.uleb128 0xc
+ 1106 0206 43020000 		.4byte	.LASF31
+ 1107 020a 01       		.byte	0x1
+ 1108 020b C9       		.byte	0xc9
+ 1109 020c 5D020000 		.4byte	0x25d
+ 1110 0210 02       		.uleb128 0x2
+ 1111 0211 91       		.byte	0x91
+ 1112 0212 60       		.sleb128 -32
+ 1113 0213 10       		.uleb128 0x10
+ 1114 0214 6900     		.ascii	"i\000"
+ 1115 0216 01       		.byte	0x1
+ 1116 0217 CC       		.byte	0xcc
+ 1117 0218 A5000000 		.4byte	0xa5
+ 1118 021c 02       		.uleb128 0x2
+ 1119 021d 91       		.byte	0x91
+ 1120 021e 74       		.sleb128 -12
+ 1121 021f 10       		.uleb128 0x10
+ 1122 0220 6A00     		.ascii	"j\000"
+ 1123 0222 01       		.byte	0x1
+ 1124 0223 CC       		.byte	0xcc
+ 1125 0224 A5000000 		.4byte	0xa5
+ 1126 0228 02       		.uleb128 0x2
+ARM GAS  C:\Users\JENNEW~1\AppData\Local\Temp\ccsNPYyj.s 			page 29
 
 
- 1184 027e C9020000 		.4byte	.LASF35
- 1185 0282 01       		.byte	0x1
- 1186 0283 EB       		.byte	0xeb
- 1187 0284 A5000000 		.4byte	0xa5
- 1188 0288 02       		.uleb128 0x2
- 1189 0289 91       		.byte	0x91
- 1190 028a 74       		.sleb128 -12
- 1191 028b 12       		.uleb128 0x12
- 1192 028c 7B010000 		.4byte	.LASF36
- 1193 0290 01       		.byte	0x1
- 1194 0291 EC       		.byte	0xec
- 1195 0292 8D000000 		.4byte	0x8d
- 1196 0296 02       		.uleb128 0x2
- 1197 0297 91       		.byte	0x91
- 1198 0298 73       		.sleb128 -13
- 1199 0299 00       		.byte	0
- 1200 029a 14       		.uleb128 0x14
- 1201 029b FA000000 		.4byte	.LASF37
- 1202 029f 01       		.byte	0x1
- 1203 02a0 3001     		.2byte	0x130
- 1204 02a2 00000000 		.4byte	.LFB6
- 1205 02a6 60000000 		.4byte	.LFE6-.LFB6
- 1206 02aa 01       		.uleb128 0x1
- 1207 02ab 9C       		.byte	0x9c
- 1208 02ac C0020000 		.4byte	0x2c0
- 1209 02b0 15       		.uleb128 0x15
- 1210 02b1 83010000 		.4byte	.LASF38
- 1211 02b5 01       		.byte	0x1
- 1212 02b6 3201     		.2byte	0x132
- 1213 02b8 8D000000 		.4byte	0x8d
- 1214 02bc 02       		.uleb128 0x2
- 1215 02bd 91       		.byte	0x91
- 1216 02be 77       		.sleb128 -9
- 1217 02bf 00       		.byte	0
- 1218 02c0 16       		.uleb128 0x16
- 1219 02c1 F0010000 		.4byte	.LASF53
- 1220 02c5 01       		.byte	0x1
- 1221 02c6 4D01     		.2byte	0x14d
- 1222 02c8 00000000 		.4byte	.LFB7
- 1223 02cc 3C000000 		.4byte	.LFE7-.LFB7
- 1224 02d0 01       		.uleb128 0x1
- 1225 02d1 9C       		.byte	0x9c
- 1226 02d2 F5020000 		.4byte	0x2f5
- 1227 02d6 17       		.uleb128 0x17
- 1228 02d7 08030000 		.4byte	.LASF39
- 1229 02db 01       		.byte	0x1
- 1230 02dc 4D01     		.2byte	0x14d
- 1231 02de 8D000000 		.4byte	0x8d
- 1232 02e2 02       		.uleb128 0x2
- 1233 02e3 91       		.byte	0x91
- 1234 02e4 6F       		.sleb128 -17
- 1235 02e5 15       		.uleb128 0x15
- 1236 02e6 46030000 		.4byte	.LASF40
- 1237 02ea 01       		.byte	0x1
- 1238 02eb 4F01     		.2byte	0x14f
- 1239 02ed 8D000000 		.4byte	0x8d
- 1240 02f1 02       		.uleb128 0x2
-ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccOfPsew.s 			page 31
+ 1127 0229 91       		.byte	0x91
+ 1128 022a 70       		.sleb128 -16
+ 1129 022b 11       		.uleb128 0x11
+ 1130 022c 14000000 		.4byte	.LBB2
+ 1131 0230 4A000000 		.4byte	.LBE2-.LBB2
+ 1132 0234 12       		.uleb128 0x12
+ 1133 0235 B3020000 		.4byte	.LASF32
+ 1134 0239 01       		.byte	0x1
+ 1135 023a CF       		.byte	0xcf
+ 1136 023b A5000000 		.4byte	0xa5
+ 1137 023f 02       		.uleb128 0x2
+ 1138 0240 91       		.byte	0x91
+ 1139 0241 68       		.sleb128 -24
+ 1140 0242 12       		.uleb128 0x12
+ 1141 0243 D8000000 		.4byte	.LASF33
+ 1142 0247 01       		.byte	0x1
+ 1143 0248 D0       		.byte	0xd0
+ 1144 0249 8D000000 		.4byte	0x8d
+ 1145 024d 02       		.uleb128 0x2
+ 1146 024e 91       		.byte	0x91
+ 1147 024f 6F       		.sleb128 -17
+ 1148 0250 00       		.byte	0
+ 1149 0251 00       		.byte	0
+ 1150 0252 0D       		.uleb128 0xd
+ 1151 0253 04       		.byte	0x4
+ 1152 0254 58020000 		.4byte	0x258
+ 1153 0258 13       		.uleb128 0x13
+ 1154 0259 A5000000 		.4byte	0xa5
+ 1155 025d 0D       		.uleb128 0xd
+ 1156 025e 04       		.byte	0x4
+ 1157 025f 63020000 		.4byte	0x263
+ 1158 0263 13       		.uleb128 0x13
+ 1159 0264 02010000 		.4byte	0x102
+ 1160 0268 0A       		.uleb128 0xa
+ 1161 0269 DE000000 		.4byte	.LASF34
+ 1162 026d 01       		.byte	0x1
+ 1163 026e EC       		.byte	0xec
+ 1164 026f 00000000 		.4byte	.LFB5
+ 1165 0273 18010000 		.4byte	.LFE5-.LFB5
+ 1166 0277 01       		.uleb128 0x1
+ 1167 0278 9C       		.byte	0x9c
+ 1168 0279 9A020000 		.4byte	0x29a
+ 1169 027d 12       		.uleb128 0x12
+ 1170 027e D3020000 		.4byte	.LASF35
+ 1171 0282 01       		.byte	0x1
+ 1172 0283 EE       		.byte	0xee
+ 1173 0284 A5000000 		.4byte	0xa5
+ 1174 0288 02       		.uleb128 0x2
+ 1175 0289 91       		.byte	0x91
+ 1176 028a 74       		.sleb128 -12
+ 1177 028b 12       		.uleb128 0x12
+ 1178 028c 1C010000 		.4byte	.LASF36
+ 1179 0290 01       		.byte	0x1
+ 1180 0291 EF       		.byte	0xef
+ 1181 0292 8D000000 		.4byte	0x8d
+ 1182 0296 02       		.uleb128 0x2
+ 1183 0297 91       		.byte	0x91
+ARM GAS  C:\Users\JENNEW~1\AppData\Local\Temp\ccsNPYyj.s 			page 30
 
 
- 1241 02f2 91       		.byte	0x91
- 1242 02f3 77       		.sleb128 -9
- 1243 02f4 00       		.byte	0
- 1244 02f5 18       		.uleb128 0x18
- 1245 02f6 27020000 		.4byte	.LASF54
- 1246 02fa 01       		.byte	0x1
- 1247 02fb 6F01     		.2byte	0x16f
- 1248 02fd 00000000 		.4byte	.LFB8
- 1249 0301 AC010000 		.4byte	.LFE8-.LFB8
- 1250 0305 01       		.uleb128 0x1
- 1251 0306 9C       		.byte	0x9c
- 1252 0307 11       		.uleb128 0x11
- 1253 0308 18000000 		.4byte	.LBB3
- 1254 030c C4000000 		.4byte	.LBE3-.LBB3
- 1255 0310 19       		.uleb128 0x19
- 1256 0311 06       		.byte	0x6
- 1257 0312 01       		.byte	0x1
- 1258 0313 7B01     		.2byte	0x17b
- 1259 0315 34030000 		.4byte	0x334
- 1260 0319 1A       		.uleb128 0x1a
- 1261 031a 7D020000 		.4byte	.LASF41
- 1262 031e 01       		.byte	0x1
- 1263 031f 7C01     		.2byte	0x17c
- 1264 0321 84000000 		.4byte	0x84
- 1265 0325 00       		.byte	0
- 1266 0326 1A       		.uleb128 0x1a
- 1267 0327 C4010000 		.4byte	.LASF42
- 1268 032b 01       		.byte	0x1
- 1269 032c 7D01     		.2byte	0x17d
- 1270 032e 99000000 		.4byte	0x99
- 1271 0332 04       		.byte	0x4
- 1272 0333 00       		.byte	0
- 1273 0334 06       		.uleb128 0x6
- 1274 0335 9C020000 		.4byte	.LASF43
- 1275 0339 01       		.byte	0x1
- 1276 033a 7E01     		.2byte	0x17e
- 1277 033c 10030000 		.4byte	0x310
- 1278 0340 19       		.uleb128 0x19
- 1279 0341 0A       		.byte	0xa
- 1280 0342 01       		.byte	0x1
- 1281 0343 8101     		.2byte	0x181
- 1282 0345 71030000 		.4byte	0x371
- 1283 0349 1A       		.uleb128 0x1a
- 1284 034a AF010000 		.4byte	.LASF25
- 1285 034e 01       		.byte	0x1
- 1286 034f 8201     		.2byte	0x182
- 1287 0351 84000000 		.4byte	0x84
- 1288 0355 00       		.byte	0
- 1289 0356 1B       		.uleb128 0x1b
- 1290 0357 73726300 		.ascii	"src\000"
- 1291 035b 01       		.byte	0x1
- 1292 035c 8301     		.2byte	0x183
- 1293 035e 79010000 		.4byte	0x179
- 1294 0362 04       		.byte	0x4
- 1295 0363 1A       		.uleb128 0x1a
- 1296 0364 C4010000 		.4byte	.LASF42
- 1297 0368 01       		.byte	0x1
-ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccOfPsew.s 			page 32
+ 1184 0298 73       		.sleb128 -13
+ 1185 0299 00       		.byte	0
+ 1186 029a 14       		.uleb128 0x14
+ 1187 029b 9B000000 		.4byte	.LASF37
+ 1188 029f 01       		.byte	0x1
+ 1189 02a0 3101     		.2byte	0x131
+ 1190 02a2 00000000 		.4byte	.LFB6
+ 1191 02a6 60000000 		.4byte	.LFE6-.LFB6
+ 1192 02aa 01       		.uleb128 0x1
+ 1193 02ab 9C       		.byte	0x9c
+ 1194 02ac C0020000 		.4byte	0x2c0
+ 1195 02b0 15       		.uleb128 0x15
+ 1196 02b1 24010000 		.4byte	.LASF38
+ 1197 02b5 01       		.byte	0x1
+ 1198 02b6 3301     		.2byte	0x133
+ 1199 02b8 8D000000 		.4byte	0x8d
+ 1200 02bc 02       		.uleb128 0x2
+ 1201 02bd 91       		.byte	0x91
+ 1202 02be 77       		.sleb128 -9
+ 1203 02bf 00       		.byte	0
+ 1204 02c0 16       		.uleb128 0x16
+ 1205 02c1 91010000 		.4byte	.LASF53
+ 1206 02c5 01       		.byte	0x1
+ 1207 02c6 4E01     		.2byte	0x14e
+ 1208 02c8 00000000 		.4byte	.LFB7
+ 1209 02cc 3C000000 		.4byte	.LFE7-.LFB7
+ 1210 02d0 01       		.uleb128 0x1
+ 1211 02d1 9C       		.byte	0x9c
+ 1212 02d2 F5020000 		.4byte	0x2f5
+ 1213 02d6 17       		.uleb128 0x17
+ 1214 02d7 0C030000 		.4byte	.LASF39
+ 1215 02db 01       		.byte	0x1
+ 1216 02dc 4E01     		.2byte	0x14e
+ 1217 02de 8D000000 		.4byte	0x8d
+ 1218 02e2 02       		.uleb128 0x2
+ 1219 02e3 91       		.byte	0x91
+ 1220 02e4 6F       		.sleb128 -17
+ 1221 02e5 15       		.uleb128 0x15
+ 1222 02e6 4A030000 		.4byte	.LASF40
+ 1223 02ea 01       		.byte	0x1
+ 1224 02eb 5001     		.2byte	0x150
+ 1225 02ed 8D000000 		.4byte	0x8d
+ 1226 02f1 02       		.uleb128 0x2
+ 1227 02f2 91       		.byte	0x91
+ 1228 02f3 77       		.sleb128 -9
+ 1229 02f4 00       		.byte	0
+ 1230 02f5 18       		.uleb128 0x18
+ 1231 02f6 7A020000 		.4byte	.LASF54
+ 1232 02fa 01       		.byte	0x1
+ 1233 02fb 7001     		.2byte	0x170
+ 1234 02fd 00000000 		.4byte	.LFB8
+ 1235 0301 98010000 		.4byte	.LFE8-.LFB8
+ 1236 0305 01       		.uleb128 0x1
+ 1237 0306 9C       		.byte	0x9c
+ 1238 0307 11       		.uleb128 0x11
+ 1239 0308 08000000 		.4byte	.LBB3
+ 1240 030c C4000000 		.4byte	.LBE3-.LBB3
+ARM GAS  C:\Users\JENNEW~1\AppData\Local\Temp\ccsNPYyj.s 			page 31
 
 
- 1298 0369 8401     		.2byte	0x184
- 1299 036b 99000000 		.4byte	0x99
- 1300 036f 08       		.byte	0x8
- 1301 0370 00       		.byte	0
- 1302 0371 06       		.uleb128 0x6
- 1303 0372 FB020000 		.4byte	.LASF44
- 1304 0376 01       		.byte	0x1
- 1305 0377 8501     		.2byte	0x185
- 1306 0379 40030000 		.4byte	0x340
- 1307 037d 1C       		.uleb128 0x1c
- 1308 037e 8D030000 		.4byte	0x38d
- 1309 0382 8D030000 		.4byte	0x38d
- 1310 0386 1D       		.uleb128 0x1d
- 1311 0387 7D000000 		.4byte	0x7d
- 1312 038b 06       		.byte	0x6
- 1313 038c 00       		.byte	0
- 1314 038d 13       		.uleb128 0x13
- 1315 038e 34030000 		.4byte	0x334
- 1316 0392 15       		.uleb128 0x15
- 1317 0393 B4010000 		.4byte	.LASF45
- 1318 0397 01       		.byte	0x1
- 1319 0398 8701     		.2byte	0x187
- 1320 039a A4030000 		.4byte	0x3a4
- 1321 039e 05       		.uleb128 0x5
- 1322 039f 03       		.byte	0x3
- 1323 03a0 00000000 		.4byte	cfg_memset_list.5018
- 1324 03a4 13       		.uleb128 0x13
- 1325 03a5 7D030000 		.4byte	0x37d
- 1326 03a9 1C       		.uleb128 0x1c
- 1327 03aa B9030000 		.4byte	0x3b9
- 1328 03ae B9030000 		.4byte	0x3b9
- 1329 03b2 1D       		.uleb128 0x1d
- 1330 03b3 7D000000 		.4byte	0x7d
- 1331 03b7 00       		.byte	0
- 1332 03b8 00       		.byte	0
- 1333 03b9 13       		.uleb128 0x13
- 1334 03ba 71030000 		.4byte	0x371
- 1335 03be 15       		.uleb128 0x15
- 1336 03bf 36030000 		.4byte	.LASF46
- 1337 03c3 01       		.byte	0x1
- 1338 03c4 9201     		.2byte	0x192
- 1339 03c6 D0030000 		.4byte	0x3d0
- 1340 03ca 05       		.uleb128 0x5
- 1341 03cb 03       		.byte	0x3
- 1342 03cc 2C000000 		.4byte	cfg_memcpy_list.5019
- 1343 03d0 13       		.uleb128 0x13
- 1344 03d1 A9030000 		.4byte	0x3a9
- 1345 03d5 1E       		.uleb128 0x1e
- 1346 03d6 6900     		.ascii	"i\000"
- 1347 03d8 01       		.byte	0x1
- 1348 03d9 9701     		.2byte	0x197
- 1349 03db 8D000000 		.4byte	0x8d
- 1350 03df 02       		.uleb128 0x2
- 1351 03e0 91       		.byte	0x91
- 1352 03e1 77       		.sleb128 -9
- 1353 03e2 1F       		.uleb128 0x1f
- 1354 03e3 1E000000 		.4byte	.LBB4
-ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccOfPsew.s 			page 33
+ 1241 0310 19       		.uleb128 0x19
+ 1242 0311 06       		.byte	0x6
+ 1243 0312 01       		.byte	0x1
+ 1244 0313 7901     		.2byte	0x179
+ 1245 0315 34030000 		.4byte	0x334
+ 1246 0319 1A       		.uleb128 0x1a
+ 1247 031a 87020000 		.4byte	.LASF41
+ 1248 031e 01       		.byte	0x1
+ 1249 031f 7A01     		.2byte	0x17a
+ 1250 0321 84000000 		.4byte	0x84
+ 1251 0325 00       		.byte	0
+ 1252 0326 1A       		.uleb128 0x1a
+ 1253 0327 65010000 		.4byte	.LASF42
+ 1254 032b 01       		.byte	0x1
+ 1255 032c 7B01     		.2byte	0x17b
+ 1256 032e 99000000 		.4byte	0x99
+ 1257 0332 04       		.byte	0x4
+ 1258 0333 00       		.byte	0
+ 1259 0334 06       		.uleb128 0x6
+ 1260 0335 A6020000 		.4byte	.LASF43
+ 1261 0339 01       		.byte	0x1
+ 1262 033a 7C01     		.2byte	0x17c
+ 1263 033c 10030000 		.4byte	0x310
+ 1264 0340 19       		.uleb128 0x19
+ 1265 0341 0A       		.byte	0xa
+ 1266 0342 01       		.byte	0x1
+ 1267 0343 7F01     		.2byte	0x17f
+ 1268 0345 71030000 		.4byte	0x371
+ 1269 0349 1A       		.uleb128 0x1a
+ 1270 034a 50010000 		.4byte	.LASF25
+ 1271 034e 01       		.byte	0x1
+ 1272 034f 8001     		.2byte	0x180
+ 1273 0351 84000000 		.4byte	0x84
+ 1274 0355 00       		.byte	0
+ 1275 0356 1B       		.uleb128 0x1b
+ 1276 0357 73726300 		.ascii	"src\000"
+ 1277 035b 01       		.byte	0x1
+ 1278 035c 8101     		.2byte	0x181
+ 1279 035e 79010000 		.4byte	0x179
+ 1280 0362 04       		.byte	0x4
+ 1281 0363 1A       		.uleb128 0x1a
+ 1282 0364 65010000 		.4byte	.LASF42
+ 1283 0368 01       		.byte	0x1
+ 1284 0369 8201     		.2byte	0x182
+ 1285 036b 99000000 		.4byte	0x99
+ 1286 036f 08       		.byte	0x8
+ 1287 0370 00       		.byte	0
+ 1288 0371 06       		.uleb128 0x6
+ 1289 0372 FF020000 		.4byte	.LASF44
+ 1290 0376 01       		.byte	0x1
+ 1291 0377 8301     		.2byte	0x183
+ 1292 0379 40030000 		.4byte	0x340
+ 1293 037d 1C       		.uleb128 0x1c
+ 1294 037e 8D030000 		.4byte	0x38d
+ 1295 0382 8D030000 		.4byte	0x38d
+ 1296 0386 1D       		.uleb128 0x1d
+ 1297 0387 7D000000 		.4byte	0x7d
+ARM GAS  C:\Users\JENNEW~1\AppData\Local\Temp\ccsNPYyj.s 			page 32
 
 
- 1355 03e7 22000000 		.4byte	.LBE4-.LBB4
- 1356 03eb 04040000 		.4byte	0x404
- 1357 03ef 1E       		.uleb128 0x1e
- 1358 03f0 6D7300   		.ascii	"ms\000"
- 1359 03f3 01       		.byte	0x1
- 1360 03f4 9C01     		.2byte	0x19c
- 1361 03f6 FD030000 		.4byte	0x3fd
- 1362 03fa 02       		.uleb128 0x2
- 1363 03fb 91       		.byte	0x91
- 1364 03fc 70       		.sleb128 -16
- 1365 03fd 0D       		.uleb128 0xd
- 1366 03fe 04       		.byte	0x4
- 1367 03ff 8D030000 		.4byte	0x38d
- 1368 0403 00       		.byte	0
- 1369 0404 11       		.uleb128 0x11
- 1370 0405 52000000 		.4byte	.LBB5
- 1371 0409 34000000 		.4byte	.LBE5-.LBB5
- 1372 040d 1E       		.uleb128 0x1e
- 1373 040e 6D6300   		.ascii	"mc\000"
- 1374 0411 01       		.byte	0x1
- 1375 0412 A301     		.2byte	0x1a3
- 1376 0414 1B040000 		.4byte	0x41b
- 1377 0418 02       		.uleb128 0x2
- 1378 0419 91       		.byte	0x91
- 1379 041a 6C       		.sleb128 -20
- 1380 041b 0D       		.uleb128 0xd
- 1381 041c 04       		.byte	0x4
- 1382 041d B9030000 		.4byte	0x3b9
- 1383 0421 15       		.uleb128 0x15
- 1384 0422 06020000 		.4byte	.LASF47
- 1385 0426 01       		.byte	0x1
- 1386 0427 A401     		.2byte	0x1a4
- 1387 0429 84000000 		.4byte	0x84
- 1388 042d 02       		.uleb128 0x2
- 1389 042e 91       		.byte	0x91
- 1390 042f 68       		.sleb128 -24
- 1391 0430 15       		.uleb128 0x15
- 1392 0431 48010000 		.4byte	.LASF48
- 1393 0435 01       		.byte	0x1
- 1394 0436 A501     		.2byte	0x1a5
- 1395 0438 79010000 		.4byte	0x179
- 1396 043c 02       		.uleb128 0x2
- 1397 043d 91       		.byte	0x91
- 1398 043e 64       		.sleb128 -28
- 1399 043f 15       		.uleb128 0x15
- 1400 0440 4F010000 		.4byte	.LASF49
- 1401 0444 01       		.byte	0x1
- 1402 0445 A601     		.2byte	0x1a6
- 1403 0447 99000000 		.4byte	0x99
- 1404 044b 02       		.uleb128 0x2
- 1405 044c 91       		.byte	0x91
- 1406 044d 62       		.sleb128 -30
- 1407 044e 00       		.byte	0
- 1408 044f 00       		.byte	0
- 1409 0450 00       		.byte	0
- 1410 0451 00       		.byte	0
- 1411              		.section	.debug_abbrev,"",%progbits
-ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccOfPsew.s 			page 34
+ 1298 038b 07       		.byte	0x7
+ 1299 038c 00       		.byte	0
+ 1300 038d 13       		.uleb128 0x13
+ 1301 038e 34030000 		.4byte	0x334
+ 1302 0392 15       		.uleb128 0x15
+ 1303 0393 55010000 		.4byte	.LASF45
+ 1304 0397 01       		.byte	0x1
+ 1305 0398 8501     		.2byte	0x185
+ 1306 039a A4030000 		.4byte	0x3a4
+ 1307 039e 05       		.uleb128 0x5
+ 1308 039f 03       		.byte	0x3
+ 1309 03a0 00000000 		.4byte	cfg_memset_list.5018
+ 1310 03a4 13       		.uleb128 0x13
+ 1311 03a5 7D030000 		.4byte	0x37d
+ 1312 03a9 1C       		.uleb128 0x1c
+ 1313 03aa B9030000 		.4byte	0x3b9
+ 1314 03ae B9030000 		.4byte	0x3b9
+ 1315 03b2 1D       		.uleb128 0x1d
+ 1316 03b3 7D000000 		.4byte	0x7d
+ 1317 03b7 01       		.byte	0x1
+ 1318 03b8 00       		.byte	0
+ 1319 03b9 13       		.uleb128 0x13
+ 1320 03ba 71030000 		.4byte	0x371
+ 1321 03be 15       		.uleb128 0x15
+ 1322 03bf 3A030000 		.4byte	.LASF46
+ 1323 03c3 01       		.byte	0x1
+ 1324 03c4 9101     		.2byte	0x191
+ 1325 03c6 D0030000 		.4byte	0x3d0
+ 1326 03ca 05       		.uleb128 0x5
+ 1327 03cb 03       		.byte	0x3
+ 1328 03cc 30000000 		.4byte	cfg_memcpy_list.5019
+ 1329 03d0 13       		.uleb128 0x13
+ 1330 03d1 A9030000 		.4byte	0x3a9
+ 1331 03d5 1E       		.uleb128 0x1e
+ 1332 03d6 6900     		.ascii	"i\000"
+ 1333 03d8 01       		.byte	0x1
+ 1334 03d9 9701     		.2byte	0x197
+ 1335 03db 8D000000 		.4byte	0x8d
+ 1336 03df 02       		.uleb128 0x2
+ 1337 03e0 91       		.byte	0x91
+ 1338 03e1 77       		.sleb128 -9
+ 1339 03e2 1F       		.uleb128 0x1f
+ 1340 03e3 0E000000 		.4byte	.LBB4
+ 1341 03e7 22000000 		.4byte	.LBE4-.LBB4
+ 1342 03eb 04040000 		.4byte	0x404
+ 1343 03ef 1E       		.uleb128 0x1e
+ 1344 03f0 6D7300   		.ascii	"ms\000"
+ 1345 03f3 01       		.byte	0x1
+ 1346 03f4 9C01     		.2byte	0x19c
+ 1347 03f6 FD030000 		.4byte	0x3fd
+ 1348 03fa 02       		.uleb128 0x2
+ 1349 03fb 91       		.byte	0x91
+ 1350 03fc 70       		.sleb128 -16
+ 1351 03fd 0D       		.uleb128 0xd
+ 1352 03fe 04       		.byte	0x4
+ 1353 03ff 8D030000 		.4byte	0x38d
+ 1354 0403 00       		.byte	0
+ARM GAS  C:\Users\JENNEW~1\AppData\Local\Temp\ccsNPYyj.s 			page 33
 
 
- 1412              	.Ldebug_abbrev0:
- 1413 0000 01       		.uleb128 0x1
- 1414 0001 11       		.uleb128 0x11
- 1415 0002 01       		.byte	0x1
- 1416 0003 25       		.uleb128 0x25
- 1417 0004 0E       		.uleb128 0xe
- 1418 0005 13       		.uleb128 0x13
- 1419 0006 0B       		.uleb128 0xb
- 1420 0007 03       		.uleb128 0x3
- 1421 0008 0E       		.uleb128 0xe
- 1422 0009 1B       		.uleb128 0x1b
- 1423 000a 0E       		.uleb128 0xe
- 1424 000b 55       		.uleb128 0x55
- 1425 000c 17       		.uleb128 0x17
- 1426 000d 11       		.uleb128 0x11
- 1427 000e 01       		.uleb128 0x1
- 1428 000f 10       		.uleb128 0x10
- 1429 0010 17       		.uleb128 0x17
- 1430 0011 00       		.byte	0
- 1431 0012 00       		.byte	0
- 1432 0013 02       		.uleb128 0x2
- 1433 0014 24       		.uleb128 0x24
- 1434 0015 00       		.byte	0
- 1435 0016 0B       		.uleb128 0xb
- 1436 0017 0B       		.uleb128 0xb
- 1437 0018 3E       		.uleb128 0x3e
- 1438 0019 0B       		.uleb128 0xb
- 1439 001a 03       		.uleb128 0x3
- 1440 001b 08       		.uleb128 0x8
- 1441 001c 00       		.byte	0
- 1442 001d 00       		.byte	0
- 1443 001e 03       		.uleb128 0x3
- 1444 001f 16       		.uleb128 0x16
- 1445 0020 00       		.byte	0
- 1446 0021 03       		.uleb128 0x3
- 1447 0022 0E       		.uleb128 0xe
- 1448 0023 3A       		.uleb128 0x3a
- 1449 0024 0B       		.uleb128 0xb
- 1450 0025 3B       		.uleb128 0x3b
- 1451 0026 0B       		.uleb128 0xb
- 1452 0027 49       		.uleb128 0x49
- 1453 0028 13       		.uleb128 0x13
- 1454 0029 00       		.byte	0
- 1455 002a 00       		.byte	0
- 1456 002b 04       		.uleb128 0x4
- 1457 002c 24       		.uleb128 0x24
- 1458 002d 00       		.byte	0
- 1459 002e 0B       		.uleb128 0xb
- 1460 002f 0B       		.uleb128 0xb
- 1461 0030 3E       		.uleb128 0x3e
- 1462 0031 0B       		.uleb128 0xb
- 1463 0032 03       		.uleb128 0x3
- 1464 0033 0E       		.uleb128 0xe
- 1465 0034 00       		.byte	0
- 1466 0035 00       		.byte	0
- 1467 0036 05       		.uleb128 0x5
- 1468 0037 0F       		.uleb128 0xf
-ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccOfPsew.s 			page 35
+ 1355 0404 11       		.uleb128 0x11
+ 1356 0405 42000000 		.4byte	.LBB5
+ 1357 0409 34000000 		.4byte	.LBE5-.LBB5
+ 1358 040d 1E       		.uleb128 0x1e
+ 1359 040e 6D6300   		.ascii	"mc\000"
+ 1360 0411 01       		.byte	0x1
+ 1361 0412 A301     		.2byte	0x1a3
+ 1362 0414 1B040000 		.4byte	0x41b
+ 1363 0418 02       		.uleb128 0x2
+ 1364 0419 91       		.byte	0x91
+ 1365 041a 6C       		.sleb128 -20
+ 1366 041b 0D       		.uleb128 0xd
+ 1367 041c 04       		.byte	0x4
+ 1368 041d B9030000 		.4byte	0x3b9
+ 1369 0421 15       		.uleb128 0x15
+ 1370 0422 A7010000 		.4byte	.LASF47
+ 1371 0426 01       		.byte	0x1
+ 1372 0427 A401     		.2byte	0x1a4
+ 1373 0429 84000000 		.4byte	0x84
+ 1374 042d 02       		.uleb128 0x2
+ 1375 042e 91       		.byte	0x91
+ 1376 042f 68       		.sleb128 -24
+ 1377 0430 15       		.uleb128 0x15
+ 1378 0431 E9000000 		.4byte	.LASF48
+ 1379 0435 01       		.byte	0x1
+ 1380 0436 A501     		.2byte	0x1a5
+ 1381 0438 79010000 		.4byte	0x179
+ 1382 043c 02       		.uleb128 0x2
+ 1383 043d 91       		.byte	0x91
+ 1384 043e 64       		.sleb128 -28
+ 1385 043f 15       		.uleb128 0x15
+ 1386 0440 F0000000 		.4byte	.LASF49
+ 1387 0444 01       		.byte	0x1
+ 1388 0445 A601     		.2byte	0x1a6
+ 1389 0447 99000000 		.4byte	0x99
+ 1390 044b 02       		.uleb128 0x2
+ 1391 044c 91       		.byte	0x91
+ 1392 044d 62       		.sleb128 -30
+ 1393 044e 00       		.byte	0
+ 1394 044f 00       		.byte	0
+ 1395 0450 00       		.byte	0
+ 1396 0451 00       		.byte	0
+ 1397              		.section	.debug_abbrev,"",%progbits
+ 1398              	.Ldebug_abbrev0:
+ 1399 0000 01       		.uleb128 0x1
+ 1400 0001 11       		.uleb128 0x11
+ 1401 0002 01       		.byte	0x1
+ 1402 0003 25       		.uleb128 0x25
+ 1403 0004 0E       		.uleb128 0xe
+ 1404 0005 13       		.uleb128 0x13
+ 1405 0006 0B       		.uleb128 0xb
+ 1406 0007 03       		.uleb128 0x3
+ 1407 0008 0E       		.uleb128 0xe
+ 1408 0009 1B       		.uleb128 0x1b
+ 1409 000a 0E       		.uleb128 0xe
+ 1410 000b 55       		.uleb128 0x55
+ 1411 000c 17       		.uleb128 0x17
+ARM GAS  C:\Users\JENNEW~1\AppData\Local\Temp\ccsNPYyj.s 			page 34
 
 
- 1469 0038 00       		.byte	0
- 1470 0039 0B       		.uleb128 0xb
- 1471 003a 0B       		.uleb128 0xb
- 1472 003b 00       		.byte	0
- 1473 003c 00       		.byte	0
- 1474 003d 06       		.uleb128 0x6
- 1475 003e 16       		.uleb128 0x16
- 1476 003f 00       		.byte	0
- 1477 0040 03       		.uleb128 0x3
- 1478 0041 0E       		.uleb128 0xe
- 1479 0042 3A       		.uleb128 0x3a
- 1480 0043 0B       		.uleb128 0xb
- 1481 0044 3B       		.uleb128 0x3b
- 1482 0045 05       		.uleb128 0x5
- 1483 0046 49       		.uleb128 0x49
- 1484 0047 13       		.uleb128 0x13
- 1485 0048 00       		.byte	0
- 1486 0049 00       		.byte	0
- 1487 004a 07       		.uleb128 0x7
- 1488 004b 35       		.uleb128 0x35
- 1489 004c 00       		.byte	0
- 1490 004d 49       		.uleb128 0x49
- 1491 004e 13       		.uleb128 0x13
- 1492 004f 00       		.byte	0
- 1493 0050 00       		.byte	0
- 1494 0051 08       		.uleb128 0x8
- 1495 0052 13       		.uleb128 0x13
- 1496 0053 01       		.byte	0x1
- 1497 0054 0B       		.uleb128 0xb
- 1498 0055 0B       		.uleb128 0xb
- 1499 0056 3A       		.uleb128 0x3a
- 1500 0057 0B       		.uleb128 0xb
- 1501 0058 3B       		.uleb128 0x3b
- 1502 0059 0B       		.uleb128 0xb
- 1503 005a 01       		.uleb128 0x1
- 1504 005b 13       		.uleb128 0x13
- 1505 005c 00       		.byte	0
- 1506 005d 00       		.byte	0
- 1507 005e 09       		.uleb128 0x9
- 1508 005f 0D       		.uleb128 0xd
- 1509 0060 00       		.byte	0
- 1510 0061 03       		.uleb128 0x3
- 1511 0062 0E       		.uleb128 0xe
- 1512 0063 3A       		.uleb128 0x3a
- 1513 0064 0B       		.uleb128 0xb
- 1514 0065 3B       		.uleb128 0x3b
- 1515 0066 0B       		.uleb128 0xb
- 1516 0067 49       		.uleb128 0x49
- 1517 0068 13       		.uleb128 0x13
- 1518 0069 38       		.uleb128 0x38
- 1519 006a 0B       		.uleb128 0xb
- 1520 006b 00       		.byte	0
- 1521 006c 00       		.byte	0
- 1522 006d 0A       		.uleb128 0xa
- 1523 006e 2E       		.uleb128 0x2e
- 1524 006f 01       		.byte	0x1
- 1525 0070 03       		.uleb128 0x3
-ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccOfPsew.s 			page 36
+ 1412 000d 11       		.uleb128 0x11
+ 1413 000e 01       		.uleb128 0x1
+ 1414 000f 10       		.uleb128 0x10
+ 1415 0010 17       		.uleb128 0x17
+ 1416 0011 00       		.byte	0
+ 1417 0012 00       		.byte	0
+ 1418 0013 02       		.uleb128 0x2
+ 1419 0014 24       		.uleb128 0x24
+ 1420 0015 00       		.byte	0
+ 1421 0016 0B       		.uleb128 0xb
+ 1422 0017 0B       		.uleb128 0xb
+ 1423 0018 3E       		.uleb128 0x3e
+ 1424 0019 0B       		.uleb128 0xb
+ 1425 001a 03       		.uleb128 0x3
+ 1426 001b 08       		.uleb128 0x8
+ 1427 001c 00       		.byte	0
+ 1428 001d 00       		.byte	0
+ 1429 001e 03       		.uleb128 0x3
+ 1430 001f 16       		.uleb128 0x16
+ 1431 0020 00       		.byte	0
+ 1432 0021 03       		.uleb128 0x3
+ 1433 0022 0E       		.uleb128 0xe
+ 1434 0023 3A       		.uleb128 0x3a
+ 1435 0024 0B       		.uleb128 0xb
+ 1436 0025 3B       		.uleb128 0x3b
+ 1437 0026 0B       		.uleb128 0xb
+ 1438 0027 49       		.uleb128 0x49
+ 1439 0028 13       		.uleb128 0x13
+ 1440 0029 00       		.byte	0
+ 1441 002a 00       		.byte	0
+ 1442 002b 04       		.uleb128 0x4
+ 1443 002c 24       		.uleb128 0x24
+ 1444 002d 00       		.byte	0
+ 1445 002e 0B       		.uleb128 0xb
+ 1446 002f 0B       		.uleb128 0xb
+ 1447 0030 3E       		.uleb128 0x3e
+ 1448 0031 0B       		.uleb128 0xb
+ 1449 0032 03       		.uleb128 0x3
+ 1450 0033 0E       		.uleb128 0xe
+ 1451 0034 00       		.byte	0
+ 1452 0035 00       		.byte	0
+ 1453 0036 05       		.uleb128 0x5
+ 1454 0037 0F       		.uleb128 0xf
+ 1455 0038 00       		.byte	0
+ 1456 0039 0B       		.uleb128 0xb
+ 1457 003a 0B       		.uleb128 0xb
+ 1458 003b 00       		.byte	0
+ 1459 003c 00       		.byte	0
+ 1460 003d 06       		.uleb128 0x6
+ 1461 003e 16       		.uleb128 0x16
+ 1462 003f 00       		.byte	0
+ 1463 0040 03       		.uleb128 0x3
+ 1464 0041 0E       		.uleb128 0xe
+ 1465 0042 3A       		.uleb128 0x3a
+ 1466 0043 0B       		.uleb128 0xb
+ 1467 0044 3B       		.uleb128 0x3b
+ 1468 0045 05       		.uleb128 0x5
+ARM GAS  C:\Users\JENNEW~1\AppData\Local\Temp\ccsNPYyj.s 			page 35
 
 
- 1526 0071 0E       		.uleb128 0xe
- 1527 0072 3A       		.uleb128 0x3a
- 1528 0073 0B       		.uleb128 0xb
- 1529 0074 3B       		.uleb128 0x3b
- 1530 0075 0B       		.uleb128 0xb
- 1531 0076 27       		.uleb128 0x27
- 1532 0077 19       		.uleb128 0x19
- 1533 0078 11       		.uleb128 0x11
- 1534 0079 01       		.uleb128 0x1
- 1535 007a 12       		.uleb128 0x12
- 1536 007b 06       		.uleb128 0x6
- 1537 007c 40       		.uleb128 0x40
- 1538 007d 18       		.uleb128 0x18
- 1539 007e 9642     		.uleb128 0x2116
- 1540 0080 19       		.uleb128 0x19
- 1541 0081 01       		.uleb128 0x1
- 1542 0082 13       		.uleb128 0x13
- 1543 0083 00       		.byte	0
- 1544 0084 00       		.byte	0
- 1545 0085 0B       		.uleb128 0xb
- 1546 0086 05       		.uleb128 0x5
- 1547 0087 00       		.byte	0
- 1548 0088 03       		.uleb128 0x3
- 1549 0089 08       		.uleb128 0x8
- 1550 008a 3A       		.uleb128 0x3a
- 1551 008b 0B       		.uleb128 0xb
- 1552 008c 3B       		.uleb128 0x3b
- 1553 008d 0B       		.uleb128 0xb
- 1554 008e 49       		.uleb128 0x49
- 1555 008f 13       		.uleb128 0x13
- 1556 0090 02       		.uleb128 0x2
- 1557 0091 18       		.uleb128 0x18
- 1558 0092 00       		.byte	0
- 1559 0093 00       		.byte	0
- 1560 0094 0C       		.uleb128 0xc
- 1561 0095 05       		.uleb128 0x5
- 1562 0096 00       		.byte	0
- 1563 0097 03       		.uleb128 0x3
- 1564 0098 0E       		.uleb128 0xe
- 1565 0099 3A       		.uleb128 0x3a
- 1566 009a 0B       		.uleb128 0xb
- 1567 009b 3B       		.uleb128 0x3b
- 1568 009c 0B       		.uleb128 0xb
- 1569 009d 49       		.uleb128 0x49
- 1570 009e 13       		.uleb128 0x13
- 1571 009f 02       		.uleb128 0x2
- 1572 00a0 18       		.uleb128 0x18
- 1573 00a1 00       		.byte	0
- 1574 00a2 00       		.byte	0
- 1575 00a3 0D       		.uleb128 0xd
- 1576 00a4 0F       		.uleb128 0xf
- 1577 00a5 00       		.byte	0
- 1578 00a6 0B       		.uleb128 0xb
- 1579 00a7 0B       		.uleb128 0xb
- 1580 00a8 49       		.uleb128 0x49
- 1581 00a9 13       		.uleb128 0x13
- 1582 00aa 00       		.byte	0
-ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccOfPsew.s 			page 37
+ 1469 0046 49       		.uleb128 0x49
+ 1470 0047 13       		.uleb128 0x13
+ 1471 0048 00       		.byte	0
+ 1472 0049 00       		.byte	0
+ 1473 004a 07       		.uleb128 0x7
+ 1474 004b 35       		.uleb128 0x35
+ 1475 004c 00       		.byte	0
+ 1476 004d 49       		.uleb128 0x49
+ 1477 004e 13       		.uleb128 0x13
+ 1478 004f 00       		.byte	0
+ 1479 0050 00       		.byte	0
+ 1480 0051 08       		.uleb128 0x8
+ 1481 0052 13       		.uleb128 0x13
+ 1482 0053 01       		.byte	0x1
+ 1483 0054 0B       		.uleb128 0xb
+ 1484 0055 0B       		.uleb128 0xb
+ 1485 0056 3A       		.uleb128 0x3a
+ 1486 0057 0B       		.uleb128 0xb
+ 1487 0058 3B       		.uleb128 0x3b
+ 1488 0059 0B       		.uleb128 0xb
+ 1489 005a 01       		.uleb128 0x1
+ 1490 005b 13       		.uleb128 0x13
+ 1491 005c 00       		.byte	0
+ 1492 005d 00       		.byte	0
+ 1493 005e 09       		.uleb128 0x9
+ 1494 005f 0D       		.uleb128 0xd
+ 1495 0060 00       		.byte	0
+ 1496 0061 03       		.uleb128 0x3
+ 1497 0062 0E       		.uleb128 0xe
+ 1498 0063 3A       		.uleb128 0x3a
+ 1499 0064 0B       		.uleb128 0xb
+ 1500 0065 3B       		.uleb128 0x3b
+ 1501 0066 0B       		.uleb128 0xb
+ 1502 0067 49       		.uleb128 0x49
+ 1503 0068 13       		.uleb128 0x13
+ 1504 0069 38       		.uleb128 0x38
+ 1505 006a 0B       		.uleb128 0xb
+ 1506 006b 00       		.byte	0
+ 1507 006c 00       		.byte	0
+ 1508 006d 0A       		.uleb128 0xa
+ 1509 006e 2E       		.uleb128 0x2e
+ 1510 006f 01       		.byte	0x1
+ 1511 0070 03       		.uleb128 0x3
+ 1512 0071 0E       		.uleb128 0xe
+ 1513 0072 3A       		.uleb128 0x3a
+ 1514 0073 0B       		.uleb128 0xb
+ 1515 0074 3B       		.uleb128 0x3b
+ 1516 0075 0B       		.uleb128 0xb
+ 1517 0076 27       		.uleb128 0x27
+ 1518 0077 19       		.uleb128 0x19
+ 1519 0078 11       		.uleb128 0x11
+ 1520 0079 01       		.uleb128 0x1
+ 1521 007a 12       		.uleb128 0x12
+ 1522 007b 06       		.uleb128 0x6
+ 1523 007c 40       		.uleb128 0x40
+ 1524 007d 18       		.uleb128 0x18
+ 1525 007e 9642     		.uleb128 0x2116
+ARM GAS  C:\Users\JENNEW~1\AppData\Local\Temp\ccsNPYyj.s 			page 36
 
 
- 1583 00ab 00       		.byte	0
- 1584 00ac 0E       		.uleb128 0xe
- 1585 00ad 26       		.uleb128 0x26
- 1586 00ae 00       		.byte	0
- 1587 00af 00       		.byte	0
- 1588 00b0 00       		.byte	0
- 1589 00b1 0F       		.uleb128 0xf
- 1590 00b2 2E       		.uleb128 0x2e
- 1591 00b3 01       		.byte	0x1
- 1592 00b4 03       		.uleb128 0x3
- 1593 00b5 0E       		.uleb128 0xe
- 1594 00b6 3A       		.uleb128 0x3a
- 1595 00b7 0B       		.uleb128 0xb
- 1596 00b8 3B       		.uleb128 0x3b
- 1597 00b9 0B       		.uleb128 0xb
- 1598 00ba 27       		.uleb128 0x27
- 1599 00bb 19       		.uleb128 0x19
- 1600 00bc 11       		.uleb128 0x11
- 1601 00bd 01       		.uleb128 0x1
- 1602 00be 12       		.uleb128 0x12
- 1603 00bf 06       		.uleb128 0x6
- 1604 00c0 40       		.uleb128 0x40
- 1605 00c1 18       		.uleb128 0x18
- 1606 00c2 9742     		.uleb128 0x2117
- 1607 00c4 19       		.uleb128 0x19
- 1608 00c5 01       		.uleb128 0x1
- 1609 00c6 13       		.uleb128 0x13
- 1610 00c7 00       		.byte	0
- 1611 00c8 00       		.byte	0
- 1612 00c9 10       		.uleb128 0x10
- 1613 00ca 34       		.uleb128 0x34
- 1614 00cb 00       		.byte	0
- 1615 00cc 03       		.uleb128 0x3
- 1616 00cd 08       		.uleb128 0x8
- 1617 00ce 3A       		.uleb128 0x3a
- 1618 00cf 0B       		.uleb128 0xb
- 1619 00d0 3B       		.uleb128 0x3b
- 1620 00d1 0B       		.uleb128 0xb
- 1621 00d2 49       		.uleb128 0x49
- 1622 00d3 13       		.uleb128 0x13
- 1623 00d4 02       		.uleb128 0x2
- 1624 00d5 18       		.uleb128 0x18
- 1625 00d6 00       		.byte	0
- 1626 00d7 00       		.byte	0
- 1627 00d8 11       		.uleb128 0x11
- 1628 00d9 0B       		.uleb128 0xb
- 1629 00da 01       		.byte	0x1
- 1630 00db 11       		.uleb128 0x11
- 1631 00dc 01       		.uleb128 0x1
- 1632 00dd 12       		.uleb128 0x12
- 1633 00de 06       		.uleb128 0x6
- 1634 00df 00       		.byte	0
- 1635 00e0 00       		.byte	0
- 1636 00e1 12       		.uleb128 0x12
- 1637 00e2 34       		.uleb128 0x34
- 1638 00e3 00       		.byte	0
- 1639 00e4 03       		.uleb128 0x3
-ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccOfPsew.s 			page 38
+ 1526 0080 19       		.uleb128 0x19
+ 1527 0081 01       		.uleb128 0x1
+ 1528 0082 13       		.uleb128 0x13
+ 1529 0083 00       		.byte	0
+ 1530 0084 00       		.byte	0
+ 1531 0085 0B       		.uleb128 0xb
+ 1532 0086 05       		.uleb128 0x5
+ 1533 0087 00       		.byte	0
+ 1534 0088 03       		.uleb128 0x3
+ 1535 0089 08       		.uleb128 0x8
+ 1536 008a 3A       		.uleb128 0x3a
+ 1537 008b 0B       		.uleb128 0xb
+ 1538 008c 3B       		.uleb128 0x3b
+ 1539 008d 0B       		.uleb128 0xb
+ 1540 008e 49       		.uleb128 0x49
+ 1541 008f 13       		.uleb128 0x13
+ 1542 0090 02       		.uleb128 0x2
+ 1543 0091 18       		.uleb128 0x18
+ 1544 0092 00       		.byte	0
+ 1545 0093 00       		.byte	0
+ 1546 0094 0C       		.uleb128 0xc
+ 1547 0095 05       		.uleb128 0x5
+ 1548 0096 00       		.byte	0
+ 1549 0097 03       		.uleb128 0x3
+ 1550 0098 0E       		.uleb128 0xe
+ 1551 0099 3A       		.uleb128 0x3a
+ 1552 009a 0B       		.uleb128 0xb
+ 1553 009b 3B       		.uleb128 0x3b
+ 1554 009c 0B       		.uleb128 0xb
+ 1555 009d 49       		.uleb128 0x49
+ 1556 009e 13       		.uleb128 0x13
+ 1557 009f 02       		.uleb128 0x2
+ 1558 00a0 18       		.uleb128 0x18
+ 1559 00a1 00       		.byte	0
+ 1560 00a2 00       		.byte	0
+ 1561 00a3 0D       		.uleb128 0xd
+ 1562 00a4 0F       		.uleb128 0xf
+ 1563 00a5 00       		.byte	0
+ 1564 00a6 0B       		.uleb128 0xb
+ 1565 00a7 0B       		.uleb128 0xb
+ 1566 00a8 49       		.uleb128 0x49
+ 1567 00a9 13       		.uleb128 0x13
+ 1568 00aa 00       		.byte	0
+ 1569 00ab 00       		.byte	0
+ 1570 00ac 0E       		.uleb128 0xe
+ 1571 00ad 26       		.uleb128 0x26
+ 1572 00ae 00       		.byte	0
+ 1573 00af 00       		.byte	0
+ 1574 00b0 00       		.byte	0
+ 1575 00b1 0F       		.uleb128 0xf
+ 1576 00b2 2E       		.uleb128 0x2e
+ 1577 00b3 01       		.byte	0x1
+ 1578 00b4 03       		.uleb128 0x3
+ 1579 00b5 0E       		.uleb128 0xe
+ 1580 00b6 3A       		.uleb128 0x3a
+ 1581 00b7 0B       		.uleb128 0xb
+ 1582 00b8 3B       		.uleb128 0x3b
+ARM GAS  C:\Users\JENNEW~1\AppData\Local\Temp\ccsNPYyj.s 			page 37
 
 
- 1640 00e5 0E       		.uleb128 0xe
- 1641 00e6 3A       		.uleb128 0x3a
- 1642 00e7 0B       		.uleb128 0xb
- 1643 00e8 3B       		.uleb128 0x3b
- 1644 00e9 0B       		.uleb128 0xb
- 1645 00ea 49       		.uleb128 0x49
- 1646 00eb 13       		.uleb128 0x13
- 1647 00ec 02       		.uleb128 0x2
- 1648 00ed 18       		.uleb128 0x18
- 1649 00ee 00       		.byte	0
- 1650 00ef 00       		.byte	0
- 1651 00f0 13       		.uleb128 0x13
- 1652 00f1 26       		.uleb128 0x26
- 1653 00f2 00       		.byte	0
- 1654 00f3 49       		.uleb128 0x49
- 1655 00f4 13       		.uleb128 0x13
- 1656 00f5 00       		.byte	0
- 1657 00f6 00       		.byte	0
- 1658 00f7 14       		.uleb128 0x14
- 1659 00f8 2E       		.uleb128 0x2e
- 1660 00f9 01       		.byte	0x1
- 1661 00fa 03       		.uleb128 0x3
- 1662 00fb 0E       		.uleb128 0xe
- 1663 00fc 3A       		.uleb128 0x3a
- 1664 00fd 0B       		.uleb128 0xb
- 1665 00fe 3B       		.uleb128 0x3b
- 1666 00ff 05       		.uleb128 0x5
- 1667 0100 27       		.uleb128 0x27
- 1668 0101 19       		.uleb128 0x19
- 1669 0102 11       		.uleb128 0x11
- 1670 0103 01       		.uleb128 0x1
- 1671 0104 12       		.uleb128 0x12
- 1672 0105 06       		.uleb128 0x6
- 1673 0106 40       		.uleb128 0x40
- 1674 0107 18       		.uleb128 0x18
- 1675 0108 9742     		.uleb128 0x2117
- 1676 010a 19       		.uleb128 0x19
- 1677 010b 01       		.uleb128 0x1
- 1678 010c 13       		.uleb128 0x13
- 1679 010d 00       		.byte	0
- 1680 010e 00       		.byte	0
- 1681 010f 15       		.uleb128 0x15
- 1682 0110 34       		.uleb128 0x34
- 1683 0111 00       		.byte	0
- 1684 0112 03       		.uleb128 0x3
- 1685 0113 0E       		.uleb128 0xe
- 1686 0114 3A       		.uleb128 0x3a
- 1687 0115 0B       		.uleb128 0xb
- 1688 0116 3B       		.uleb128 0x3b
- 1689 0117 05       		.uleb128 0x5
- 1690 0118 49       		.uleb128 0x49
- 1691 0119 13       		.uleb128 0x13
- 1692 011a 02       		.uleb128 0x2
- 1693 011b 18       		.uleb128 0x18
- 1694 011c 00       		.byte	0
- 1695 011d 00       		.byte	0
- 1696 011e 16       		.uleb128 0x16
-ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccOfPsew.s 			page 39
+ 1583 00b9 0B       		.uleb128 0xb
+ 1584 00ba 27       		.uleb128 0x27
+ 1585 00bb 19       		.uleb128 0x19
+ 1586 00bc 11       		.uleb128 0x11
+ 1587 00bd 01       		.uleb128 0x1
+ 1588 00be 12       		.uleb128 0x12
+ 1589 00bf 06       		.uleb128 0x6
+ 1590 00c0 40       		.uleb128 0x40
+ 1591 00c1 18       		.uleb128 0x18
+ 1592 00c2 9742     		.uleb128 0x2117
+ 1593 00c4 19       		.uleb128 0x19
+ 1594 00c5 01       		.uleb128 0x1
+ 1595 00c6 13       		.uleb128 0x13
+ 1596 00c7 00       		.byte	0
+ 1597 00c8 00       		.byte	0
+ 1598 00c9 10       		.uleb128 0x10
+ 1599 00ca 34       		.uleb128 0x34
+ 1600 00cb 00       		.byte	0
+ 1601 00cc 03       		.uleb128 0x3
+ 1602 00cd 08       		.uleb128 0x8
+ 1603 00ce 3A       		.uleb128 0x3a
+ 1604 00cf 0B       		.uleb128 0xb
+ 1605 00d0 3B       		.uleb128 0x3b
+ 1606 00d1 0B       		.uleb128 0xb
+ 1607 00d2 49       		.uleb128 0x49
+ 1608 00d3 13       		.uleb128 0x13
+ 1609 00d4 02       		.uleb128 0x2
+ 1610 00d5 18       		.uleb128 0x18
+ 1611 00d6 00       		.byte	0
+ 1612 00d7 00       		.byte	0
+ 1613 00d8 11       		.uleb128 0x11
+ 1614 00d9 0B       		.uleb128 0xb
+ 1615 00da 01       		.byte	0x1
+ 1616 00db 11       		.uleb128 0x11
+ 1617 00dc 01       		.uleb128 0x1
+ 1618 00dd 12       		.uleb128 0x12
+ 1619 00de 06       		.uleb128 0x6
+ 1620 00df 00       		.byte	0
+ 1621 00e0 00       		.byte	0
+ 1622 00e1 12       		.uleb128 0x12
+ 1623 00e2 34       		.uleb128 0x34
+ 1624 00e3 00       		.byte	0
+ 1625 00e4 03       		.uleb128 0x3
+ 1626 00e5 0E       		.uleb128 0xe
+ 1627 00e6 3A       		.uleb128 0x3a
+ 1628 00e7 0B       		.uleb128 0xb
+ 1629 00e8 3B       		.uleb128 0x3b
+ 1630 00e9 0B       		.uleb128 0xb
+ 1631 00ea 49       		.uleb128 0x49
+ 1632 00eb 13       		.uleb128 0x13
+ 1633 00ec 02       		.uleb128 0x2
+ 1634 00ed 18       		.uleb128 0x18
+ 1635 00ee 00       		.byte	0
+ 1636 00ef 00       		.byte	0
+ 1637 00f0 13       		.uleb128 0x13
+ 1638 00f1 26       		.uleb128 0x26
+ 1639 00f2 00       		.byte	0
+ARM GAS  C:\Users\JENNEW~1\AppData\Local\Temp\ccsNPYyj.s 			page 38
 
 
- 1697 011f 2E       		.uleb128 0x2e
- 1698 0120 01       		.byte	0x1
- 1699 0121 3F       		.uleb128 0x3f
- 1700 0122 19       		.uleb128 0x19
- 1701 0123 03       		.uleb128 0x3
- 1702 0124 0E       		.uleb128 0xe
- 1703 0125 3A       		.uleb128 0x3a
- 1704 0126 0B       		.uleb128 0xb
- 1705 0127 3B       		.uleb128 0x3b
- 1706 0128 05       		.uleb128 0x5
- 1707 0129 27       		.uleb128 0x27
- 1708 012a 19       		.uleb128 0x19
- 1709 012b 11       		.uleb128 0x11
- 1710 012c 01       		.uleb128 0x1
- 1711 012d 12       		.uleb128 0x12
- 1712 012e 06       		.uleb128 0x6
- 1713 012f 40       		.uleb128 0x40
- 1714 0130 18       		.uleb128 0x18
- 1715 0131 9742     		.uleb128 0x2117
- 1716 0133 19       		.uleb128 0x19
- 1717 0134 01       		.uleb128 0x1
- 1718 0135 13       		.uleb128 0x13
- 1719 0136 00       		.byte	0
- 1720 0137 00       		.byte	0
- 1721 0138 17       		.uleb128 0x17
- 1722 0139 05       		.uleb128 0x5
- 1723 013a 00       		.byte	0
- 1724 013b 03       		.uleb128 0x3
- 1725 013c 0E       		.uleb128 0xe
- 1726 013d 3A       		.uleb128 0x3a
- 1727 013e 0B       		.uleb128 0xb
- 1728 013f 3B       		.uleb128 0x3b
- 1729 0140 05       		.uleb128 0x5
- 1730 0141 49       		.uleb128 0x49
- 1731 0142 13       		.uleb128 0x13
- 1732 0143 02       		.uleb128 0x2
- 1733 0144 18       		.uleb128 0x18
- 1734 0145 00       		.byte	0
- 1735 0146 00       		.byte	0
- 1736 0147 18       		.uleb128 0x18
- 1737 0148 2E       		.uleb128 0x2e
- 1738 0149 01       		.byte	0x1
- 1739 014a 3F       		.uleb128 0x3f
- 1740 014b 19       		.uleb128 0x19
- 1741 014c 03       		.uleb128 0x3
- 1742 014d 0E       		.uleb128 0xe
- 1743 014e 3A       		.uleb128 0x3a
- 1744 014f 0B       		.uleb128 0xb
- 1745 0150 3B       		.uleb128 0x3b
- 1746 0151 05       		.uleb128 0x5
- 1747 0152 27       		.uleb128 0x27
- 1748 0153 19       		.uleb128 0x19
- 1749 0154 11       		.uleb128 0x11
- 1750 0155 01       		.uleb128 0x1
- 1751 0156 12       		.uleb128 0x12
- 1752 0157 06       		.uleb128 0x6
- 1753 0158 40       		.uleb128 0x40
-ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccOfPsew.s 			page 40
+ 1640 00f3 49       		.uleb128 0x49
+ 1641 00f4 13       		.uleb128 0x13
+ 1642 00f5 00       		.byte	0
+ 1643 00f6 00       		.byte	0
+ 1644 00f7 14       		.uleb128 0x14
+ 1645 00f8 2E       		.uleb128 0x2e
+ 1646 00f9 01       		.byte	0x1
+ 1647 00fa 03       		.uleb128 0x3
+ 1648 00fb 0E       		.uleb128 0xe
+ 1649 00fc 3A       		.uleb128 0x3a
+ 1650 00fd 0B       		.uleb128 0xb
+ 1651 00fe 3B       		.uleb128 0x3b
+ 1652 00ff 05       		.uleb128 0x5
+ 1653 0100 27       		.uleb128 0x27
+ 1654 0101 19       		.uleb128 0x19
+ 1655 0102 11       		.uleb128 0x11
+ 1656 0103 01       		.uleb128 0x1
+ 1657 0104 12       		.uleb128 0x12
+ 1658 0105 06       		.uleb128 0x6
+ 1659 0106 40       		.uleb128 0x40
+ 1660 0107 18       		.uleb128 0x18
+ 1661 0108 9742     		.uleb128 0x2117
+ 1662 010a 19       		.uleb128 0x19
+ 1663 010b 01       		.uleb128 0x1
+ 1664 010c 13       		.uleb128 0x13
+ 1665 010d 00       		.byte	0
+ 1666 010e 00       		.byte	0
+ 1667 010f 15       		.uleb128 0x15
+ 1668 0110 34       		.uleb128 0x34
+ 1669 0111 00       		.byte	0
+ 1670 0112 03       		.uleb128 0x3
+ 1671 0113 0E       		.uleb128 0xe
+ 1672 0114 3A       		.uleb128 0x3a
+ 1673 0115 0B       		.uleb128 0xb
+ 1674 0116 3B       		.uleb128 0x3b
+ 1675 0117 05       		.uleb128 0x5
+ 1676 0118 49       		.uleb128 0x49
+ 1677 0119 13       		.uleb128 0x13
+ 1678 011a 02       		.uleb128 0x2
+ 1679 011b 18       		.uleb128 0x18
+ 1680 011c 00       		.byte	0
+ 1681 011d 00       		.byte	0
+ 1682 011e 16       		.uleb128 0x16
+ 1683 011f 2E       		.uleb128 0x2e
+ 1684 0120 01       		.byte	0x1
+ 1685 0121 3F       		.uleb128 0x3f
+ 1686 0122 19       		.uleb128 0x19
+ 1687 0123 03       		.uleb128 0x3
+ 1688 0124 0E       		.uleb128 0xe
+ 1689 0125 3A       		.uleb128 0x3a
+ 1690 0126 0B       		.uleb128 0xb
+ 1691 0127 3B       		.uleb128 0x3b
+ 1692 0128 05       		.uleb128 0x5
+ 1693 0129 27       		.uleb128 0x27
+ 1694 012a 19       		.uleb128 0x19
+ 1695 012b 11       		.uleb128 0x11
+ 1696 012c 01       		.uleb128 0x1
+ARM GAS  C:\Users\JENNEW~1\AppData\Local\Temp\ccsNPYyj.s 			page 39
 
 
- 1754 0159 18       		.uleb128 0x18
- 1755 015a 9642     		.uleb128 0x2116
- 1756 015c 19       		.uleb128 0x19
- 1757 015d 00       		.byte	0
- 1758 015e 00       		.byte	0
- 1759 015f 19       		.uleb128 0x19
- 1760 0160 13       		.uleb128 0x13
- 1761 0161 01       		.byte	0x1
- 1762 0162 0B       		.uleb128 0xb
- 1763 0163 0B       		.uleb128 0xb
- 1764 0164 3A       		.uleb128 0x3a
- 1765 0165 0B       		.uleb128 0xb
- 1766 0166 3B       		.uleb128 0x3b
- 1767 0167 05       		.uleb128 0x5
- 1768 0168 01       		.uleb128 0x1
- 1769 0169 13       		.uleb128 0x13
- 1770 016a 00       		.byte	0
- 1771 016b 00       		.byte	0
- 1772 016c 1A       		.uleb128 0x1a
- 1773 016d 0D       		.uleb128 0xd
- 1774 016e 00       		.byte	0
- 1775 016f 03       		.uleb128 0x3
- 1776 0170 0E       		.uleb128 0xe
- 1777 0171 3A       		.uleb128 0x3a
- 1778 0172 0B       		.uleb128 0xb
- 1779 0173 3B       		.uleb128 0x3b
- 1780 0174 05       		.uleb128 0x5
- 1781 0175 49       		.uleb128 0x49
- 1782 0176 13       		.uleb128 0x13
- 1783 0177 38       		.uleb128 0x38
- 1784 0178 0B       		.uleb128 0xb
- 1785 0179 00       		.byte	0
- 1786 017a 00       		.byte	0
- 1787 017b 1B       		.uleb128 0x1b
- 1788 017c 0D       		.uleb128 0xd
- 1789 017d 00       		.byte	0
- 1790 017e 03       		.uleb128 0x3
- 1791 017f 08       		.uleb128 0x8
- 1792 0180 3A       		.uleb128 0x3a
- 1793 0181 0B       		.uleb128 0xb
- 1794 0182 3B       		.uleb128 0x3b
- 1795 0183 05       		.uleb128 0x5
- 1796 0184 49       		.uleb128 0x49
- 1797 0185 13       		.uleb128 0x13
- 1798 0186 38       		.uleb128 0x38
- 1799 0187 0B       		.uleb128 0xb
- 1800 0188 00       		.byte	0
- 1801 0189 00       		.byte	0
- 1802 018a 1C       		.uleb128 0x1c
- 1803 018b 01       		.uleb128 0x1
- 1804 018c 01       		.byte	0x1
- 1805 018d 49       		.uleb128 0x49
- 1806 018e 13       		.uleb128 0x13
- 1807 018f 01       		.uleb128 0x1
- 1808 0190 13       		.uleb128 0x13
- 1809 0191 00       		.byte	0
- 1810 0192 00       		.byte	0
-ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccOfPsew.s 			page 41
+ 1697 012d 12       		.uleb128 0x12
+ 1698 012e 06       		.uleb128 0x6
+ 1699 012f 40       		.uleb128 0x40
+ 1700 0130 18       		.uleb128 0x18
+ 1701 0131 9742     		.uleb128 0x2117
+ 1702 0133 19       		.uleb128 0x19
+ 1703 0134 01       		.uleb128 0x1
+ 1704 0135 13       		.uleb128 0x13
+ 1705 0136 00       		.byte	0
+ 1706 0137 00       		.byte	0
+ 1707 0138 17       		.uleb128 0x17
+ 1708 0139 05       		.uleb128 0x5
+ 1709 013a 00       		.byte	0
+ 1710 013b 03       		.uleb128 0x3
+ 1711 013c 0E       		.uleb128 0xe
+ 1712 013d 3A       		.uleb128 0x3a
+ 1713 013e 0B       		.uleb128 0xb
+ 1714 013f 3B       		.uleb128 0x3b
+ 1715 0140 05       		.uleb128 0x5
+ 1716 0141 49       		.uleb128 0x49
+ 1717 0142 13       		.uleb128 0x13
+ 1718 0143 02       		.uleb128 0x2
+ 1719 0144 18       		.uleb128 0x18
+ 1720 0145 00       		.byte	0
+ 1721 0146 00       		.byte	0
+ 1722 0147 18       		.uleb128 0x18
+ 1723 0148 2E       		.uleb128 0x2e
+ 1724 0149 01       		.byte	0x1
+ 1725 014a 3F       		.uleb128 0x3f
+ 1726 014b 19       		.uleb128 0x19
+ 1727 014c 03       		.uleb128 0x3
+ 1728 014d 0E       		.uleb128 0xe
+ 1729 014e 3A       		.uleb128 0x3a
+ 1730 014f 0B       		.uleb128 0xb
+ 1731 0150 3B       		.uleb128 0x3b
+ 1732 0151 05       		.uleb128 0x5
+ 1733 0152 27       		.uleb128 0x27
+ 1734 0153 19       		.uleb128 0x19
+ 1735 0154 11       		.uleb128 0x11
+ 1736 0155 01       		.uleb128 0x1
+ 1737 0156 12       		.uleb128 0x12
+ 1738 0157 06       		.uleb128 0x6
+ 1739 0158 40       		.uleb128 0x40
+ 1740 0159 18       		.uleb128 0x18
+ 1741 015a 9642     		.uleb128 0x2116
+ 1742 015c 19       		.uleb128 0x19
+ 1743 015d 00       		.byte	0
+ 1744 015e 00       		.byte	0
+ 1745 015f 19       		.uleb128 0x19
+ 1746 0160 13       		.uleb128 0x13
+ 1747 0161 01       		.byte	0x1
+ 1748 0162 0B       		.uleb128 0xb
+ 1749 0163 0B       		.uleb128 0xb
+ 1750 0164 3A       		.uleb128 0x3a
+ 1751 0165 0B       		.uleb128 0xb
+ 1752 0166 3B       		.uleb128 0x3b
+ 1753 0167 05       		.uleb128 0x5
+ARM GAS  C:\Users\JENNEW~1\AppData\Local\Temp\ccsNPYyj.s 			page 40
 
 
- 1811 0193 1D       		.uleb128 0x1d
- 1812 0194 21       		.uleb128 0x21
- 1813 0195 00       		.byte	0
- 1814 0196 49       		.uleb128 0x49
- 1815 0197 13       		.uleb128 0x13
- 1816 0198 2F       		.uleb128 0x2f
- 1817 0199 0B       		.uleb128 0xb
- 1818 019a 00       		.byte	0
- 1819 019b 00       		.byte	0
- 1820 019c 1E       		.uleb128 0x1e
- 1821 019d 34       		.uleb128 0x34
- 1822 019e 00       		.byte	0
- 1823 019f 03       		.uleb128 0x3
- 1824 01a0 08       		.uleb128 0x8
- 1825 01a1 3A       		.uleb128 0x3a
- 1826 01a2 0B       		.uleb128 0xb
- 1827 01a3 3B       		.uleb128 0x3b
- 1828 01a4 05       		.uleb128 0x5
- 1829 01a5 49       		.uleb128 0x49
- 1830 01a6 13       		.uleb128 0x13
- 1831 01a7 02       		.uleb128 0x2
- 1832 01a8 18       		.uleb128 0x18
- 1833 01a9 00       		.byte	0
- 1834 01aa 00       		.byte	0
- 1835 01ab 1F       		.uleb128 0x1f
- 1836 01ac 0B       		.uleb128 0xb
- 1837 01ad 01       		.byte	0x1
- 1838 01ae 11       		.uleb128 0x11
- 1839 01af 01       		.uleb128 0x1
- 1840 01b0 12       		.uleb128 0x12
- 1841 01b1 06       		.uleb128 0x6
- 1842 01b2 01       		.uleb128 0x1
- 1843 01b3 13       		.uleb128 0x13
- 1844 01b4 00       		.byte	0
- 1845 01b5 00       		.byte	0
- 1846 01b6 00       		.byte	0
- 1847              		.section	.debug_aranges,"",%progbits
- 1848 0000 5C000000 		.4byte	0x5c
- 1849 0004 0200     		.2byte	0x2
- 1850 0006 00000000 		.4byte	.Ldebug_info0
- 1851 000a 04       		.byte	0x4
- 1852 000b 00       		.byte	0
- 1853 000c 0000     		.2byte	0
- 1854 000e 0000     		.2byte	0
- 1855 0010 00000000 		.4byte	.LFB0
- 1856 0014 1C000000 		.4byte	.LFE0-.LFB0
- 1857 0018 00000000 		.4byte	.LFB1
- 1858 001c 1E000000 		.4byte	.LFE1-.LFB1
- 1859 0020 00000000 		.4byte	.LFB2
- 1860 0024 1E000000 		.4byte	.LFE2-.LFB2
- 1861 0028 00000000 		.4byte	.LFB3
- 1862 002c 0C000000 		.4byte	.LFE3-.LFB3
- 1863 0030 00000000 		.4byte	.LFB4
- 1864 0034 74000000 		.4byte	.LFE4-.LFB4
- 1865 0038 00000000 		.4byte	.LFB5
- 1866 003c 2C010000 		.4byte	.LFE5-.LFB5
- 1867 0040 00000000 		.4byte	.LFB6
-ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccOfPsew.s 			page 42
+ 1754 0168 01       		.uleb128 0x1
+ 1755 0169 13       		.uleb128 0x13
+ 1756 016a 00       		.byte	0
+ 1757 016b 00       		.byte	0
+ 1758 016c 1A       		.uleb128 0x1a
+ 1759 016d 0D       		.uleb128 0xd
+ 1760 016e 00       		.byte	0
+ 1761 016f 03       		.uleb128 0x3
+ 1762 0170 0E       		.uleb128 0xe
+ 1763 0171 3A       		.uleb128 0x3a
+ 1764 0172 0B       		.uleb128 0xb
+ 1765 0173 3B       		.uleb128 0x3b
+ 1766 0174 05       		.uleb128 0x5
+ 1767 0175 49       		.uleb128 0x49
+ 1768 0176 13       		.uleb128 0x13
+ 1769 0177 38       		.uleb128 0x38
+ 1770 0178 0B       		.uleb128 0xb
+ 1771 0179 00       		.byte	0
+ 1772 017a 00       		.byte	0
+ 1773 017b 1B       		.uleb128 0x1b
+ 1774 017c 0D       		.uleb128 0xd
+ 1775 017d 00       		.byte	0
+ 1776 017e 03       		.uleb128 0x3
+ 1777 017f 08       		.uleb128 0x8
+ 1778 0180 3A       		.uleb128 0x3a
+ 1779 0181 0B       		.uleb128 0xb
+ 1780 0182 3B       		.uleb128 0x3b
+ 1781 0183 05       		.uleb128 0x5
+ 1782 0184 49       		.uleb128 0x49
+ 1783 0185 13       		.uleb128 0x13
+ 1784 0186 38       		.uleb128 0x38
+ 1785 0187 0B       		.uleb128 0xb
+ 1786 0188 00       		.byte	0
+ 1787 0189 00       		.byte	0
+ 1788 018a 1C       		.uleb128 0x1c
+ 1789 018b 01       		.uleb128 0x1
+ 1790 018c 01       		.byte	0x1
+ 1791 018d 49       		.uleb128 0x49
+ 1792 018e 13       		.uleb128 0x13
+ 1793 018f 01       		.uleb128 0x1
+ 1794 0190 13       		.uleb128 0x13
+ 1795 0191 00       		.byte	0
+ 1796 0192 00       		.byte	0
+ 1797 0193 1D       		.uleb128 0x1d
+ 1798 0194 21       		.uleb128 0x21
+ 1799 0195 00       		.byte	0
+ 1800 0196 49       		.uleb128 0x49
+ 1801 0197 13       		.uleb128 0x13
+ 1802 0198 2F       		.uleb128 0x2f
+ 1803 0199 0B       		.uleb128 0xb
+ 1804 019a 00       		.byte	0
+ 1805 019b 00       		.byte	0
+ 1806 019c 1E       		.uleb128 0x1e
+ 1807 019d 34       		.uleb128 0x34
+ 1808 019e 00       		.byte	0
+ 1809 019f 03       		.uleb128 0x3
+ 1810 01a0 08       		.uleb128 0x8
+ARM GAS  C:\Users\JENNEW~1\AppData\Local\Temp\ccsNPYyj.s 			page 41
 
 
- 1868 0044 60000000 		.4byte	.LFE6-.LFB6
- 1869 0048 00000000 		.4byte	.LFB7
- 1870 004c 3C000000 		.4byte	.LFE7-.LFB7
- 1871 0050 00000000 		.4byte	.LFB8
- 1872 0054 AC010000 		.4byte	.LFE8-.LFB8
- 1873 0058 00000000 		.4byte	0
- 1874 005c 00000000 		.4byte	0
- 1875              		.section	.debug_ranges,"",%progbits
- 1876              	.Ldebug_ranges0:
- 1877 0000 00000000 		.4byte	.LFB0
- 1878 0004 1C000000 		.4byte	.LFE0
- 1879 0008 00000000 		.4byte	.LFB1
- 1880 000c 1E000000 		.4byte	.LFE1
- 1881 0010 00000000 		.4byte	.LFB2
- 1882 0014 1E000000 		.4byte	.LFE2
- 1883 0018 00000000 		.4byte	.LFB3
- 1884 001c 0C000000 		.4byte	.LFE3
- 1885 0020 00000000 		.4byte	.LFB4
- 1886 0024 74000000 		.4byte	.LFE4
- 1887 0028 00000000 		.4byte	.LFB5
- 1888 002c 2C010000 		.4byte	.LFE5
- 1889 0030 00000000 		.4byte	.LFB6
- 1890 0034 60000000 		.4byte	.LFE6
- 1891 0038 00000000 		.4byte	.LFB7
- 1892 003c 3C000000 		.4byte	.LFE7
- 1893 0040 00000000 		.4byte	.LFB8
- 1894 0044 AC010000 		.4byte	.LFE8
- 1895 0048 00000000 		.4byte	0
- 1896 004c 00000000 		.4byte	0
- 1897              		.section	.debug_line,"",%progbits
- 1898              	.Ldebug_line0:
- 1899 0000 1F020000 		.section	.debug_str,"MS",%progbits,1
- 1899      0200CB00 
- 1899      00000201 
- 1899      FB0E0D00 
- 1899      01010101 
- 1900              	.LASF52:
- 1901 0000 433A5C55 		.ascii	"C:\\Users\\yoons\\Documents\\wprkspace-hamish\\PSoC"
- 1901      73657273 
- 1901      5C796F6F 
- 1901      6E735C44 
- 1901      6F63756D 
- 1902 002e 2D50726F 		.ascii	"-Programs\\test_projects\\Proj08_DemoTxIntegration."
- 1902      6772616D 
- 1902      735C7465 
- 1902      73745F70 
- 1902      726F6A65 
- 1903 005f 63796473 		.ascii	"cydsn\000"
- 1903      6E00
- 1904              	.LASF12:
- 1905 0065 73697A65 		.ascii	"size_t\000"
- 1905      5F7400
- 1906              	.LASF50:
- 1907 006c 474E5520 		.ascii	"GNU C11 5.4.1 20160609 (release) [ARM/embedded-5-br"
- 1907      43313120 
- 1907      352E342E 
- 1907      31203230 
-ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccOfPsew.s 			page 43
+ 1811 01a1 3A       		.uleb128 0x3a
+ 1812 01a2 0B       		.uleb128 0xb
+ 1813 01a3 3B       		.uleb128 0x3b
+ 1814 01a4 05       		.uleb128 0x5
+ 1815 01a5 49       		.uleb128 0x49
+ 1816 01a6 13       		.uleb128 0x13
+ 1817 01a7 02       		.uleb128 0x2
+ 1818 01a8 18       		.uleb128 0x18
+ 1819 01a9 00       		.byte	0
+ 1820 01aa 00       		.byte	0
+ 1821 01ab 1F       		.uleb128 0x1f
+ 1822 01ac 0B       		.uleb128 0xb
+ 1823 01ad 01       		.byte	0x1
+ 1824 01ae 11       		.uleb128 0x11
+ 1825 01af 01       		.uleb128 0x1
+ 1826 01b0 12       		.uleb128 0x12
+ 1827 01b1 06       		.uleb128 0x6
+ 1828 01b2 01       		.uleb128 0x1
+ 1829 01b3 13       		.uleb128 0x13
+ 1830 01b4 00       		.byte	0
+ 1831 01b5 00       		.byte	0
+ 1832 01b6 00       		.byte	0
+ 1833              		.section	.debug_aranges,"",%progbits
+ 1834 0000 5C000000 		.4byte	0x5c
+ 1835 0004 0200     		.2byte	0x2
+ 1836 0006 00000000 		.4byte	.Ldebug_info0
+ 1837 000a 04       		.byte	0x4
+ 1838 000b 00       		.byte	0
+ 1839 000c 0000     		.2byte	0
+ 1840 000e 0000     		.2byte	0
+ 1841 0010 00000000 		.4byte	.LFB0
+ 1842 0014 1C000000 		.4byte	.LFE0-.LFB0
+ 1843 0018 00000000 		.4byte	.LFB1
+ 1844 001c 1E000000 		.4byte	.LFE1-.LFB1
+ 1845 0020 00000000 		.4byte	.LFB2
+ 1846 0024 1E000000 		.4byte	.LFE2-.LFB2
+ 1847 0028 00000000 		.4byte	.LFB3
+ 1848 002c 0C000000 		.4byte	.LFE3-.LFB3
+ 1849 0030 00000000 		.4byte	.LFB4
+ 1850 0034 74000000 		.4byte	.LFE4-.LFB4
+ 1851 0038 00000000 		.4byte	.LFB5
+ 1852 003c 18010000 		.4byte	.LFE5-.LFB5
+ 1853 0040 00000000 		.4byte	.LFB6
+ 1854 0044 60000000 		.4byte	.LFE6-.LFB6
+ 1855 0048 00000000 		.4byte	.LFB7
+ 1856 004c 3C000000 		.4byte	.LFE7-.LFB7
+ 1857 0050 00000000 		.4byte	.LFB8
+ 1858 0054 98010000 		.4byte	.LFE8-.LFB8
+ 1859 0058 00000000 		.4byte	0
+ 1860 005c 00000000 		.4byte	0
+ 1861              		.section	.debug_ranges,"",%progbits
+ 1862              	.Ldebug_ranges0:
+ 1863 0000 00000000 		.4byte	.LFB0
+ 1864 0004 1C000000 		.4byte	.LFE0
+ 1865 0008 00000000 		.4byte	.LFB1
+ 1866 000c 1E000000 		.4byte	.LFE1
+ 1867 0010 00000000 		.4byte	.LFB2
+ARM GAS  C:\Users\JENNEW~1\AppData\Local\Temp\ccsNPYyj.s 			page 42
 
 
- 1907      31363036 
- 1908 009f 616E6368 		.ascii	"anch revision 237715] -mcpu=cortex-m3 -mthumb -g -O"
- 1908      20726576 
- 1908      6973696F 
- 1908      6E203233 
- 1908      37373135 
- 1909 00d2 30202D66 		.ascii	"0 -ffunction-sections -ffat-lto-objects\000"
- 1909      66756E63 
- 1909      74696F6E 
- 1909      2D736563 
- 1909      74696F6E 
- 1910              	.LASF37:
- 1911 00fa 416E616C 		.ascii	"AnalogSetDefault\000"
- 1911      6F675365 
- 1911      74446566 
- 1911      61756C74 
- 1911      00
- 1912              	.LASF51:
- 1913 010b 47656E65 		.ascii	"Generated_Source\\PSoC5\\cyfitter_cfg.c\000"
- 1913      72617465 
- 1913      645F536F 
- 1913      75726365 
- 1913      5C50536F 
- 1914              	.LASF21:
- 1915 0131 76616C75 		.ascii	"value\000"
- 1915      6500
- 1916              	.LASF33:
- 1917 0137 636F756E 		.ascii	"count\000"
+ 1868 0014 1E000000 		.4byte	.LFE2
+ 1869 0018 00000000 		.4byte	.LFB3
+ 1870 001c 0C000000 		.4byte	.LFE3
+ 1871 0020 00000000 		.4byte	.LFB4
+ 1872 0024 74000000 		.4byte	.LFE4
+ 1873 0028 00000000 		.4byte	.LFB5
+ 1874 002c 18010000 		.4byte	.LFE5
+ 1875 0030 00000000 		.4byte	.LFB6
+ 1876 0034 60000000 		.4byte	.LFE6
+ 1877 0038 00000000 		.4byte	.LFB7
+ 1878 003c 3C000000 		.4byte	.LFE7
+ 1879 0040 00000000 		.4byte	.LFB8
+ 1880 0044 98010000 		.4byte	.LFE8
+ 1881 0048 00000000 		.4byte	0
+ 1882 004c 00000000 		.4byte	0
+ 1883              		.section	.debug_line,"",%progbits
+ 1884              	.Ldebug_line0:
+ 1885 0000 1C020000 		.section	.debug_str,"MS",%progbits,1
+ 1885      0200CB00 
+ 1885      00000201 
+ 1885      FB0E0D00 
+ 1885      01010101 
+ 1886              	.LASF19:
+ 1887 0000 72656731 		.ascii	"reg16\000"
+ 1887      3600
+ 1888              	.LASF12:
+ 1889 0006 73697A65 		.ascii	"size_t\000"
+ 1889      5F7400
+ 1890              	.LASF50:
+ 1891 000d 474E5520 		.ascii	"GNU C11 5.4.1 20160609 (release) [ARM/embedded-5-br"
+ 1891      43313120 
+ 1891      352E342E 
+ 1891      31203230 
+ 1891      31363036 
+ 1892 0040 616E6368 		.ascii	"anch revision 237715] -mcpu=cortex-m3 -mthumb -g -O"
+ 1892      20726576 
+ 1892      6973696F 
+ 1892      6E203233 
+ 1892      37373135 
+ 1893 0073 30202D66 		.ascii	"0 -ffunction-sections -ffat-lto-objects\000"
+ 1893      66756E63 
+ 1893      74696F6E 
+ 1893      2D736563 
+ 1893      74696F6E 
+ 1894              	.LASF37:
+ 1895 009b 416E616C 		.ascii	"AnalogSetDefault\000"
+ 1895      6F675365 
+ 1895      74446566 
+ 1895      61756C74 
+ 1895      00
+ 1896              	.LASF51:
+ 1897 00ac 47656E65 		.ascii	"Generated_Source\\PSoC5\\cyfitter_cfg.c\000"
+ 1897      72617465 
+ 1897      645F536F 
+ 1897      75726365 
+ 1897      5C50536F 
+ 1898              	.LASF21:
+ARM GAS  C:\Users\JENNEW~1\AppData\Local\Temp\ccsNPYyj.s 			page 43
+
+
+ 1899 00d2 76616C75 		.ascii	"value\000"
+ 1899      6500
+ 1900              	.LASF33:
+ 1901 00d8 636F756E 		.ascii	"count\000"
+ 1901      7400
+ 1902              	.LASF34:
+ 1903 00de 436C6F63 		.ascii	"ClockSetup\000"
+ 1903      6B536574 
+ 1903      757000
+ 1904              	.LASF48:
+ 1905 00e9 73726350 		.ascii	"srcPtr\000"
+ 1905      747200
+ 1906              	.LASF49:
+ 1907 00f0 6E756D42 		.ascii	"numBytes\000"
+ 1907      79746573 
+ 1907      00
+ 1908              	.LASF6:
+ 1909 00f9 73686F72 		.ascii	"short unsigned int\000"
+ 1909      7420756E 
+ 1909      7369676E 
+ 1909      65642069 
+ 1909      6E7400
+ 1910              	.LASF26:
+ 1911 010c 4359434F 		.ascii	"CYCONFIGCPYCODE\000"
+ 1911      4E464947 
+ 1911      43505943 
+ 1911      4F444500 
+ 1912              	.LASF36:
+ 1913 011c 706C6C4C 		.ascii	"pllLock\000"
+ 1913      6F636B00 
+ 1914              	.LASF38:
+ 1915 0124 62675F78 		.ascii	"bg_xover_inl_trim\000"
+ 1915      6F766572 
+ 1915      5F696E6C 
+ 1915      5F747269 
+ 1915      6D00
+ 1916              	.LASF16:
+ 1917 0136 666C6F61 		.ascii	"float\000"
  1917      7400
- 1918              	.LASF34:
- 1919 013d 436C6F63 		.ascii	"ClockSetup\000"
- 1919      6B536574 
- 1919      757000
- 1920              	.LASF48:
- 1921 0148 73726350 		.ascii	"srcPtr\000"
- 1921      747200
- 1922              	.LASF49:
- 1923 014f 6E756D42 		.ascii	"numBytes\000"
- 1923      79746573 
- 1923      00
- 1924              	.LASF6:
- 1925 0158 73686F72 		.ascii	"short unsigned int\000"
- 1925      7420756E 
- 1925      7369676E 
- 1925      65642069 
- 1925      6E7400
- 1926              	.LASF26:
- 1927 016b 4359434F 		.ascii	"CYCONFIGCPYCODE\000"
- 1927      4E464947 
- 1927      43505943 
- 1927      4F444500 
- 1928              	.LASF36:
- 1929 017b 706C6C4C 		.ascii	"pllLock\000"
- 1929      6F636B00 
- 1930              	.LASF38:
- 1931 0183 62675F78 		.ascii	"bg_xover_inl_trim\000"
- 1931      6F766572 
-ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccOfPsew.s 			page 44
+ 1918              	.LASF27:
+ 1919 013c 4379436C 		.ascii	"CyClockStartupError\000"
+ 1919      6F636B53 
+ 1919      74617274 
+ 1919      75704572 
+ 1919      726F7200 
+ 1920              	.LASF25:
+ 1921 0150 64657374 		.ascii	"dest\000"
+ 1921      00
+ 1922              	.LASF45:
+ 1923 0155 6366675F 		.ascii	"cfg_memset_list\000"
+ 1923      6D656D73 
+ 1923      65745F6C 
+ 1923      69737400 
+ 1924              	.LASF42:
+ 1925 0165 73697A65 		.ascii	"size\000"
+ 1925      00
+ 1926              	.LASF18:
+ARM GAS  C:\Users\JENNEW~1\AppData\Local\Temp\ccsNPYyj.s 			page 44
 
 
- 1931      5F696E6C 
- 1931      5F747269 
- 1931      6D00
- 1932              	.LASF16:
- 1933 0195 666C6F61 		.ascii	"float\000"
- 1933      7400
- 1934              	.LASF27:
- 1935 019b 4379436C 		.ascii	"CyClockStartupError\000"
- 1935      6F636B53 
- 1935      74617274 
- 1935      75704572 
- 1935      726F7200 
- 1936              	.LASF25:
- 1937 01af 64657374 		.ascii	"dest\000"
- 1937      00
- 1938              	.LASF45:
- 1939 01b4 6366675F 		.ascii	"cfg_memset_list\000"
- 1939      6D656D73 
- 1939      65745F6C 
- 1939      69737400 
- 1940              	.LASF42:
- 1941 01c4 73697A65 		.ascii	"size\000"
- 1941      00
- 1942              	.LASF18:
- 1943 01c9 72656738 		.ascii	"reg8\000"
- 1943      00
- 1944              	.LASF8:
- 1945 01ce 6C6F6E67 		.ascii	"long unsigned int\000"
- 1945      20756E73 
- 1945      69676E65 
- 1945      6420696E 
- 1945      7400
- 1946              	.LASF13:
- 1947 01e0 75696E74 		.ascii	"uint8\000"
- 1947      3800
- 1948              	.LASF23:
- 1949 01e6 43594D45 		.ascii	"CYMEMZERO\000"
- 1949      4D5A4552 
- 1949      4F00
- 1950              	.LASF53:
- 1951 01f0 53657441 		.ascii	"SetAnalogRoutingPumps\000"
- 1951      6E616C6F 
- 1951      67526F75 
- 1951      74696E67 
- 1951      50756D70 
- 1952              	.LASF47:
- 1953 0206 64657374 		.ascii	"destPtr\000"
- 1953      50747200 
- 1954              	.LASF17:
- 1955 020e 646F7562 		.ascii	"double\000"
- 1955      6C6500
- 1956              	.LASF29:
- 1957 0215 6366675F 		.ascii	"cfg_write_bytes32\000"
- 1957      77726974 
- 1957      655F6279 
- 1957      74657333 
- 1957      3200
-ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccOfPsew.s 			page 45
+ 1927 016a 72656738 		.ascii	"reg8\000"
+ 1927      00
+ 1928              	.LASF8:
+ 1929 016f 6C6F6E67 		.ascii	"long unsigned int\000"
+ 1929      20756E73 
+ 1929      69676E65 
+ 1929      6420696E 
+ 1929      7400
+ 1930              	.LASF13:
+ 1931 0181 75696E74 		.ascii	"uint8\000"
+ 1931      3800
+ 1932              	.LASF23:
+ 1933 0187 43594D45 		.ascii	"CYMEMZERO\000"
+ 1933      4D5A4552 
+ 1933      4F00
+ 1934              	.LASF53:
+ 1935 0191 53657441 		.ascii	"SetAnalogRoutingPumps\000"
+ 1935      6E616C6F 
+ 1935      67526F75 
+ 1935      74696E67 
+ 1935      50756D70 
+ 1936              	.LASF47:
+ 1937 01a7 64657374 		.ascii	"destPtr\000"
+ 1937      50747200 
+ 1938              	.LASF17:
+ 1939 01af 646F7562 		.ascii	"double\000"
+ 1939      6C6500
+ 1940              	.LASF29:
+ 1941 01b6 6366675F 		.ascii	"cfg_write_bytes32\000"
+ 1941      77726974 
+ 1941      655F6279 
+ 1941      74657333 
+ 1941      3200
+ 1942              	.LASF52:
+ 1943 01c8 433A5C55 		.ascii	"C:\\Users\\Jennewein\\Documents\\hamish-workspace\\"
+ 1943      73657273 
+ 1943      5C4A656E 
+ 1943      6E657765 
+ 1943      696E5C44 
+ 1944 01f6 50536F43 		.ascii	"PSoC-Programs\\test_projects\\Proj08_DemoTxIntegrat"
+ 1944      2D50726F 
+ 1944      6772616D 
+ 1944      735C7465 
+ 1944      73745F70 
+ 1945 0227 696F6E2E 		.ascii	"ion.cydsn\000"
+ 1945      63796473 
+ 1945      6E00
+ 1946              	.LASF30:
+ 1947 0231 61646472 		.ascii	"addr_table\000"
+ 1947      5F746162 
+ 1947      6C6500
+ 1948              	.LASF14:
+ 1949 023c 75696E74 		.ascii	"uint16\000"
+ 1949      313600
+ 1950              	.LASF31:
+ 1951 0243 64617461 		.ascii	"data_table\000"
+ 1951      5F746162 
+ARM GAS  C:\Users\JENNEW~1\AppData\Local\Temp\ccsNPYyj.s 			page 45
 
 
- 1958              	.LASF54:
- 1959 0227 63796669 		.ascii	"cyfitter_cfg\000"
- 1959      74746572 
- 1959      5F636667 
+ 1951      6C6500
+ 1952              	.LASF28:
+ 1953 024e 6572726F 		.ascii	"errorCode\000"
+ 1953      72436F64 
+ 1953      6500
+ 1954              	.LASF15:
+ 1955 0258 75696E74 		.ascii	"uint32\000"
+ 1955      333200
+ 1956              	.LASF4:
+ 1957 025f 756E7369 		.ascii	"unsigned char\000"
+ 1957      676E6564 
+ 1957      20636861 
+ 1957      7200
+ 1958              	.LASF0:
+ 1959 026d 756E7369 		.ascii	"unsigned int\000"
+ 1959      676E6564 
+ 1959      20696E74 
  1959      00
- 1960              	.LASF30:
- 1961 0234 61646472 		.ascii	"addr_table\000"
- 1961      5F746162 
- 1961      6C6500
- 1962              	.LASF14:
- 1963 023f 75696E74 		.ascii	"uint16\000"
- 1963      313600
- 1964              	.LASF31:
- 1965 0246 64617461 		.ascii	"data_table\000"
- 1965      5F746162 
- 1965      6C6500
- 1966              	.LASF28:
- 1967 0251 6572726F 		.ascii	"errorCode\000"
- 1967      72436F64 
- 1967      6500
- 1968              	.LASF15:
- 1969 025b 75696E74 		.ascii	"uint32\000"
- 1969      333200
- 1970              	.LASF4:
- 1971 0262 756E7369 		.ascii	"unsigned char\000"
- 1971      676E6564 
- 1971      20636861 
- 1971      7200
- 1972              	.LASF0:
- 1973 0270 756E7369 		.ascii	"unsigned int\000"
- 1973      676E6564 
- 1973      20696E74 
- 1973      00
- 1974              	.LASF41:
- 1975 027d 61646472 		.ascii	"address\000"
- 1975      65737300 
- 1976              	.LASF9:
- 1977 0285 6C6F6E67 		.ascii	"long long unsigned int\000"
- 1977      206C6F6E 
- 1977      6720756E 
- 1977      7369676E 
- 1977      65642069 
- 1978              	.LASF43:
- 1979 029c 6366675F 		.ascii	"cfg_memset_t\000"
- 1979      6D656D73 
- 1979      65745F74 
- 1979      00
- 1980              	.LASF32:
- 1981 02a9 62617365 		.ascii	"baseAddr\000"
- 1981      41646472 
- 1981      00
- 1982              	.LASF10:
- 1983 02b2 73697A65 		.ascii	"sizetype\000"
- 1983      74797065 
+ 1960              	.LASF54:
+ 1961 027a 63796669 		.ascii	"cyfitter_cfg\000"
+ 1961      74746572 
+ 1961      5F636667 
+ 1961      00
+ 1962              	.LASF41:
+ 1963 0287 61646472 		.ascii	"address\000"
+ 1963      65737300 
+ 1964              	.LASF9:
+ 1965 028f 6C6F6E67 		.ascii	"long long unsigned int\000"
+ 1965      206C6F6E 
+ 1965      6720756E 
+ 1965      7369676E 
+ 1965      65642069 
+ 1966              	.LASF43:
+ 1967 02a6 6366675F 		.ascii	"cfg_memset_t\000"
+ 1967      6D656D73 
+ 1967      65745F74 
+ 1967      00
+ 1968              	.LASF32:
+ 1969 02b3 62617365 		.ascii	"baseAddr\000"
+ 1969      41646472 
+ 1969      00
+ 1970              	.LASF10:
+ 1971 02bc 73697A65 		.ascii	"sizetype\000"
+ 1971      74797065 
+ 1971      00
+ 1972              	.LASF1:
+ 1973 02c5 6C6F6E67 		.ascii	"long long int\000"
+ 1973      206C6F6E 
+ 1973      6720696E 
+ 1973      7400
+ 1974              	.LASF35:
+ 1975 02d3 74696D65 		.ascii	"timeout\000"
+ 1975      6F757400 
+ 1976              	.LASF22:
+ 1977 02db 63795F63 		.ascii	"cy_cfg_addrvalue_t\000"
+ 1977      66675F61 
+ 1977      64647276 
+ARM GAS  C:\Users\JENNEW~1\AppData\Local\Temp\ccsNPYyj.s 			page 46
+
+
+ 1977      616C7565 
+ 1977      5F7400
+ 1978              	.LASF20:
+ 1979 02ee 6F666673 		.ascii	"offset\000"
+ 1979      657400
+ 1980              	.LASF5:
+ 1981 02f5 73686F72 		.ascii	"short int\000"
+ 1981      7420696E 
+ 1981      7400
+ 1982              	.LASF44:
+ 1983 02ff 6366675F 		.ascii	"cfg_memcpy_t\000"
+ 1983      6D656D63 
+ 1983      70795F74 
  1983      00
- 1984              	.LASF1:
- 1985 02bb 6C6F6E67 		.ascii	"long long int\000"
-ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccOfPsew.s 			page 46
-
-
- 1985      206C6F6E 
- 1985      6720696E 
- 1985      7400
- 1986              	.LASF35:
- 1987 02c9 74696D65 		.ascii	"timeout\000"
- 1987      6F757400 
- 1988              	.LASF22:
- 1989 02d1 63795F63 		.ascii	"cy_cfg_addrvalue_t\000"
- 1989      66675F61 
- 1989      64647276 
- 1989      616C7565 
- 1989      5F7400
- 1990              	.LASF20:
- 1991 02e4 6F666673 		.ascii	"offset\000"
- 1991      657400
- 1992              	.LASF5:
- 1993 02eb 73686F72 		.ascii	"short int\000"
- 1993      7420696E 
- 1993      7400
- 1994              	.LASF19:
- 1995 02f5 72656731 		.ascii	"reg16\000"
- 1995      3600
- 1996              	.LASF44:
- 1997 02fb 6366675F 		.ascii	"cfg_memcpy_t\000"
- 1997      6D656D63 
- 1997      70795F74 
+ 1984              	.LASF39:
+ 1985 030c 656E6162 		.ascii	"enabled\000"
+ 1985      6C656400 
+ 1986              	.LASF7:
+ 1987 0314 6C6F6E67 		.ascii	"long int\000"
+ 1987      20696E74 
+ 1987      00
+ 1988              	.LASF11:
+ 1989 031d 63686172 		.ascii	"char\000"
+ 1989      00
+ 1990              	.LASF2:
+ 1991 0322 6C6F6E67 		.ascii	"long double\000"
+ 1991      20646F75 
+ 1991      626C6500 
+ 1992              	.LASF3:
+ 1993 032e 7369676E 		.ascii	"signed char\000"
+ 1993      65642063 
+ 1993      68617200 
+ 1994              	.LASF46:
+ 1995 033a 6366675F 		.ascii	"cfg_memcpy_list\000"
+ 1995      6D656D63 
+ 1995      70795F6C 
+ 1995      69737400 
+ 1996              	.LASF40:
+ 1997 034a 72656756 		.ascii	"regValue\000"
+ 1997      616C7565 
  1997      00
- 1998              	.LASF39:
- 1999 0308 656E6162 		.ascii	"enabled\000"
- 1999      6C656400 
- 2000              	.LASF7:
- 2001 0310 6C6F6E67 		.ascii	"long int\000"
- 2001      20696E74 
- 2001      00
- 2002              	.LASF11:
- 2003 0319 63686172 		.ascii	"char\000"
- 2003      00
- 2004              	.LASF2:
- 2005 031e 6C6F6E67 		.ascii	"long double\000"
- 2005      20646F75 
- 2005      626C6500 
- 2006              	.LASF3:
- 2007 032a 7369676E 		.ascii	"signed char\000"
- 2007      65642063 
- 2007      68617200 
- 2008              	.LASF46:
- 2009 0336 6366675F 		.ascii	"cfg_memcpy_list\000"
- 2009      6D656D63 
- 2009      70795F6C 
- 2009      69737400 
- 2010              	.LASF40:
- 2011 0346 72656756 		.ascii	"regValue\000"
- 2011      616C7565 
- 2011      00
- 2012              	.LASF24:
- 2013 034f 4359434F 		.ascii	"CYCONFIGCPY\000"
- 2013      4E464947 
-ARM GAS  C:\Users\yoons\AppData\Local\Temp\ccOfPsew.s 			page 47
-
-
- 2013      43505900 
- 2014              		.ident	"GCC: (GNU Tools for ARM Embedded Processors) 5.4.1 20160609 (release) [ARM/embedded-5-bran
+ 1998              	.LASF24:
+ 1999 0353 4359434F 		.ascii	"CYCONFIGCPY\000"
+ 1999      4E464947 
+ 1999      43505900 
+ 2000              		.ident	"GCC: (GNU Tools for ARM Embedded Processors) 5.4.1 20160609 (release) [ARM/embedded-5-bran

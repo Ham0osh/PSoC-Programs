@@ -1,6 +1,6 @@
 // ======================================================================
 // Proj08_DemoTxIntegration.v generated from TopDesign.cysch
-// 06/15/2026 at 12:25
+// 07/21/2026 at 10:38
 // This file is auto generated. ANY EDITS YOU MAKE MAY BE LOST WHEN THIS FILE IS REGENERATED!!!
 // ======================================================================
 
@@ -833,7 +833,6 @@ module top ;
           wire  Net_454;
           wire  Net_438;
           wire [7:0] Net_439;
-          wire  Net_433;
           wire  Net_393;
           wire  Net_392;
           wire  Net_391;
@@ -863,15 +862,14 @@ module top ;
           wire  Net_397;
           wire  Net_396;
           wire  Net_395;
+          wire  Net_467;
+          wire  Net_466;
           wire  Net_369;
-          wire  Net_412;
-          wire  Net_394;
     electrical  Net_460;
           wire  Net_436;
           wire  Net_12;
           wire  Net_123;
           wire  Net_404;
-          wire  Net_464;
 
     UART_v2_50_0 UART_MOVI (
         .clock(Net_123),
@@ -882,7 +880,7 @@ module top ;
         .rx_clk(Net_398),
         .rx_data(Net_399),
         .rx_interrupt(Net_404),
-        .tx(Net_394),
+        .tx(Net_466),
         .tx_clk(Net_400),
         .tx_data(Net_401),
         .tx_en(Net_402),
@@ -1033,7 +1031,7 @@ module top ;
 		  .input_buffer_sel(2'b00))
 		Tx_2
 		 (.oe(tmpOE__Tx_2_net),
-		  .y({Net_394}),
+		  .y({Net_466}),
 		  .fb({tmpFB_0__Tx_2_net[0:0]}),
 		  .io({tmpIO_0__Tx_2_net[0:0]}),
 		  .siovref({Net_460}),
@@ -1185,7 +1183,7 @@ module top ;
         .cts_n(1'b0),
         .reset(1'b0),
         .rts_n(Net_387),
-        .rx(Net_464),
+        .rx(Net_467),
         .rx_clk(Net_388),
         .rx_data(Net_389),
         .rx_interrupt(Net_382),
@@ -1267,7 +1265,7 @@ module top ;
 		Rx_SBC
 		 (.oe(tmpOE__Rx_SBC_net),
 		  .y({1'b0}),
-		  .fb({Net_464}),
+		  .fb({Net_467}),
 		  .io({tmpIO_0__Rx_SBC_net[0:0]}),
 		  .siovref({Net_460}),
 		  .interrupt({tmpINTERRUPT_0__Rx_SBC_net[0:0]}),
@@ -1361,11 +1359,11 @@ module top ;
 		 (.int_signal(Net_382));
 
 
-	wire [0:0] tmpOE__Pin_Debug_Tick_net;
-	wire [0:0] tmpFB_0__Pin_Debug_Tick_net;
-	wire [0:0] tmpIO_0__Pin_Debug_Tick_net;
-	wire [0:0] tmpINTERRUPT_0__Pin_Debug_Tick_net;
-	electrical [0:0] tmpSIOVREF__Pin_Debug_Tick_net;
+	wire [0:0] tmpOE__Pin_Debug_ControlTick_net;
+	wire [0:0] tmpFB_0__Pin_Debug_ControlTick_net;
+	wire [0:0] tmpIO_0__Pin_Debug_ControlTick_net;
+	wire [0:0] tmpINTERRUPT_0__Pin_Debug_ControlTick_net;
+	electrical [0:0] tmpSIOVREF__Pin_Debug_ControlTick_net;
 
 	cy_psoc3_pins_v1_10
 		#(.id("20a2eb7e-52e0-46af-b113-4166f8bb7d70"),
@@ -1389,7 +1387,7 @@ module top ;
 		  .oe_sync(1'b0),
 		  .output_clk_en(0),
 		  .output_clock_mode(1'b0),
-		  .output_conn(1'b1),
+		  .output_conn(1'b0),
 		  .output_mode(1'b0),
 		  .output_reset(0),
 		  .output_sync(1'b0),
@@ -1420,13 +1418,13 @@ module top ;
 		  .ovt_needed(1'b0),
 		  .ovt_slew_control(2'b00),
 		  .input_buffer_sel(2'b00))
-		Pin_Debug_Tick
-		 (.oe(tmpOE__Pin_Debug_Tick_net),
-		  .y({Net_412}),
-		  .fb({tmpFB_0__Pin_Debug_Tick_net[0:0]}),
-		  .io({tmpIO_0__Pin_Debug_Tick_net[0:0]}),
-		  .siovref(tmpSIOVREF__Pin_Debug_Tick_net),
-		  .interrupt({tmpINTERRUPT_0__Pin_Debug_Tick_net[0:0]}),
+		Pin_Debug_ControlTick
+		 (.oe(tmpOE__Pin_Debug_ControlTick_net),
+		  .y({1'b0}),
+		  .fb({tmpFB_0__Pin_Debug_ControlTick_net[0:0]}),
+		  .io({tmpIO_0__Pin_Debug_ControlTick_net[0:0]}),
+		  .siovref(tmpSIOVREF__Pin_Debug_ControlTick_net),
+		  .interrupt({tmpINTERRUPT_0__Pin_Debug_ControlTick_net[0:0]}),
 		  .in_clock({1'b0}),
 		  .in_clock_en({1'b1}),
 		  .in_reset({1'b0}),
@@ -1434,7 +1432,7 @@ module top ;
 		  .out_clock_en({1'b1}),
 		  .out_reset({1'b0}));
 
-	assign tmpOE__Pin_Debug_Tick_net = (`CYDEV_CHIP_MEMBER_USED == `CYDEV_CHIP_MEMBER_3A && `CYDEV_CHIP_REVISION_USED < `CYDEV_CHIP_REVISION_3A_ES3) ? ~{1'b1} : {1'b1};
+	assign tmpOE__Pin_Debug_ControlTick_net = (`CYDEV_CHIP_MEMBER_USED == `CYDEV_CHIP_MEMBER_3A && `CYDEV_CHIP_REVISION_USED < `CYDEV_CHIP_REVISION_3A_ES3) ? ~{1'b1} : {1'b1};
 
 	wire [0:0] tmpOE__Pin_Debug_SuperLoop_net;
 	wire [0:0] tmpFB_0__Pin_Debug_SuperLoop_net;
@@ -1586,11 +1584,11 @@ module top ;
 
 	assign tmpOE__Pin_Debug_CoarseCentroid_net = (`CYDEV_CHIP_MEMBER_USED == `CYDEV_CHIP_MEMBER_3A && `CYDEV_CHIP_REVISION_USED < `CYDEV_CHIP_REVISION_3A_ES3) ? ~{1'b1} : {1'b1};
 
-	wire [0:0] tmpOE__Pin_Debug_GimbalComms_net;
-	wire [0:0] tmpFB_0__Pin_Debug_GimbalComms_net;
-	wire [0:0] tmpIO_0__Pin_Debug_GimbalComms_net;
-	wire [0:0] tmpINTERRUPT_0__Pin_Debug_GimbalComms_net;
-	electrical [0:0] tmpSIOVREF__Pin_Debug_GimbalComms_net;
+	wire [0:0] tmpOE__Pin_Debug_GimbalDrive_net;
+	wire [0:0] tmpFB_0__Pin_Debug_GimbalDrive_net;
+	wire [0:0] tmpIO_0__Pin_Debug_GimbalDrive_net;
+	wire [0:0] tmpINTERRUPT_0__Pin_Debug_GimbalDrive_net;
+	electrical [0:0] tmpSIOVREF__Pin_Debug_GimbalDrive_net;
 
 	cy_psoc3_pins_v1_10
 		#(.id("458d132a-91f8-4ede-a731-1b4b58be5b4b"),
@@ -1614,7 +1612,7 @@ module top ;
 		  .oe_sync(1'b0),
 		  .output_clk_en(0),
 		  .output_clock_mode(1'b0),
-		  .output_conn(1'b1),
+		  .output_conn(1'b0),
 		  .output_mode(1'b0),
 		  .output_reset(0),
 		  .output_sync(1'b0),
@@ -1645,13 +1643,13 @@ module top ;
 		  .ovt_needed(1'b0),
 		  .ovt_slew_control(2'b00),
 		  .input_buffer_sel(2'b00))
-		Pin_Debug_GimbalComms
-		 (.oe(tmpOE__Pin_Debug_GimbalComms_net),
-		  .y({Net_394}),
-		  .fb({tmpFB_0__Pin_Debug_GimbalComms_net[0:0]}),
-		  .io({tmpIO_0__Pin_Debug_GimbalComms_net[0:0]}),
-		  .siovref(tmpSIOVREF__Pin_Debug_GimbalComms_net),
-		  .interrupt({tmpINTERRUPT_0__Pin_Debug_GimbalComms_net[0:0]}),
+		Pin_Debug_GimbalDrive
+		 (.oe(tmpOE__Pin_Debug_GimbalDrive_net),
+		  .y({1'b0}),
+		  .fb({tmpFB_0__Pin_Debug_GimbalDrive_net[0:0]}),
+		  .io({tmpIO_0__Pin_Debug_GimbalDrive_net[0:0]}),
+		  .siovref(tmpSIOVREF__Pin_Debug_GimbalDrive_net),
+		  .interrupt({tmpINTERRUPT_0__Pin_Debug_GimbalDrive_net[0:0]}),
 		  .in_clock({1'b0}),
 		  .in_clock_en({1'b1}),
 		  .in_reset({1'b0}),
@@ -1659,13 +1657,13 @@ module top ;
 		  .out_clock_en({1'b1}),
 		  .out_reset({1'b0}));
 
-	assign tmpOE__Pin_Debug_GimbalComms_net = (`CYDEV_CHIP_MEMBER_USED == `CYDEV_CHIP_MEMBER_3A && `CYDEV_CHIP_REVISION_USED < `CYDEV_CHIP_REVISION_3A_ES3) ? ~{1'b1} : {1'b1};
+	assign tmpOE__Pin_Debug_GimbalDrive_net = (`CYDEV_CHIP_MEMBER_USED == `CYDEV_CHIP_MEMBER_3A && `CYDEV_CHIP_REVISION_USED < `CYDEV_CHIP_REVISION_3A_ES3) ? ~{1'b1} : {1'b1};
 
-	wire [0:0] tmpOE__Pin_Debug_SBCComms_net;
-	wire [0:0] tmpFB_0__Pin_Debug_SBCComms_net;
-	wire [0:0] tmpIO_0__Pin_Debug_SBCComms_net;
-	wire [0:0] tmpINTERRUPT_0__Pin_Debug_SBCComms_net;
-	electrical [0:0] tmpSIOVREF__Pin_Debug_SBCComms_net;
+	wire [0:0] tmpOE__Pin_Debug_SBCRx_net;
+	wire [0:0] tmpFB_0__Pin_Debug_SBCRx_net;
+	wire [0:0] tmpIO_0__Pin_Debug_SBCRx_net;
+	wire [0:0] tmpINTERRUPT_0__Pin_Debug_SBCRx_net;
+	electrical [0:0] tmpSIOVREF__Pin_Debug_SBCRx_net;
 
 	cy_psoc3_pins_v1_10
 		#(.id("19218b9d-a857-49e0-bc81-16ec577e5b91"),
@@ -1689,7 +1687,7 @@ module top ;
 		  .oe_sync(1'b0),
 		  .output_clk_en(0),
 		  .output_clock_mode(1'b0),
-		  .output_conn(1'b1),
+		  .output_conn(1'b0),
 		  .output_mode(1'b0),
 		  .output_reset(0),
 		  .output_sync(1'b0),
@@ -1720,13 +1718,13 @@ module top ;
 		  .ovt_needed(1'b0),
 		  .ovt_slew_control(2'b00),
 		  .input_buffer_sel(2'b00))
-		Pin_Debug_SBCComms
-		 (.oe(tmpOE__Pin_Debug_SBCComms_net),
-		  .y({Net_464}),
-		  .fb({tmpFB_0__Pin_Debug_SBCComms_net[0:0]}),
-		  .io({tmpIO_0__Pin_Debug_SBCComms_net[0:0]}),
-		  .siovref(tmpSIOVREF__Pin_Debug_SBCComms_net),
-		  .interrupt({tmpINTERRUPT_0__Pin_Debug_SBCComms_net[0:0]}),
+		Pin_Debug_SBCRx
+		 (.oe(tmpOE__Pin_Debug_SBCRx_net),
+		  .y({1'b0}),
+		  .fb({tmpFB_0__Pin_Debug_SBCRx_net[0:0]}),
+		  .io({tmpIO_0__Pin_Debug_SBCRx_net[0:0]}),
+		  .siovref(tmpSIOVREF__Pin_Debug_SBCRx_net),
+		  .interrupt({tmpINTERRUPT_0__Pin_Debug_SBCRx_net[0:0]}),
 		  .in_clock({1'b0}),
 		  .in_clock_en({1'b1}),
 		  .in_reset({1'b0}),
@@ -1734,19 +1732,7 @@ module top ;
 		  .out_clock_en({1'b1}),
 		  .out_reset({1'b0}));
 
-	assign tmpOE__Pin_Debug_SBCComms_net = (`CYDEV_CHIP_MEMBER_USED == `CYDEV_CHIP_MEMBER_3A && `CYDEV_CHIP_REVISION_USED < `CYDEV_CHIP_REVISION_3A_ES3) ? ~{1'b1} : {1'b1};
-
-
-	cy_clock_v1_0
-		#(.id("0e5f262d-a2c7-4f43-a1ba-10eac82bba7f"),
-		  .source_clock_id("61737EF6-3B74-48f9-8B91-F7473A442AE7"),
-		  .divisor(0),
-		  .period("83333333.3333333"),
-		  .is_direct(0),
-		  .is_digital(1))
-		Clock_MCU
-		 (.clock_out(Net_412));
-
+	assign tmpOE__Pin_Debug_SBCRx_net = (`CYDEV_CHIP_MEMBER_USED == `CYDEV_CHIP_MEMBER_3A && `CYDEV_CHIP_REVISION_USED < `CYDEV_CHIP_REVISION_3A_ES3) ? ~{1'b1} : {1'b1};
 
 	wire [0:0] tmpOE__Pin_SwitchAuto_net;
 	wire [0:0] tmpFB_0__Pin_SwitchAuto_net;
@@ -1836,11 +1822,11 @@ module top ;
         .vbusdet(1'b0));
     defparam USBFS_DEBUG.epDMAautoOptimization = 0;
 
-	wire [0:0] tmpOE__Pin_Debug_MOVI_RX_net;
-	wire [0:0] tmpFB_0__Pin_Debug_MOVI_RX_net;
-	wire [0:0] tmpIO_0__Pin_Debug_MOVI_RX_net;
-	wire [0:0] tmpINTERRUPT_0__Pin_Debug_MOVI_RX_net;
-	electrical [0:0] tmpSIOVREF__Pin_Debug_MOVI_RX_net;
+	wire [0:0] tmpOE__Pin_Debug_MoviRx_net;
+	wire [0:0] tmpFB_0__Pin_Debug_MoviRx_net;
+	wire [0:0] tmpIO_0__Pin_Debug_MoviRx_net;
+	wire [0:0] tmpINTERRUPT_0__Pin_Debug_MoviRx_net;
+	electrical [0:0] tmpSIOVREF__Pin_Debug_MoviRx_net;
 
 	cy_psoc3_pins_v1_10
 		#(.id("d92dcf8d-210e-413c-a101-d67cb9ad0449"),
@@ -1895,13 +1881,13 @@ module top ;
 		  .ovt_needed(1'b0),
 		  .ovt_slew_control(2'b00),
 		  .input_buffer_sel(2'b00))
-		Pin_Debug_MOVI_RX
-		 (.oe(tmpOE__Pin_Debug_MOVI_RX_net),
+		Pin_Debug_MoviRx
+		 (.oe(tmpOE__Pin_Debug_MoviRx_net),
 		  .y({1'b0}),
-		  .fb({tmpFB_0__Pin_Debug_MOVI_RX_net[0:0]}),
-		  .io({tmpIO_0__Pin_Debug_MOVI_RX_net[0:0]}),
-		  .siovref(tmpSIOVREF__Pin_Debug_MOVI_RX_net),
-		  .interrupt({tmpINTERRUPT_0__Pin_Debug_MOVI_RX_net[0:0]}),
+		  .fb({tmpFB_0__Pin_Debug_MoviRx_net[0:0]}),
+		  .io({tmpIO_0__Pin_Debug_MoviRx_net[0:0]}),
+		  .siovref(tmpSIOVREF__Pin_Debug_MoviRx_net),
+		  .interrupt({tmpINTERRUPT_0__Pin_Debug_MoviRx_net[0:0]}),
 		  .in_clock({1'b0}),
 		  .in_clock_en({1'b1}),
 		  .in_reset({1'b0}),
@@ -1909,7 +1895,7 @@ module top ;
 		  .out_clock_en({1'b1}),
 		  .out_reset({1'b0}));
 
-	assign tmpOE__Pin_Debug_MOVI_RX_net = (`CYDEV_CHIP_MEMBER_USED == `CYDEV_CHIP_MEMBER_3A && `CYDEV_CHIP_REVISION_USED < `CYDEV_CHIP_REVISION_3A_ES3) ? ~{1'b1} : {1'b1};
+	assign tmpOE__Pin_Debug_MoviRx_net = (`CYDEV_CHIP_MEMBER_USED == `CYDEV_CHIP_MEMBER_3A && `CYDEV_CHIP_REVISION_USED < `CYDEV_CHIP_REVISION_3A_ES3) ? ~{1'b1} : {1'b1};
 
 
 

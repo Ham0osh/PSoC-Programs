@@ -435,11 +435,11 @@
       <Data key="6c7cb89b-3b09-41e2-8371-9c8786c0fcb9/8b77a6c4-10a0-4390-971c-672353e2a49c" value="USBFS_DEBUG_Dm" />
       <Data key="6c7cb89b-3b09-41e2-8371-9c8786c0fcb9/618a72fc-5ddd-4df5-958f-a3d55102db42" value="USBFS_DEBUG_Dp" />
       <Data key="8d318d8b-cf7b-4b6b-b02c-ab1c5c49d0ba" value="ModeSwitch" />
-      <Data key="20a2eb7e-52e0-46af-b113-4166f8bb7d70" value="Pin_Debug_Tick" />
+      <Data key="20a2eb7e-52e0-46af-b113-4166f8bb7d70" value="Pin_Debug_ControlTick" />
       <Data key="27b5dc82-7bc5-4a6c-9890-b31b36cc7cf2" value="Rx_2" />
       <Data key="83e4857d-8422-4fdc-94e9-c3ad81a8f0d8" value="Pin_SCLK" />
-      <Data key="458d132a-91f8-4ede-a731-1b4b58be5b4b" value="Pin_Debug_GimbalComms" />
-      <Data key="19218b9d-a857-49e0-bc81-16ec577e5b91" value="Pin_Debug_SBCComms" />
+      <Data key="458d132a-91f8-4ede-a731-1b4b58be5b4b" value="Pin_Debug_GimbalDrive" />
+      <Data key="19218b9d-a857-49e0-bc81-16ec577e5b91" value="Pin_Debug_SBCRx" />
       <Data key="76286fae-8e70-4a13-8fce-3a253e81f4b7" value="Rx_SBC" />
       <Data key="89373ea0-d317-4130-bd17-5d3cefcdeec3/77253644-2d29-412d-87e5-52485cd7a6d7" value="LCD_LCDPort" />
       <Data key="89373ea0-d317-4130-bd17-5d3cefcdeec3/ed092b9b-d398-4703-be89-cebf998501f6" value="LCD_LCDPort" />
@@ -449,7 +449,7 @@
       <Data key="a78e34cb-14ed-4311-a773-9c28d26c2cb4" value="Pin_Debug_SuperLoop" />
       <Data key="a822a910-4338-4944-8665-2c74a50176c6" value="Pin_Debug_CoarseCentroid" />
       <Data key="cc3bcd7e-5dc0-48ea-9bf6-6aa082be1ada" value="VRx" />
-      <Data key="d92dcf8d-210e-413c-a101-d67cb9ad0449" value="Pin_Debug_MOVI_RX" />
+      <Data key="d92dcf8d-210e-413c-a101-d67cb9ad0449" value="Pin_Debug_MoviRx" />
       <Data key="e851a3b9-efb8-48be-bbb8-b303b216c393" value="Pin_LED" />
       <Data key="ed092b9b-d398-4703-be89-cebf998501f6" value="Tx_1" />
       <Data key="f5f1ab68-5189-41bb-bcd4-e89cb1f41d3f" value="Tx_SBC" />
@@ -474,12 +474,22 @@
     </Group>
     <Group key="5bcb76eb-b788-4a15-9bc5-086d2fde9cb3">
       <Group key="0">
-        <Data key="Port Format" value="1,4" />
+        <Data key="Port Format" value="2,2" />
       </Group>
     </Group>
     <Group key="6a89d565-3f6d-45a3-8b8b-4a81359107c9">
       <Group key="0">
         <Data key="Port Format" value="12,5" />
+      </Group>
+    </Group>
+    <Group key="6c7cb89b-3b09-41e2-8371-9c8786c0fcb9/8b77a6c4-10a0-4390-971c-672353e2a49c">
+      <Group key="0">
+        <Data key="Port Format" value="15,7" />
+      </Group>
+    </Group>
+    <Group key="6c7cb89b-3b09-41e2-8371-9c8786c0fcb9/618a72fc-5ddd-4df5-958f-a3d55102db42">
+      <Group key="0">
+        <Data key="Port Format" value="15,6" />
       </Group>
     </Group>
     <Group key="8d318d8b-cf7b-4b6b-b02c-ab1c5c49d0ba">
@@ -489,7 +499,7 @@
     </Group>
     <Group key="20a2eb7e-52e0-46af-b113-4166f8bb7d70">
       <Group key="0">
-        <Data key="Port Format" value="1,2" />
+        <Data key="Port Format" value="1,4" />
       </Group>
     </Group>
     <Group key="27b5dc82-7bc5-4a6c-9890-b31b36cc7cf2">
@@ -503,6 +513,11 @@
       </Group>
     </Group>
     <Group key="458d132a-91f8-4ede-a731-1b4b58be5b4b">
+      <Group key="0">
+        <Data key="Port Format" value="1,7" />
+      </Group>
+    </Group>
+    <Group key="19218b9d-a857-49e0-bc81-16ec577e5b91">
       <Group key="0">
         <Data key="Port Format" value="1,6" />
       </Group>
@@ -575,6 +590,11 @@
     </Group>
     <Group key="a78e34cb-14ed-4311-a773-9c28d26c2cb4">
       <Group key="0">
+        <Data key="Port Format" value="1,2" />
+      </Group>
+    </Group>
+    <Group key="a822a910-4338-4944-8665-2c74a50176c6">
+      <Group key="0">
         <Data key="Port Format" value="1,5" />
       </Group>
     </Group>
@@ -585,7 +605,7 @@
     </Group>
     <Group key="d92dcf8d-210e-413c-a101-d67cb9ad0449">
       <Group key="0">
-        <Data key="Port Format" value="1,7" />
+        <Data key="Port Format" value="2,0" />
       </Group>
     </Group>
     <Group key="e851a3b9-efb8-48be-bbb8-b303b216c393">
@@ -608,21 +628,14 @@
         <Data key="Port Format" value="1,6" />
       </Group>
     </Group>
-    <Group key="UnAssigned Pins">
-      <Group key="19218b9d-a857-49e0-bc81-16ec577e5b91">
-        <Data key="0" value="134259529023696505" />
-      </Group>
-      <Group key="a822a910-4338-4944-8665-2c74a50176c6">
-        <Data key="0" value="134259297724486481" />
-      </Group>
-    </Group>
+    <Group key="UnAssigned Pins" />
   </Group>
   <Group key="System3">
     <Data key="CYDEV_CONFIG_FASTBOOT_ENABLED" value="True" />
     <Data key="CYDEV_CONFIG_UNUSED_IO" value="AllowButWarn" />
     <Data key="CYDEV_CONFIGURATION_ECC" value="True" />
     <Data key="CYDEV_CONFIGURATION_MODE" value="COMPRESSED" />
-    <Data key="CYDEV_DEBUGGING_DPS" value="SWD_SWV" />
+    <Data key="CYDEV_DEBUGGING_DPS" value="SWD" />
     <Data key="CYDEV_DEBUGGING_XRES" value="False" />
     <Data key="CYDEV_ECC_ENABLE" value="False" />
     <Data key="CYDEV_HEAP_SIZE" value="0x80" />

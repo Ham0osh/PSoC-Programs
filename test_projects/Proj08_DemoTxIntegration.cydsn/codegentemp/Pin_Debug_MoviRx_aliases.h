@@ -1,5 +1,5 @@
 /*******************************************************************************
-* File Name: Pin_Debug_Tick.h  
+* File Name: Pin_Debug_MoviRx.h  
 * Version 2.20
 *
 * Description:
@@ -15,8 +15,8 @@
 * the software package with which this file was provided.
 *******************************************************************************/
 
-#if !defined(CY_PINS_Pin_Debug_Tick_ALIASES_H) /* Pins Pin_Debug_Tick_ALIASES_H */
-#define CY_PINS_Pin_Debug_Tick_ALIASES_H
+#if !defined(CY_PINS_Pin_Debug_MoviRx_ALIASES_H) /* Pins Pin_Debug_MoviRx_ALIASES_H */
+#define CY_PINS_Pin_Debug_MoviRx_ALIASES_H
 
 #include "cytypes.h"
 #include "cyfitter.h"
@@ -25,12 +25,12 @@
 /***************************************
 *              Constants        
 ***************************************/
-#define Pin_Debug_Tick_0			(Pin_Debug_Tick__0__PC)
-#define Pin_Debug_Tick_0_INTR	((uint16)((uint16)0x0001u << Pin_Debug_Tick__0__SHIFT))
+#define Pin_Debug_MoviRx_0			(Pin_Debug_MoviRx__0__PC)
+#define Pin_Debug_MoviRx_0_INTR	((uint16)((uint16)0x0001u << Pin_Debug_MoviRx__0__SHIFT))
 
-#define Pin_Debug_Tick_INTR_ALL	 ((uint16)(Pin_Debug_Tick_0_INTR))
+#define Pin_Debug_MoviRx_INTR_ALL	 ((uint16)(Pin_Debug_MoviRx_0_INTR))
 
-#endif /* End Pins Pin_Debug_Tick_ALIASES_H */
+#endif /* End Pins Pin_Debug_MoviRx_ALIASES_H */
 
 
 /* [] END OF FILE */

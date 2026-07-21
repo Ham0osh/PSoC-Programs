@@ -2,7 +2,7 @@
 --	Conversion of Proj08_DemoTxIntegration.v to vh2:
 --
 --	Cypress Semiconductor - WARP Version 6.3 IR 41
---	Mon Jun 15 12:25:42 2026
+--	Tue Jul 21 10:38:52 2026
 --
 
 USE cypress.cypress.all;
@@ -27,7 +27,7 @@ SIGNAL \UART_MOVI:BUART:FinalAddrMode_0\ : bit;
 SIGNAL \UART_MOVI:BUART:tx_ctrl_mark\ : bit;
 SIGNAL \UART_MOVI:BUART:reset_sr\ : bit;
 SIGNAL \UART_MOVI:BUART:HalfDuplexSend_last\ : bit;
-SIGNAL Net_394 : bit;
+SIGNAL Net_466 : bit;
 SIGNAL \UART_MOVI:BUART:txn\ : bit;
 SIGNAL Net_403 : bit;
 SIGNAL \UART_MOVI:BUART:tx_interrupt_out\ : bit;
@@ -567,7 +567,7 @@ SIGNAL \UART_SBC:BUART:rx_poll_bit1\ : bit;
 SIGNAL \UART_SBC:BUART:rx_poll_bit2\ : bit;
 SIGNAL \UART_SBC:BUART:pollingrange\ : bit;
 SIGNAL \UART_SBC:BUART:pollcount_1\ : bit;
-SIGNAL Net_464 : bit;
+SIGNAL Net_467 : bit;
 SIGNAL \UART_SBC:BUART:sRX:s23Poll:add_vv_vv_MODGEN_6_1\ : bit;
 SIGNAL \UART_SBC:BUART:pollcount_0\ : bit;
 SIGNAL \UART_SBC:BUART:sRX:s23Poll:add_vv_vv_MODGEN_6_0\ : bit;
@@ -720,12 +720,11 @@ SIGNAL tmpOE__Tx_SBC_net_0 : bit;
 SIGNAL tmpFB_0__Tx_SBC_net_0 : bit;
 SIGNAL tmpIO_0__Tx_SBC_net_0 : bit;
 SIGNAL tmpINTERRUPT_0__Tx_SBC_net_0 : bit;
-SIGNAL tmpOE__Pin_Debug_Tick_net_0 : bit;
-SIGNAL Net_412 : bit;
-SIGNAL tmpFB_0__Pin_Debug_Tick_net_0 : bit;
-SIGNAL tmpIO_0__Pin_Debug_Tick_net_0 : bit;
-TERMINAL tmpSIOVREF__Pin_Debug_Tick_net_0 : bit;
-SIGNAL tmpINTERRUPT_0__Pin_Debug_Tick_net_0 : bit;
+SIGNAL tmpOE__Pin_Debug_ControlTick_net_0 : bit;
+SIGNAL tmpFB_0__Pin_Debug_ControlTick_net_0 : bit;
+SIGNAL tmpIO_0__Pin_Debug_ControlTick_net_0 : bit;
+TERMINAL tmpSIOVREF__Pin_Debug_ControlTick_net_0 : bit;
+SIGNAL tmpINTERRUPT_0__Pin_Debug_ControlTick_net_0 : bit;
 SIGNAL tmpOE__Pin_Debug_SuperLoop_net_0 : bit;
 SIGNAL tmpFB_0__Pin_Debug_SuperLoop_net_0 : bit;
 SIGNAL tmpIO_0__Pin_Debug_SuperLoop_net_0 : bit;
@@ -736,16 +735,16 @@ SIGNAL tmpFB_0__Pin_Debug_CoarseCentroid_net_0 : bit;
 SIGNAL tmpIO_0__Pin_Debug_CoarseCentroid_net_0 : bit;
 TERMINAL tmpSIOVREF__Pin_Debug_CoarseCentroid_net_0 : bit;
 SIGNAL tmpINTERRUPT_0__Pin_Debug_CoarseCentroid_net_0 : bit;
-SIGNAL tmpOE__Pin_Debug_GimbalComms_net_0 : bit;
-SIGNAL tmpFB_0__Pin_Debug_GimbalComms_net_0 : bit;
-SIGNAL tmpIO_0__Pin_Debug_GimbalComms_net_0 : bit;
-TERMINAL tmpSIOVREF__Pin_Debug_GimbalComms_net_0 : bit;
-SIGNAL tmpINTERRUPT_0__Pin_Debug_GimbalComms_net_0 : bit;
-SIGNAL tmpOE__Pin_Debug_SBCComms_net_0 : bit;
-SIGNAL tmpFB_0__Pin_Debug_SBCComms_net_0 : bit;
-SIGNAL tmpIO_0__Pin_Debug_SBCComms_net_0 : bit;
-TERMINAL tmpSIOVREF__Pin_Debug_SBCComms_net_0 : bit;
-SIGNAL tmpINTERRUPT_0__Pin_Debug_SBCComms_net_0 : bit;
+SIGNAL tmpOE__Pin_Debug_GimbalDrive_net_0 : bit;
+SIGNAL tmpFB_0__Pin_Debug_GimbalDrive_net_0 : bit;
+SIGNAL tmpIO_0__Pin_Debug_GimbalDrive_net_0 : bit;
+TERMINAL tmpSIOVREF__Pin_Debug_GimbalDrive_net_0 : bit;
+SIGNAL tmpINTERRUPT_0__Pin_Debug_GimbalDrive_net_0 : bit;
+SIGNAL tmpOE__Pin_Debug_SBCRx_net_0 : bit;
+SIGNAL tmpFB_0__Pin_Debug_SBCRx_net_0 : bit;
+SIGNAL tmpIO_0__Pin_Debug_SBCRx_net_0 : bit;
+TERMINAL tmpSIOVREF__Pin_Debug_SBCRx_net_0 : bit;
+SIGNAL tmpINTERRUPT_0__Pin_Debug_SBCRx_net_0 : bit;
 SIGNAL tmpOE__Pin_SwitchAuto_net_0 : bit;
 SIGNAL tmpFB_0__Pin_SwitchAuto_net_0 : bit;
 SIGNAL tmpIO_0__Pin_SwitchAuto_net_0 : bit;
@@ -805,11 +804,11 @@ SIGNAL \USBFS_DEBUG:dma_complete_6\ : bit;
 SIGNAL \USBFS_DEBUG:Net_1916\ : bit;
 SIGNAL \USBFS_DEBUG:dma_complete_7\ : bit;
 SIGNAL \USBFS_DEBUG:Net_1915\ : bit;
-SIGNAL tmpOE__Pin_Debug_MOVI_RX_net_0 : bit;
-SIGNAL tmpFB_0__Pin_Debug_MOVI_RX_net_0 : bit;
-SIGNAL tmpIO_0__Pin_Debug_MOVI_RX_net_0 : bit;
-TERMINAL tmpSIOVREF__Pin_Debug_MOVI_RX_net_0 : bit;
-SIGNAL tmpINTERRUPT_0__Pin_Debug_MOVI_RX_net_0 : bit;
+SIGNAL tmpOE__Pin_Debug_MoviRx_net_0 : bit;
+SIGNAL tmpFB_0__Pin_Debug_MoviRx_net_0 : bit;
+SIGNAL tmpIO_0__Pin_Debug_MoviRx_net_0 : bit;
+TERMINAL tmpSIOVREF__Pin_Debug_MoviRx_net_0 : bit;
+SIGNAL tmpINTERRUPT_0__Pin_Debug_MoviRx_net_0 : bit;
 SIGNAL \UART_MOVI:BUART:reset_reg\\D\ : bit;
 SIGNAL \UART_MOVI:BUART:txn\\D\ : bit;
 SIGNAL \UART_MOVI:BUART:tx_state_1\\D\ : bit;
@@ -872,7 +871,7 @@ BEGIN
 
 one <=  ('1') ;
 
-Net_394 <= (not \UART_MOVI:BUART:txn\);
+Net_466 <= (not \UART_MOVI:BUART:txn\);
 
 zero <=  ('0') ;
 
@@ -1040,14 +1039,14 @@ Net_392D <= ((not \UART_SBC:BUART:reset_reg\ and \UART_SBC:BUART:tx_state_2\)
 	OR \UART_SBC:BUART:rx_state_0\
 	OR \UART_SBC:BUART:rx_state_1\);
 
-\UART_SBC:BUART:pollcount_1\\D\ <= ((not \UART_SBC:BUART:reset_reg\ and not \UART_SBC:BUART:rx_count_2\ and not \UART_SBC:BUART:rx_count_1\ and not \UART_SBC:BUART:pollcount_1\ and Net_464 and \UART_SBC:BUART:pollcount_0\)
+\UART_SBC:BUART:pollcount_1\\D\ <= ((not \UART_SBC:BUART:reset_reg\ and not \UART_SBC:BUART:rx_count_2\ and not \UART_SBC:BUART:rx_count_1\ and not \UART_SBC:BUART:pollcount_1\ and Net_467 and \UART_SBC:BUART:pollcount_0\)
 	OR (not \UART_SBC:BUART:reset_reg\ and not \UART_SBC:BUART:rx_count_2\ and not \UART_SBC:BUART:rx_count_1\ and not \UART_SBC:BUART:pollcount_0\ and \UART_SBC:BUART:pollcount_1\)
-	OR (not \UART_SBC:BUART:reset_reg\ and not \UART_SBC:BUART:rx_count_2\ and not \UART_SBC:BUART:rx_count_1\ and not Net_464 and \UART_SBC:BUART:pollcount_1\));
+	OR (not \UART_SBC:BUART:reset_reg\ and not \UART_SBC:BUART:rx_count_2\ and not \UART_SBC:BUART:rx_count_1\ and not Net_467 and \UART_SBC:BUART:pollcount_1\));
 
-\UART_SBC:BUART:pollcount_0\\D\ <= ((not \UART_SBC:BUART:reset_reg\ and not \UART_SBC:BUART:rx_count_2\ and not \UART_SBC:BUART:rx_count_1\ and not \UART_SBC:BUART:pollcount_0\ and Net_464)
-	OR (not \UART_SBC:BUART:reset_reg\ and not \UART_SBC:BUART:rx_count_2\ and not \UART_SBC:BUART:rx_count_1\ and not Net_464 and \UART_SBC:BUART:pollcount_0\));
+\UART_SBC:BUART:pollcount_0\\D\ <= ((not \UART_SBC:BUART:reset_reg\ and not \UART_SBC:BUART:rx_count_2\ and not \UART_SBC:BUART:rx_count_1\ and not \UART_SBC:BUART:pollcount_0\ and Net_467)
+	OR (not \UART_SBC:BUART:reset_reg\ and not \UART_SBC:BUART:rx_count_2\ and not \UART_SBC:BUART:rx_count_1\ and not Net_467 and \UART_SBC:BUART:pollcount_0\));
 
-\UART_SBC:BUART:rx_postpoll\ <= ((Net_464 and \UART_SBC:BUART:pollcount_0\)
+\UART_SBC:BUART:rx_postpoll\ <= ((Net_467 and \UART_SBC:BUART:pollcount_0\)
 	OR \UART_SBC:BUART:pollcount_1\);
 
 \UART_SBC:BUART:rx_status_4\ <= ((\UART_SBC:BUART:rx_load_fifo\ and \UART_SBC:BUART:rx_fifofull\));
@@ -1055,7 +1054,7 @@ Net_392D <= ((not \UART_SBC:BUART:reset_reg\ and \UART_SBC:BUART:tx_state_2\)
 \UART_SBC:BUART:rx_status_5\ <= ((\UART_SBC:BUART:rx_fifonotempty\ and \UART_SBC:BUART:rx_state_stop1_reg\));
 
 \UART_SBC:BUART:rx_stop_bit_error\\D\ <= ((not \UART_SBC:BUART:reset_reg\ and not \UART_SBC:BUART:rx_state_1\ and not \UART_SBC:BUART:rx_state_0\ and not \UART_SBC:BUART:pollcount_1\ and not \UART_SBC:BUART:pollcount_0\ and \UART_SBC:BUART:rx_bitclk_enable\ and \UART_SBC:BUART:rx_state_3\ and \UART_SBC:BUART:rx_state_2\)
-	OR (not \UART_SBC:BUART:reset_reg\ and not \UART_SBC:BUART:rx_state_1\ and not \UART_SBC:BUART:rx_state_0\ and not \UART_SBC:BUART:pollcount_1\ and not Net_464 and \UART_SBC:BUART:rx_bitclk_enable\ and \UART_SBC:BUART:rx_state_3\ and \UART_SBC:BUART:rx_state_2\));
+	OR (not \UART_SBC:BUART:reset_reg\ and not \UART_SBC:BUART:rx_state_1\ and not \UART_SBC:BUART:rx_state_0\ and not \UART_SBC:BUART:pollcount_1\ and not Net_467 and \UART_SBC:BUART:rx_bitclk_enable\ and \UART_SBC:BUART:rx_state_3\ and \UART_SBC:BUART:rx_state_2\));
 
 \UART_SBC:BUART:rx_load_fifo\\D\ <= ((not \UART_SBC:BUART:reset_reg\ and not \UART_SBC:BUART:rx_state_1\ and not \UART_SBC:BUART:rx_state_0\ and not \UART_SBC:BUART:rx_state_2\ and \UART_SBC:BUART:rx_bitclk_enable\ and \UART_SBC:BUART:rx_state_3\)
 	OR (not \UART_SBC:BUART:reset_reg\ and not \UART_SBC:BUART:rx_state_1\ and not \UART_SBC:BUART:rx_state_3\ and not \UART_SBC:BUART:rx_state_2\ and not \UART_SBC:BUART:rx_count_6\ and not \UART_SBC:BUART:rx_count_4\ and \UART_SBC:BUART:rx_state_0\)
@@ -1068,7 +1067,7 @@ Net_392D <= ((not \UART_SBC:BUART:reset_reg\ and \UART_SBC:BUART:tx_state_2\)
 	OR (not \UART_SBC:BUART:reset_reg\ and not \UART_SBC:BUART:rx_state_2\ and \UART_SBC:BUART:rx_state_3\)
 	OR (not \UART_SBC:BUART:reset_reg\ and \UART_SBC:BUART:rx_state_0\ and \UART_SBC:BUART:rx_state_3\));
 
-\UART_SBC:BUART:rx_state_2\\D\ <= ((not \UART_SBC:BUART:reset_reg\ and not \UART_SBC:BUART:rx_state_1\ and not \UART_SBC:BUART:rx_state_0\ and not \UART_SBC:BUART:rx_state_3\ and not \UART_SBC:BUART:rx_state_2\ and not Net_464 and \UART_SBC:BUART:rx_last\)
+\UART_SBC:BUART:rx_state_2\\D\ <= ((not \UART_SBC:BUART:reset_reg\ and not \UART_SBC:BUART:rx_state_1\ and not \UART_SBC:BUART:rx_state_0\ and not \UART_SBC:BUART:rx_state_3\ and not \UART_SBC:BUART:rx_state_2\ and not Net_467 and \UART_SBC:BUART:rx_last\)
 	OR (not \UART_SBC:BUART:reset_reg\ and not \UART_SBC:BUART:rx_state_1\ and not \UART_SBC:BUART:rx_state_0\ and not \UART_SBC:BUART:rx_state_2\ and \UART_SBC:BUART:rx_bitclk_enable\ and \UART_SBC:BUART:rx_state_3\)
 	OR (not \UART_SBC:BUART:reset_reg\ and not \UART_SBC:BUART:rx_state_1\ and not \UART_SBC:BUART:rx_state_3\ and not \UART_SBC:BUART:rx_count_6\ and not \UART_SBC:BUART:rx_count_4\ and \UART_SBC:BUART:rx_state_0\)
 	OR (not \UART_SBC:BUART:reset_reg\ and not \UART_SBC:BUART:rx_state_1\ and not \UART_SBC:BUART:rx_state_3\ and not \UART_SBC:BUART:rx_count_6\ and not \UART_SBC:BUART:rx_count_5\ and \UART_SBC:BUART:rx_state_0\)
@@ -1079,14 +1078,14 @@ Net_392D <= ((not \UART_SBC:BUART:reset_reg\ and \UART_SBC:BUART:tx_state_2\)
 \UART_SBC:BUART:rx_state_1\\D\ <= ((not \UART_SBC:BUART:reset_reg\ and \UART_SBC:BUART:rx_state_1\));
 
 \UART_SBC:BUART:rx_state_0\\D\ <= ((not \UART_SBC:BUART:reset_reg\ and not \UART_SBC:BUART:rx_state_1\ and not \UART_SBC:BUART:rx_state_3\ and not \UART_SBC:BUART:pollcount_1\ and not \UART_SBC:BUART:pollcount_0\ and \UART_SBC:BUART:rx_bitclk_enable\ and \UART_SBC:BUART:rx_state_2\)
-	OR (not \UART_SBC:BUART:reset_reg\ and not \UART_SBC:BUART:rx_state_1\ and not \UART_SBC:BUART:rx_state_3\ and not \UART_SBC:BUART:pollcount_1\ and not Net_464 and \UART_SBC:BUART:rx_bitclk_enable\ and \UART_SBC:BUART:rx_state_2\)
+	OR (not \UART_SBC:BUART:reset_reg\ and not \UART_SBC:BUART:rx_state_1\ and not \UART_SBC:BUART:rx_state_3\ and not \UART_SBC:BUART:pollcount_1\ and not Net_467 and \UART_SBC:BUART:rx_bitclk_enable\ and \UART_SBC:BUART:rx_state_2\)
 	OR (not \UART_SBC:BUART:reset_reg\ and \UART_SBC:BUART:rx_state_0\ and \UART_SBC:BUART:rx_count_5\ and \UART_SBC:BUART:rx_count_4\)
 	OR (not \UART_SBC:BUART:reset_reg\ and \UART_SBC:BUART:rx_state_0\ and \UART_SBC:BUART:rx_count_6\)
 	OR (not \UART_SBC:BUART:reset_reg\ and \UART_SBC:BUART:rx_state_0\ and \UART_SBC:BUART:rx_state_3\)
 	OR (not \UART_SBC:BUART:reset_reg\ and \UART_SBC:BUART:rx_state_1\ and \UART_SBC:BUART:rx_state_0\)
 	OR (not \UART_SBC:BUART:reset_reg\ and \UART_SBC:BUART:rx_state_0\ and \UART_SBC:BUART:rx_state_2\));
 
-\UART_SBC:BUART:rx_last\\D\ <= ((not \UART_SBC:BUART:reset_reg\ and Net_464));
+\UART_SBC:BUART:rx_last\\D\ <= ((not \UART_SBC:BUART:reset_reg\ and Net_467));
 
 \UART_SBC:BUART:rx_address_detected\\D\ <= ((not \UART_SBC:BUART:reset_reg\ and \UART_SBC:BUART:rx_address_detected\));
 
@@ -1512,7 +1511,7 @@ Tx_2:cy_psoc3_pins_v1_10
 		ovt_hyst_trim=>"0",
 		input_buffer_sel=>"00")
 	PORT MAP(oe=>(one),
-		y=>Net_394,
+		y=>Net_466,
 		fb=>(tmpFB_0__Tx_2_net_0),
 		analog=>(open),
 		io=>(tmpIO_0__Tx_2_net_0),
@@ -1996,7 +1995,7 @@ Rx_SBC:cy_psoc3_pins_v1_10
 		input_buffer_sel=>"00")
 	PORT MAP(oe=>(one),
 		y=>(zero),
-		fb=>Net_464,
+		fb=>Net_467,
 		analog=>(open),
 		io=>(tmpIO_0__Rx_SBC_net_0),
 		siovref=>Net_460,
@@ -2082,7 +2081,7 @@ isr_rx_sbc:cy_isr_v1_0
 	GENERIC MAP(int_type=>"10",
 		is_nmi=>'0')
 	PORT MAP(int_signal=>Net_382);
-Pin_Debug_Tick:cy_psoc3_pins_v1_10
+Pin_Debug_ControlTick:cy_psoc3_pins_v1_10
 	GENERIC MAP(id=>"20a2eb7e-52e0-46af-b113-4166f8bb7d70",
 		drive_mode=>"110",
 		ibuf_enabled=>"1",
@@ -2099,7 +2098,7 @@ Pin_Debug_Tick:cy_psoc3_pins_v1_10
 		invert_out_reset=>'0',
 		io_voltage=>"",
 		layout_mode=>"CONTIGUOUS",
-		output_conn=>"1",
+		output_conn=>"0",
 		output_sync=>"0",
 		output_clk_en=>'0',
 		output_mode=>"0",
@@ -2139,11 +2138,11 @@ Pin_Debug_Tick:cy_psoc3_pins_v1_10
 		ovt_hyst_trim=>"0",
 		input_buffer_sel=>"00")
 	PORT MAP(oe=>(one),
-		y=>Net_412,
-		fb=>(tmpFB_0__Pin_Debug_Tick_net_0),
+		y=>(zero),
+		fb=>(tmpFB_0__Pin_Debug_ControlTick_net_0),
 		analog=>(open),
-		io=>(tmpIO_0__Pin_Debug_Tick_net_0),
-		siovref=>(tmpSIOVREF__Pin_Debug_Tick_net_0),
+		io=>(tmpIO_0__Pin_Debug_ControlTick_net_0),
+		siovref=>(tmpSIOVREF__Pin_Debug_ControlTick_net_0),
 		annotation=>(open),
 		in_clock=>zero,
 		in_clock_en=>one,
@@ -2151,7 +2150,7 @@ Pin_Debug_Tick:cy_psoc3_pins_v1_10
 		out_clock=>zero,
 		out_clock_en=>one,
 		out_reset=>zero,
-		interrupt=>tmpINTERRUPT_0__Pin_Debug_Tick_net_0);
+		interrupt=>tmpINTERRUPT_0__Pin_Debug_ControlTick_net_0);
 Pin_Debug_SuperLoop:cy_psoc3_pins_v1_10
 	GENERIC MAP(id=>"a78e34cb-14ed-4311-a773-9c28d26c2cb4",
 		drive_mode=>"110",
@@ -2292,7 +2291,7 @@ Pin_Debug_CoarseCentroid:cy_psoc3_pins_v1_10
 		out_clock_en=>one,
 		out_reset=>zero,
 		interrupt=>tmpINTERRUPT_0__Pin_Debug_CoarseCentroid_net_0);
-Pin_Debug_GimbalComms:cy_psoc3_pins_v1_10
+Pin_Debug_GimbalDrive:cy_psoc3_pins_v1_10
 	GENERIC MAP(id=>"458d132a-91f8-4ede-a731-1b4b58be5b4b",
 		drive_mode=>"110",
 		ibuf_enabled=>"1",
@@ -2309,7 +2308,7 @@ Pin_Debug_GimbalComms:cy_psoc3_pins_v1_10
 		invert_out_reset=>'0',
 		io_voltage=>"",
 		layout_mode=>"CONTIGUOUS",
-		output_conn=>"1",
+		output_conn=>"0",
 		output_sync=>"0",
 		output_clk_en=>'0',
 		output_mode=>"0",
@@ -2349,11 +2348,11 @@ Pin_Debug_GimbalComms:cy_psoc3_pins_v1_10
 		ovt_hyst_trim=>"0",
 		input_buffer_sel=>"00")
 	PORT MAP(oe=>(one),
-		y=>Net_394,
-		fb=>(tmpFB_0__Pin_Debug_GimbalComms_net_0),
+		y=>(zero),
+		fb=>(tmpFB_0__Pin_Debug_GimbalDrive_net_0),
 		analog=>(open),
-		io=>(tmpIO_0__Pin_Debug_GimbalComms_net_0),
-		siovref=>(tmpSIOVREF__Pin_Debug_GimbalComms_net_0),
+		io=>(tmpIO_0__Pin_Debug_GimbalDrive_net_0),
+		siovref=>(tmpSIOVREF__Pin_Debug_GimbalDrive_net_0),
 		annotation=>(open),
 		in_clock=>zero,
 		in_clock_en=>one,
@@ -2361,8 +2360,8 @@ Pin_Debug_GimbalComms:cy_psoc3_pins_v1_10
 		out_clock=>zero,
 		out_clock_en=>one,
 		out_reset=>zero,
-		interrupt=>tmpINTERRUPT_0__Pin_Debug_GimbalComms_net_0);
-Pin_Debug_SBCComms:cy_psoc3_pins_v1_10
+		interrupt=>tmpINTERRUPT_0__Pin_Debug_GimbalDrive_net_0);
+Pin_Debug_SBCRx:cy_psoc3_pins_v1_10
 	GENERIC MAP(id=>"19218b9d-a857-49e0-bc81-16ec577e5b91",
 		drive_mode=>"110",
 		ibuf_enabled=>"1",
@@ -2379,7 +2378,7 @@ Pin_Debug_SBCComms:cy_psoc3_pins_v1_10
 		invert_out_reset=>'0',
 		io_voltage=>"",
 		layout_mode=>"CONTIGUOUS",
-		output_conn=>"1",
+		output_conn=>"0",
 		output_sync=>"0",
 		output_clk_en=>'0',
 		output_mode=>"0",
@@ -2419,11 +2418,11 @@ Pin_Debug_SBCComms:cy_psoc3_pins_v1_10
 		ovt_hyst_trim=>"0",
 		input_buffer_sel=>"00")
 	PORT MAP(oe=>(one),
-		y=>Net_464,
-		fb=>(tmpFB_0__Pin_Debug_SBCComms_net_0),
+		y=>(zero),
+		fb=>(tmpFB_0__Pin_Debug_SBCRx_net_0),
 		analog=>(open),
-		io=>(tmpIO_0__Pin_Debug_SBCComms_net_0),
-		siovref=>(tmpSIOVREF__Pin_Debug_SBCComms_net_0),
+		io=>(tmpIO_0__Pin_Debug_SBCRx_net_0),
+		siovref=>(tmpSIOVREF__Pin_Debug_SBCRx_net_0),
 		annotation=>(open),
 		in_clock=>zero,
 		in_clock_en=>one,
@@ -2431,17 +2430,7 @@ Pin_Debug_SBCComms:cy_psoc3_pins_v1_10
 		out_clock=>zero,
 		out_clock_en=>one,
 		out_reset=>zero,
-		interrupt=>tmpINTERRUPT_0__Pin_Debug_SBCComms_net_0);
-Clock_MCU:cy_clock_v1_0
-	GENERIC MAP(cy_registers=>"",
-		id=>"0e5f262d-a2c7-4f43-a1ba-10eac82bba7f",
-		source_clock_id=>"61737EF6-3B74-48f9-8B91-F7473A442AE7",
-		divisor=>0,
-		period=>"83333333.3333333",
-		is_direct=>'0',
-		is_digital=>'1')
-	PORT MAP(clock_out=>Net_412,
-		dig_domain_out=>open);
+		interrupt=>tmpINTERRUPT_0__Pin_Debug_SBCRx_net_0);
 Pin_SwitchAuto:cy_psoc3_pins_v1_10
 	GENERIC MAP(id=>"5bcb76eb-b788-4a15-9bc5-086d2fde9cb3",
 		drive_mode=>"011",
@@ -2709,7 +2698,7 @@ Pin_SwitchAuto:cy_psoc3_pins_v1_10
 	GENERIC MAP(int_type=>"10",
 		is_nmi=>'0')
 	PORT MAP(int_signal=>\USBFS_DEBUG:Net_1889\);
-Pin_Debug_MOVI_RX:cy_psoc3_pins_v1_10
+Pin_Debug_MoviRx:cy_psoc3_pins_v1_10
 	GENERIC MAP(id=>"d92dcf8d-210e-413c-a101-d67cb9ad0449",
 		drive_mode=>"110",
 		ibuf_enabled=>"1",
@@ -2767,10 +2756,10 @@ Pin_Debug_MOVI_RX:cy_psoc3_pins_v1_10
 		input_buffer_sel=>"00")
 	PORT MAP(oe=>(one),
 		y=>(zero),
-		fb=>(tmpFB_0__Pin_Debug_MOVI_RX_net_0),
+		fb=>(tmpFB_0__Pin_Debug_MoviRx_net_0),
 		analog=>(open),
-		io=>(tmpIO_0__Pin_Debug_MOVI_RX_net_0),
-		siovref=>(tmpSIOVREF__Pin_Debug_MOVI_RX_net_0),
+		io=>(tmpIO_0__Pin_Debug_MoviRx_net_0),
+		siovref=>(tmpSIOVREF__Pin_Debug_MoviRx_net_0),
 		annotation=>(open),
 		in_clock=>zero,
 		in_clock_en=>one,
@@ -2778,7 +2767,7 @@ Pin_Debug_MOVI_RX:cy_psoc3_pins_v1_10
 		out_clock=>zero,
 		out_clock_en=>one,
 		out_reset=>zero,
-		interrupt=>tmpINTERRUPT_0__Pin_Debug_MOVI_RX_net_0);
+		interrupt=>tmpINTERRUPT_0__Pin_Debug_MoviRx_net_0);
 \UART_MOVI:BUART:reset_reg\:cy_dff
 	PORT MAP(d=>zero,
 		clk=>\UART_MOVI:BUART:clock_op\,
