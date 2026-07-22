@@ -25,15 +25,15 @@
 #include "hamfly_core_gimbal.h"     // For hamfly_gimbal_t 
 
 // Timing constants
-#define CONTROL_PERIOD_MS       50u    // Fixed control-tick period. 20 Hz. Halves ZOH lag
-                                       // vs the old 100 ms; RATE heartbeat only needs <500 ms.
+#define CONTROL_PERIOD_MS            50u  // Fixed control-tick period. 20 Hz. Halves ZOH lag
+                                          // vs the old 100 ms; RATE heartbeat only needs <500 ms.
 #define CONTROL_DT_S            (CONTROL_PERIOD_MS * 1e-3f)  // constant PID dt for P and I (0.05 s)
-#define DIAG_PERIOD_MS          5000u  // 0.2 Hz diagnostic print
-#define QUERY_TIMEOUT_MS        2000u  // max wait for attr response in QUERY
+#define DIAG_PERIOD_MS             5000u  // 0.2 Hz diagnostic print
+#define QUERY_TIMEOUT_MS           2000u  // max wait for attr response in QUERY
 #define AUTO_HOLD_TO_SPIRAL_MS    10000u  // AUTO_HOLD -> SPIRAL if no centroid
 #define TRACKING_LOSS_TIMEOUT_MS   5000u  // TRACKING -> LOSS if no centroid
 #define NUDGE_BURST_MS               80u  // velocity burst, tbd.
-#define TELEM_STABLE_MS         5000u  // Consecutive gimbal telemetry before leaving defer.
+#define TELEM_STABLE_MS            5000u  // Consecutive gimbal telemetry before leaving defer.
 
 // TEMP: Nudge constants
 // Smallest representable ABSOLUTE command step: one int16 LSB over +/-180 deg.
@@ -181,6 +181,7 @@ typedef struct {
     uint16_t track_seq;          // control-tick counter; gaps == dropped ticks
     uint16_t track_sample_age_ms;// age of the sample used this tick, clamped 65535
     uint8_t  track_flags;        // CTRL_FLAG_* bitfield for the last tick
+    uint16_t ctrl_tx_err;       // hamfly_send_control() rejections; 0 is good (;
 
     int16_t  track_cx_last;
     int16_t  track_cy_last;

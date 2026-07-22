@@ -67,7 +67,15 @@ uint8_t key_error_active(app_ctx_t *ctx, char k)
 void entry_error_kill(app_ctx_t *ctx)
 {
     UART_DEBUG_PutString("\r\n[ERROR_KILL] hamfly_kill fired. Ctrl+R to clear.\r\n");
-    if (ctx->gimbal) hamfly_kill(ctx->gimbal);
+    // Try to kill
+    if (ctx->gimbal) {
+        if (hamfly_kill(ctx->gimbal) != HAMFLY_OK) {
+            // Already in an ERROR state so no need to re-trigger.
+            UART_DEBUG_PutString("\r\n[ERROR_KILL] *** KILL FAILED TO TRANSMIT ***\r\n");
+            ctx->fatal_latched = 1u;
+            ctx->err_msg = "kill TX failed: gimbal may still be live!";
+        }
+    }
 }
 
 uint8_t key_error_kill(app_ctx_t *ctx, char k)

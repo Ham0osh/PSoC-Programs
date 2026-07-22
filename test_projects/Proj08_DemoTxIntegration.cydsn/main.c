@@ -53,6 +53,7 @@
 // Raspberry Pi communications stuff
 #include "sbc_comms.h"
 #include "telemetry.h"
+#include "gcu_settings.h"
 
 #define TX_BUF_SIZE           160u
 
@@ -185,6 +186,7 @@ int main(void)
     hamfly_init(&g_movi, &MOVI_HAL);
     ctx.gimbal = &g_movi;
     isr_rx_movi_StartEx(isr_rx_movi_Handler);  // Rx handler
+    gcu_settings_init();   // must follow hamfly_init: installs the settings parser hook
     UART_DEBUG_PutString("[Init] Gimbal UART ready\r\n");
     
     // Init eeprom (Joystick removed, was initialized here)
@@ -220,6 +222,9 @@ int main(void)
         
         // Always pump gimbal Rx
         hamfly_pump(&g_movi);
+        // Ordering is load-bearing: poll consumes what pump just delivered.
+        // No-op unless a GCU settings transaction is in flight.
+        gcu_settings_poll(&ctx);
         telemetry_pump(&ctx);
         
         // Housekeeping for Micro USB (CDC) enumeration.
@@ -245,12 +250,29 @@ int main(void)
         if ((now - ctx.last_tx_ms) >= ctx.control_period_ms) {
             ctx.last_tx_ms += ctx.control_period_ms;
             if ((now - ctx.last_tx_ms) > 2u * ctx.control_period_ms)
-                ctx.last_tx_ms = now;                 // resync after a long stall
+                ctx.last_tx_ms = now;      // resync after a long stall
             app_control_tick(&ctx);   // peek -> age gate -> PID (AUTO_TRACKING only)
-            DPIN_CTRL_HIGH();         // bracket build+send: pulse width = compute+TX cost
+            
+            // Time the build and sending oc a control packet.
+            DPIN_CTRL_HIGH();  // bracket build+send: pulse width = compute+TX cost
             app_build_control(&ctx, &ctl);
-            hamfly_send_control(&g_movi, &ctl);
+            hamfly_result_t sc = hamfly_send_control(&g_movi, &ctl);
             DPIN_CTRL_LOW();
+            
+            if (sc != HAMFLY_OK) {
+                // Rejected control packet means gimbal not being driven.
+                // This shows itself as a tracking failure.
+                ctx.ctrl_tx_err++;
+                if (sc == HAMFLY_ERR_BAD_STATE) {
+                    // Programming error, not a link fault: ctl.enable was not set.
+                    static uint8_t warned = 0u;
+                    if (!warned) {
+                        warned = 1u;
+                        UART_DEBUG_PutString("\r\n[CTRL] send rejected: ctl.enable==0 BUG\r\n");
+                    }
+                }
+            }
+
             // Drive-active indicator: HIGH iff the post-controller command is non-zero.
             DPIN_DRIVE_ACTIVE(ctl.pan != 0.0f || ctl.tilt != 0.0f || ctl.roll != 0.0f);
             telemetry_note_ctrl_tx();  // Monitors Movi comms freshness.

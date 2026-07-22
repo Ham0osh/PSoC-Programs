@@ -107,6 +107,11 @@ static volatile uint8_t     s_set_origin_fresh  = 0u;
 // TODO: Document the below three.
 static payload_param_get_t s_param_get;
 static volatile uint8_t s_param_get_fresh       = 0u;
+
+static payload_gcu_set_t   s_gcu_set;
+static volatile uint8_t    s_gcu_set_fresh      = 0u;
+static payload_gcu_get_t   s_gcu_get;
+static volatile uint8_t    s_gcu_get_fresh      = 0u;
 static volatile uint8_t s_fatal_clear_fresh     = 0u;
 static volatile uint8_t s_param_save_fresh      = 0u;
 
@@ -136,6 +141,8 @@ void sbc_init(void)
     s_param_get_fresh   = 0u;
     s_fatal_clear_fresh = 0u;
     s_param_save_fresh  = 0u;
+    s_gcu_set_fresh     = 0u;
+    s_gcu_get_fresh     = 0u;
 }
 
 static void decode_centroid(uint8_t stream, const uint8_t *p)
@@ -291,6 +298,22 @@ void sbc_on_rx_byte(uint8_t b)
                     case PKT_PARAM_SAVE:
                         if (s_len == SBC_PARAM_SAVE_LEN) {
                             s_param_save_fresh = 1u;
+                        }
+                        break;
+                    case PKT_GCU_SET:
+                        if (s_len == SBC_GCU_SET_LEN) {
+                            memcpy(&s_gcu_set.attr,  s_buf,      2);
+                            memcpy( s_gcu_set.field, s_buf + 2,  SBC_GCU_FIELD_LEN);
+                            memcpy(&s_gcu_set.value, s_buf + 26, 4);
+                            s_gcu_set.verify = s_buf[30];
+                            s_gcu_set_fresh = 1u;
+                        }
+                        break;
+                    case PKT_GCU_GET:
+                        if (s_len == SBC_GCU_GET_LEN) {
+                            memcpy(&s_gcu_get.attr,  s_buf,     2);
+                            memcpy( s_gcu_get.field, s_buf + 2, SBC_GCU_FIELD_LEN);
+                            s_gcu_get_fresh = 1u;
                         }
                         break;
                     default:
@@ -544,6 +567,49 @@ void sbc_send_param_value(uint8_t id, float value)
     payload[0] = id;
     memcpy(payload + 1, &value, 4);
     sbc_send_frame(PKT_PARAM_VALUE, payload, sizeof payload);
+}
+
+uint8_t sbc_get_gcu_set(payload_gcu_set_t *out)
+{
+    uint8_t got = 0u;
+    uint8_t ist = CyEnterCriticalSection();
+    if (s_gcu_set_fresh) {
+        *out = s_gcu_set;
+        s_gcu_set_fresh = 0u;
+        got = 1u;
+    }
+    CyExitCriticalSection(ist);
+    return got;
+}
+
+uint8_t sbc_get_gcu_get(payload_gcu_get_t *out)
+{
+    uint8_t got = 0u;
+    uint8_t ist = CyEnterCriticalSection();
+    if (s_gcu_get_fresh) {
+        *out = s_gcu_get;
+        s_gcu_get_fresh = 0u;
+        got = 1u;
+    }
+    CyExitCriticalSection(ist);
+    return got;
+}
+
+void sbc_send_gcu_result(uint16_t attr, const char *field, float value,
+                         uint8_t status, uint8_t was_clamped)
+{
+    uint8_t payload[SBC_GCU_RESULT_LEN];
+    memset(payload, 0, sizeof payload);          // NUL-pads the name field
+    memcpy(payload, &attr, 2);
+    if (field) {
+        // strncpy, not strcpy: a name at exactly SBC_GCU_FIELD_LEN is truncated
+        // rather than running off the end of payload[].
+        strncpy((char *)(payload + 2), field, SBC_GCU_FIELD_LEN);
+    }
+    memcpy(payload + 26, &value, 4);
+    payload[30] = status;
+    payload[31] = was_clamped;
+    sbc_send_frame(PKT_GCU_RESULT, payload, sizeof payload);
 }
 
 uint8_t sbc_get_set_origin(void)

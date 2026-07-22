@@ -50,7 +50,9 @@
 #define PKT_RATE_BURST  0x15u  // Pi   -> PSoC Rate based nudge
 #define PKT_FATAL_CLEAR 0x16u  // Pi   -> PSoC clear FATAL
 #define PKT_PARAM_SAVE  0x17u  // Pi   -> PSoC persist current params to EEPROM
-    
+#define PKT_GCU_SET     0x18u  // Pi   -> PSoC write one MoVI GCU setting field
+#define PKT_GCU_GET     0x19u  // Pi   -> PSoC read  one MoVI GCU setting field
+
 // telemetry
 #define PKT_TELEM_HOT   0x20u  // PSoC -> Pi
 #define PKT_TELEM_POWER 0x21u  // PSoC -> Pi
@@ -60,6 +62,7 @@
 #define PKT_TELEM_BARO  0x25u  // PSoC -> Pi
 #define PKT_TELEM_MAG   0x26u  // PSoC -> Pi
 #define PKT_TELEM_CTRL  0x27u  // PSoC -> Pi control-loop telemetry, at the control rate
+#define PKT_GCU_RESULT  0x28u  // PSoC -> Pi outcome of a PKT_GCU_SET / PKT_GCU_GET job
 #define PKT_PARAM_VALUE 0x34u  // PSoC -> Pi
     
 #define PKT_ACK         0x30u  // PSoC -> Pi (consolidated; replaces STATE_ACK/CMD_ACK). 0x31 free.
@@ -152,6 +155,53 @@ typedef struct {
 #define ACK_INVALID       0x02u  // unknown id, malformed payload, or non-requestable state
 #define ACK_NO_TELEM      0x03u  // operation needs telemetry it doesn't have
 #define ACK_FATAL_LATCHED 0x04u  // refused while ERROR_KILL / fatal latch active
+#define ACK_BUSY          0x05u  // a GCU settings transaction is already in flight
+
+// ---------------------------------------------------------------------------
+// GCU settings access (PKT_GCU_SET / PKT_GCU_GET -> PKT_GCU_RESULT).
+//
+// Two-stage by design. A settings write is a JOB, not a set/get: HamFlyAPI runs
+// a read-modify-write transaction over hundreds of ms and many UART round
+// trips. The immediate PKT_ACK means "I took the job"; the later
+// PKT_GCU_RESULT says what happened. See gcu_settings.h.
+//
+// The field is identified BY NAME (e.g. "Max Control Rate"), not by offset, so
+// the attribute layout table lives in exactly one place -- HamFlyAPI. The Pi
+// never needs offset/type tables, and adding a field later touches neither side.
+// ---------------------------------------------------------------------------
+#define SBC_GCU_FIELD_LEN   24u   // NUL-padded field name, not NUL-required
+#define SBC_GCU_SET_LEN     31u   // u16 attr + 24 name + f32 value + u8 verify
+#define SBC_GCU_GET_LEN     26u   // u16 attr + 24 name
+#define SBC_GCU_RESULT_LEN  32u   // u16 attr + 24 name + f32 value + u8 status + u8 clamped
+
+typedef struct {
+    uint16_t attr;                       // e.g. 83
+    char     field[SBC_GCU_FIELD_LEN];   // e.g. "Max Control Rate"
+    float    value;
+    uint8_t  verify;                     // 1 = read back and confirm after writing
+} payload_gcu_set_t;
+
+typedef struct {
+    uint16_t attr;
+    char     field[SBC_GCU_FIELD_LEN];
+} payload_gcu_get_t;
+
+// PKT_GCU_RESULT status. One code per distinct outcome, deliberately not folded
+// into ok/fail: a refusal with no reason is the failure mode that has bitten
+// this codebase repeatedly. Mirrors HamFlyAPI's own RMW/read state enums.
+#define GCU_OK                0x00u  // completed (verified, if verify was set)
+#define GCU_ERR_ARG           0x01u  // bad argument, refused before any I/O
+#define GCU_ERR_UNKNOWN_FIELD 0x02u  // no such field under this attribute
+#define GCU_ERR_NOT_WRITABLE  0x03u  // field exists but is not hardware-proven writable
+#define GCU_ERR_RANGE         0x04u  // value was NaN/Inf
+#define GCU_ERR_BUSY          0x05u  // gimbal request slot already claimed
+#define GCU_ERR_NO_READ       0x06u  // initial read failed -> NOTHING was written
+#define GCU_ERR_TOO_SHORT     0x07u  // reply too short for this field (stale table row)
+#define GCU_ERR_TX            0x08u  // UART fault mid-frame. If this was a write, the
+                                     // gimbal's value is INDETERMINATE -- re-read to settle
+#define GCU_ERR_UNVERIFIED    0x09u  // write went out, but read-back did not confirm it
+#define GCU_ERR_ABORTED       0x0Au  // torn down by a fatal/kill transition
+#define GCU_ERR_INTERNAL      0x0Bu  // unmapped engine state (should never appear)
 
 
 void     sbc_init(void);
@@ -189,6 +239,13 @@ uint8_t sbc_get_set_origin(void);
 uint8_t sbc_get_fatal_clear(void);
 uint8_t sbc_get_param_save(void);   // 1 if a PKT_PARAM_SAVE arrived
 void    sbc_send_param_value(uint8_t id, float value);
+
+uint8_t sbc_get_gcu_set(payload_gcu_set_t *out);  // 1 if a PKT_GCU_SET arrived
+uint8_t sbc_get_gcu_get(payload_gcu_get_t *out);  // 1 if a PKT_GCU_GET arrived
+// `field` is a NUL-terminated C string; it is NUL-padded to SBC_GCU_FIELD_LEN
+// on the wire. Truncated (not overflowed) if longer.
+void    sbc_send_gcu_result(uint16_t attr, const char *field, float value,
+                            uint8_t status, uint8_t was_clamped);
 
 #endif /* SBC_COMMS_H */
 /* [] END OF FILE */

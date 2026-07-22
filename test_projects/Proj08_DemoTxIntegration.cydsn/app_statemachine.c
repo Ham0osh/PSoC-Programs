@@ -17,14 +17,15 @@
  *
  *   ROOT
  *   ├─ STBY ── STBY_DEFER (boot)
- *   ├       ── STBY_HOLD
+ *   ├       ── STBY_HOLD (must be here to set GCU settings)
  *   ├─ MANU ── MANU_JOYSTICK
  *   ├─ AUTO ── AUTO_HOME*
- *   ├       ── ACQ_GPS*
- *   ├       ── ACQ_SPIRAL*
- *   ├       ── TRACKING*
- *   ├       ── LOSS*
- *   ├       ── NO_LOCK*
+ *   ├       ── AUTO_HOLD
+ *   ├       ── AUTO_ACQ_GPS*
+ *   ├       ── AUTO_ACQ_SPIRAL*
+ *   ├       ── AUTO_TRACKING
+ *   ├       ── AUTO_LOSS
+ *   ├       ── AUTO_NO_LOCK
  *   └─ ERROR ─ ERROR_ACTIVE
  * 
  *      * = declared, not yet implemented
@@ -48,6 +49,7 @@
 #include "hamfly.h"
 #include "sbc_comms.h"
 #include "telemetry.h"
+#include "gcu_settings.h"  // gcu_settings_busy/_abort/_start_*
 #include "utils.h"    // nudge_apply
 #include <project.h>  // For UART
 #include <string.h>
@@ -213,6 +215,30 @@ static state_t lca(state_t a, state_t b)
 
 void app_transition(app_ctx_t *ctx, state_t target)
 {
+    // A GCU settings transaction owns the gimbal's single outstanding-request
+    // slot, and the settings engines only release it when they reach their own
+    // terminal state. Leaving the state mid-transaction abandons the poll, and
+    // an abandoned transaction leaks the slot: every later request, telemetry
+    // included, then fails with ERR_BUSY for the rest of the session.
+    //
+    // So the guard lives HERE, not just in the SBC handler -- keyboard,
+    // SBC and internal transitions all funnel through this function, and a
+    // guard on only one of them would leave the other two able to strand a
+    // transaction. Transactions are short and only run in STBY_HOLD, so the
+    // cost of waiting is a few hundred ms at worst.
+    //
+    // ERROR is the exception and must ALWAYS win: a stop request cannot be
+    // made to wait on a settings read. Abort explicitly on the way through,
+    // which releases the slot and tells the SBC the job died.
+    if (gcu_settings_busy()) {
+        if (target == ERROR_ACTIVE || target == ERROR_KILL) {
+            gcu_settings_abort(ctx);
+        } else {
+            UART_DEBUG_PutString("[FSM] transition refused: GCU settings busy\r\n");
+            return;
+        }
+    }
+
     // Check auto state flow pin
     ctx->auto_flow = (Pin_SwitchAuto_Read() == 1u) ? 1u : 0u;
     UART_DEBUG_PutString(ctx->auto_flow ? "[DBG] auto_flow=1\r\n" : "[DBG] auto_flow=0\r\n");
@@ -355,6 +381,9 @@ void build_hold(const app_ctx_t *ctx, hamfly_control_t *out)
 // Do build. For states without a build function returns zeroed packet.
 void app_build_control(const app_ctx_t *ctx, hamfly_control_t *out)
 {
+    // hamfly_send_control() returns HAMFLY_ERR_BAD_STATE unless this is set:
+    out->enable = 1u;  // Is 0 by default on device initialization
+
     // Nudge overlay: Allow user triggered nudges to supress state building
     if (ctx->nudge_hold) {
         build_manu_joystick(ctx, out);  // Borrow from MANU
@@ -423,8 +452,14 @@ static uint8_t handle_global_key(app_ctx_t *ctx, char k)
                 app_transition(ctx, STBY_DEFER);
             }
             return 1;
-        case 'x':  // Return to HOLD as a safe state
-            if (ctx->gimbal) hamfly_kill(ctx->gimbal);
+        case 'x':
+            // Return to HOLD as a safe state
+            // Kill the gimbal if it's active
+            if (ctx->gimbal) {
+                if (hamfly_kill(ctx->gimbal) != HAMFLY_OK) {
+                    app_raise_error(ctx, SEV_FATAL, "kill TX failed: gimbal may still be live");
+                }
+            }
             app_transition(ctx, STBY_HOLD);
             return 1;
         case '[':
@@ -470,7 +505,7 @@ uint8_t app_dispatch_key(app_ctx_t *ctx, char key)
         char b[128];
         snprintf(b, sizeof b,
                  "\r\n[FATAL] input locked: %s\r\n"
-                 "        press Ctrl+R to clear the latch\r\n> ",
+                     "        press Ctrl+R to clear the latch\r\n> ",
                  ctx->err_msg ? ctx->err_msg : "(no reason recorded)");
         UART_DEBUG_PutString(b);
         return 0;
@@ -729,15 +764,53 @@ void app_sbc_tick(app_ctx_t *ctx)
         }
     }
     
+    // 6.5 -> GCU settings write. Submitted as a JOB: the ACK below only means
+    // "accepted"; the outcome arrives later as PKT_GCU_RESULT from
+    // gcu_settings_poll(). See gcu_settings.h.
+    payload_gcu_set_t gs;
+    if (sbc_get_gcu_set(&gs)) {
+        char name[SBC_GCU_FIELD_LEN + 1u];      // wire field is NUL-PADDED, not
+        memcpy(name, gs.field, SBC_GCU_FIELD_LEN);  // NUL-guaranteed: terminate it
+        name[SBC_GCU_FIELD_LEN] = '\0';             // ourselves before use.
+        uint8_t rc = gcu_settings_start_write(ctx, gs.attr, name, gs.value, gs.verify);
+        sbc_send_ack(PKT_GCU_SET, rc, 0u);
+    }
+
+    // 6.6 -> GCU settings read
+    payload_gcu_get_t gg;
+    if (sbc_get_gcu_get(&gg)) {
+        char name[SBC_GCU_FIELD_LEN + 1u];
+        memcpy(name, gg.field, SBC_GCU_FIELD_LEN);
+        name[SBC_GCU_FIELD_LEN] = '\0';
+        uint8_t rc = gcu_settings_start_read(ctx, gg.attr, name);
+        sbc_send_ack(PKT_GCU_GET, rc, 0u);
+    }
+
     // 7 -> State change request
     payload_state_req_t req;
     if (!sbc_get_state_req(&req)) return;
-    
+
     // Lock out if in FATAL error until ctrl-R.
     // TODO: SBC needs a way to get out of error state too.
     if (ctx->fatal_latched)
     {
         sbc_send_ack(PKT_STATE_REQ, ACK_REJECTED, (uint8_t)ctx->state);  // detail = actual state
+        return;
+    }
+
+    // Refuse a state change while a settings transaction is in flight, rather
+    // than transitioning and abandoning it. The gimbal has ONE outstanding-
+    // request slot and the engines only release it on their own terminal
+    // states, so an abandoned transaction leaks the slot and every later
+    // request -- telemetry included -- fails with ERR_BUSY for the rest of the
+    // session. Refusing here means there is no abandonment path, so there is
+    // nothing to leak. Transactions are short and only run in STBY_HOLD, so the
+    // operator waits a few hundred ms at worst. The fatal/kill paths still win
+    // unconditionally: they call gcu_settings_abort(), which releases the slot.
+    if (gcu_settings_busy())
+    {
+        UART_DEBUG_PutString("[SBC] state change refused: GCU settings busy\r\n");
+        sbc_send_ack(PKT_STATE_REQ, ACK_BUSY, (uint8_t)ctx->state);
         return;
     }
     // Validate state change request.

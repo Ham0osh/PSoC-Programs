@@ -16,7 +16,7 @@
  * Representation of in-memory outbound telemetry.
  * Agnostic and useable for SBC comms as well as local debug.
 */
-
+#include "hamfly_core_gimbal.h"
 #include "telemetry.h"
 #include "sbc_comms.h"
 #include "hamfly.h"
@@ -461,6 +461,8 @@ void telemetry_pump(app_ctx_t *ctx)
     // Do a HamflyAttr request if on schedule and no control in process.
     // Early check if gimbal exists, and there are attrs to grab
     if (!ctx->gimbal || N_ATTRS == 0u) return;
+    // One request at a time, dont cut off a settings command with telemetry!
+    if (hamfly_request_busy(ctx->gimbal)) return;
     // Yield to control packet being sent to Movi
     if (g_tick_ms - ctx->last_tx_ms < 5u) return;
 
