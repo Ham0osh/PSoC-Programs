@@ -73,11 +73,13 @@ void telemetry_collect_hot(const app_ctx_t *ctx, telem_hot_t *out)
         (ctx->nudge_hold    ? HOT_FLAG_NUDGE_HOLD    : 0u)    // Active nudging?
     );
     out->kill           = ctl->kill;
-    // Scale 32767 (not 100) to match the QX wire encoding of the command and
-    // recover ~8.3 bits of resolution in the log (report section 4.1).
-    out->input_pan      = sat_i16(ctl->pan  * 32767.0f);
-    out->input_tilt     = sat_i16(ctl->tilt * 32767.0f);
-    out->input_roll     = sat_i16(ctl->roll * 32767.0f);
+    // The EXACT int16 words the last hamfly_send_control() put on the QX277
+    // wire, not a re-scaling of the float. Same scale 32767 as before (report
+    // section 4.1), but asking the library removes a second implementation of
+    // its rounding and clamping that could silently drift from the real one --
+    // and it just did drift: v2 added a +/-1.0 clamp in the send path.
+    hamfly_get_control_wire_i16(ctx->gimbal, &out->input_pan,
+                                &out->input_tilt, &out->input_roll);
 
     hamfly_telemetry_t tel;
     hamfly_get_telemetry(ctx->gimbal, &tel);
@@ -92,7 +94,6 @@ void telemetry_collect_hot(const app_ctx_t *ctx, telem_hot_t *out)
 
 void telemetry_collect_link(const app_ctx_t *ctx, telem_link_t *out)
 {
-    (void)ctx;
     memset(out, 0, sizeof *out);
     out->t_ms                = g_tick_ms;
     out->crc_fail            = sbc_crc_errors();
@@ -115,6 +116,22 @@ void telemetry_collect_link(const app_ctx_t *ctx, telem_link_t *out)
                                          - sbc_last_centroid_t_ms(STREAM_COARSE));
     else
         out->sensor_latency_ms = 0;
+
+    // MoVI-side link health. Everything above describes the SBC link; these
+    // describe the gimbal link, which was previously invisible in the log.
+    out->ctrl_tx_err = ctx->ctrl_tx_err;
+    if (ctx->gimbal) {
+        hamfly_statistics_t st;
+        hamfly_get_statistics(ctx->gimbal, &st);
+        out->movi_rx_packets     = st.rx_packets;
+        // Clamp the two 32-bit counters into 16 bits rather than truncating:
+        // a saturated 65535 reads as "many" instead of wrapping to a small
+        // number that looks healthy.
+        out->movi_rx_bad_csum    = (st.rx_bad_checksum > 0xFFFFu)
+                                 ? 0xFFFFu : (uint16_t)st.rx_bad_checksum;
+        out->movi_rxbuf_drops    = st.rxbuf_drops;
+        out->movi_uart_err_flags = st.uart_err_flags;
+    }
 }
 
 void telemetry_collect_power(const app_ctx_t *ctx, telem_power_t *out)
@@ -221,7 +238,7 @@ void telemetry_note_ctrl_tx(void)
 
 // Packet encoders on the SBC wire
 #define TELEM_HOT_LEN   26u
-#define TELEM_LINK_LEN  28u
+#define TELEM_LINK_LEN  39u   // was 28; +11 for MoVI-side link health
 #define TELEM_CTRL_LEN  23u
 #define TELEM_POWER_LEN 14u
 #define TELEM_ENV_LEN   10u
@@ -265,6 +282,11 @@ static uint8_t encode_link(const telem_link_t *l, uint8_t *buf)
     memcpy(p, &l->movi_invalid_count,  2); p += 2;
     memcpy(p, &l->movi_ctrl_tx,        2); p += 2;
     memcpy(p, &l->sensor_latency_ms,   4); p += 4;
+    memcpy(p, &l->movi_rx_packets,     4); p += 4;
+    memcpy(p, &l->movi_rx_bad_csum,    2); p += 2;
+    memcpy(p, &l->movi_rxbuf_drops,    2); p += 2;
+    memcpy(p, &l->movi_uart_err_flags, 1); p += 1;
+    memcpy(p, &l->ctrl_tx_err,         2); p += 2;
     return (uint8_t)(p - buf);  //  == TELEM_LINK_LEN
 }
 

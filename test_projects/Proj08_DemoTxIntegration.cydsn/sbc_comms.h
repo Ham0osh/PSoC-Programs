@@ -36,7 +36,9 @@
 // The CRC covers VER+TYPE+LEN+PAYLOAD. A peer sending a different version is
 // rejected on the VER byte before any decode, and s_ver_err is incremented.
 // Bump this on any breaking wire change so a stale peer fails loudly.
-#define SBC_PROTO_VERSION  2u
+//   v3 (2026-07-22): telem_link_t grew 28 -> 39 B (gimbal-side link health);
+//                    added PKT_GCU_SET/GET/RESULT and ACK_BUSY.
+#define SBC_PROTO_VERSION  3u
 
 // Control
 #define PKT_CENTROID_C  0x01u  // Pi   -> PSoC Coarse

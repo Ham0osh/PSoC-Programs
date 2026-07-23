@@ -61,7 +61,17 @@ typedef struct {
     uint16_t movi_ctrl_tx;          // cumulative control packets sent to MoVI
     int32_t  sensor_latency_ms;     // mcu_rx_t_ms - sbc_t_ms for the last coarse centroid;
                                     // constant offset + jitter = end-to-end sensor latency
-} telem_link_t;   // wire: 28 B (was 24)
+    // --- MoVI-side link health, from hamfly_get_statistics() ---------------
+    // Everything above this line describes the SBC link. Without these, "was the
+    // gimbal UART noisy during this run?" is unanswerable from the recorded log,
+    // which is a real hole when defending a pointing result. Counters are
+    // cumulative since boot: the useful quantity is the slope, not the value.
+    uint32_t movi_rx_packets;       // checksum-valid QX frames received
+    uint16_t movi_rx_bad_csum;      // frames that failed checksum (clamped)
+    uint16_t movi_rxbuf_drops;      // ring-buffer overruns: ISR outran hamfly_pump()
+    uint8_t  movi_uart_err_flags;   // latched PSoC UART error bits (parity/frame/overrun)
+    uint16_t ctrl_tx_err;           // hamfly_send_control() rejections; 0 in a healthy run
+} telem_link_t;   // wire: 39 B (was 28)
 
 // Control-loop telemetry at the control rate (report section 12). Lets the loop
 // be reconstructed offline: sensitivity, achieved crossover, saturation duty,

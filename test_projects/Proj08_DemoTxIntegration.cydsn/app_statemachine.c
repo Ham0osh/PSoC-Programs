@@ -381,21 +381,19 @@ void build_hold(const app_ctx_t *ctx, hamfly_control_t *out)
 // Do build. For states without a build function returns zeroed packet.
 void app_build_control(const app_ctx_t *ctx, hamfly_control_t *out)
 {
-    // hamfly_send_control() returns HAMFLY_ERR_BAD_STATE unless this is set:
-    out->enable = 1u;  // Is 0 by default on device initialization
-
     // Nudge overlay: Allow user triggered nudges to supress state building
     if (ctx->nudge_hold) {
         build_manu_joystick(ctx, out);  // Borrow from MANU
         // TODO: Ensure we return to the correct state.
         // TODO: Move to utils? Or a less biased name.
-        return;
+    } else {
+        // No nudge, build from state
+        build_fn_t f = on_build[ctx->state];
+        if (f) f(ctx, out);
+        else build_defer(ctx, out);  // Safe default.
     }
-    
-    // No nudge, build from state
-    build_fn_t f = on_build[ctx->state];
-    if (f)  f(ctx, out);
-    else    build_defer(ctx, out);  // Safe default.
+    // hamfly_send_control() returns HAMFLY_ERR_BAD_STATE unless this is set:
+    out->enable = 1u;  // Is 0 by default on device initialization
 }
 
 
