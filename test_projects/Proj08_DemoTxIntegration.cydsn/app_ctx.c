@@ -48,9 +48,26 @@ void app_ctx_init(app_ctx_t *ctx)
     // Runtime-tunable params, seeded from the compile-time defaults.
     ctx->track_i_gate_mrad = TRACK_I_GATE_MRAD;
     ctx->control_period_ms = CONTROL_PERIOD_MS;
-    ctx->stale_limit_ms    = STALE_LIMIT_MS;
+    // 0 = AUTO: derive the age gate from the measured centroid period. The
+    // stream is moving 8.6 Hz -> 50-71 Hz, so any fixed default is wrong for
+    // one of the two rates. STALE_LIMIT_MS remains available as a manual pin.
+    ctx->stale_limit_ms    = 0u;
+    ctx->stale_effective_ms = STALE_LIMIT_MS;  // until the first measurement
     ctx->loss_timeout_ms   = TRACKING_LOSS_TIMEOUT_MS;
-    ctx->gimbal_k_mrad_s   = 0.0f;   // unmeasured until experiment T1
+    ctx->gimbal_k_mrad_s   = GIMBAL_K_DEFAULT;   // measured in T1
+    // Coasting
+    ctx->coast_enable      = COAST_ENABLE_DEFAULT;
+    ctx->coast_max_ms      = COAST_MAX_MS_DEFAULT;
+    ctx->coast_start_ms    = 0u;
+    ctx->coasting          = 0u;
+    ctx->coast_events      = 0u;
+    ctx->coast_total_ms    = 0u;
+    ctx->coast_longest_ms  = 0u;
+    // KF tuning (stored + echoed now, read by the controller from day 2)
+    ctx->kf_sigma_a          = KF_SIGMA_A_DEFAULT;
+    ctx->kf_tau_c            = KF_TAU_C_DEFAULT;
+    ctx->kf_gate_nsig        = KF_GATE_NSIG_DEFAULT;
+    ctx->kf_sigma_trip_mrad  = KF_SIGMA_TRIP_DEFAULT;
     ctx->track_i_pan     = 0.0f;
     ctx->track_i_tilt    = 0.0f;
     ctx->track_cx_last   = 0;
@@ -94,6 +111,18 @@ uint8_t app_params_load(app_ctx_t *ctx)
     ctx->origin_pan_deg    = nv.origin_pan_deg;
     ctx->origin_tilt_deg   = nv.origin_tilt_deg;
     ctx->origin_set        = nv.origin_set;
+    // --- v2 fields ---------------------------------------------------------
+    // gimbal_k is divided by in the day-2 control law, so a zero here is a
+    // divide-by-zero in the loop, not just a missing note. A stored zero means
+    // the block predates T1: keep the measured default rather than trusting it.
+    ctx->gimbal_k_mrad_s   = (nv.gimbal_k_mrad_s > 1.0f) ? nv.gimbal_k_mrad_s
+                                                         : GIMBAL_K_DEFAULT;
+    ctx->coast_enable      = nv.coast_enable ? 1u : 0u;
+    ctx->coast_max_ms      = nv.coast_max_ms;
+    ctx->kf_sigma_a          = nv.kf_sigma_a;
+    ctx->kf_tau_c            = nv.kf_tau_c;
+    ctx->kf_gate_nsig        = nv.kf_gate_nsig;
+    ctx->kf_sigma_trip_mrad  = nv.kf_sigma_trip_mrad;
     return 1u;
 }
 
@@ -112,6 +141,13 @@ uint8_t app_params_save(const app_ctx_t *ctx)
     nv.origin_pan_deg  = ctx->origin_pan_deg;
     nv.origin_tilt_deg = ctx->origin_tilt_deg;
     nv.origin_set      = ctx->origin_set;
+    nv.gimbal_k_mrad_s = ctx->gimbal_k_mrad_s;
+    nv.coast_enable    = ctx->coast_enable;
+    nv.coast_max_ms    = ctx->coast_max_ms;
+    nv.kf_sigma_a         = ctx->kf_sigma_a;
+    nv.kf_tau_c           = ctx->kf_tau_c;
+    nv.kf_gate_nsig       = ctx->kf_gate_nsig;
+    nv.kf_sigma_trip_mrad = ctx->kf_sigma_trip_mrad;
     nv.crc16 = nv_crc16((const uint8_t *)&nv, (uint16_t)offsetof(nv_params_t, crc16));
 
     if (!psoc_eeprom_write_blob(PSOC_EEPROM_ROW_NV_PARAMS, PSOC_EEPROM_NV_PARAMS_ROWS,

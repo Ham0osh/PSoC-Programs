@@ -81,6 +81,14 @@ static payload_centroid_t   s_centroid[STREAM_COUNTS];  // Payload per centroid
 static volatile uint8_t     s_fresh_bits;  // bit 0 for coarse and bit 1 for fine
 static uint32_t             s_last_rx_ms[STREAM_COUNTS];
 static uint16_t             s_last_centroid_dt_ms[STREAM_COUNTS];
+// Dropout accounting, written in ISR context by decode_centroid().
+static sbc_dropout_t        s_drop[STREAM_COUNTS];
+static uint32_t             s_drop_epoch_ms[STREAM_COUNTS];  // reset timestamp
+// Default threshold until the app sets one from the observed rate. 250 ms is
+// ~2 frames at the legacy 8.6 Hz stream: loose enough never to false-positive
+// on the old rate, so an unconfigured build under-reports rather than crying
+// wolf. app_control_tick() replaces this with 3x the measured period.
+#define DROP_THRESH_DEFAULT_MS  250u
 // Global telemetry for communications.
 static uint16_t s_crc_err             = 0u;  // inter-device communications.
 static uint16_t s_ver_err             = 0u;  // protocol-version mismatches
@@ -130,6 +138,9 @@ void sbc_init(void)
     for (uint8_t i = 0u; i < STREAM_COUNTS; i++) {
         s_last_rx_ms[i]          = 0u;
         s_last_centroid_dt_ms[i] = 0u;
+        memset(&s_drop[i], 0, sizeof s_drop[i]);
+        s_drop[i].thresh_ms      = DROP_THRESH_DEFAULT_MS;
+        s_drop_epoch_ms[i]       = 0u;
     }
     // Init SBC Setters and getters
     s_state_req_fresh  = 0u;
@@ -154,7 +165,35 @@ static void decode_centroid(uint8_t stream, const uint8_t *p)
         s_last_centroid_dt_ms[stream] = (dt > 0xFFFFu)  // Clamp to uint16
                                       ? 0xFFFFu         // Max to 65 seconds
                                       : (uint16_t)dt;   // Cast down
+
+        // --- dropout accounting (ISR context: integer only, no float) ------
+        sbc_dropout_t *d = &s_drop[stream];
+        // EWMA of the inter-arrival period, 1/16 ms fixed point. alpha = 1/8,
+        // so the estimate settles in ~30 frames: fast enough to follow a
+        // deliberate rate change, slow enough that one late frame does not
+        // move the derived stale limit. Fixed point, not float, because this
+        // runs in the RX ISR on a core with no FPU.
+        uint32_t dt_x16 = (dt > 4000u) ? 64000u : (dt << 4);
+        if (d->dt_ewma_ms_x16 == 0u) d->dt_ewma_ms_x16 = (uint16_t)dt_x16;
+        else d->dt_ewma_ms_x16 = (uint16_t)(d->dt_ewma_ms_x16
+                               - (d->dt_ewma_ms_x16 >> 3) + (dt_x16 >> 3));
+
+        if (dt > (uint32_t)d->thresh_ms) {
+            if (d->events < 0xFFFFu) d->events++;
+            d->total_dropout_ms += dt;
+            if (dt > (uint32_t)d->longest_ms)
+                d->longest_ms = (dt > 0xFFFFu) ? 0xFFFFu : (uint16_t)dt;
+            // Bucket by absolute duration. Edges are fixed ms so the histogram
+            // stays comparable across stream rates.
+            uint8_t b = (dt <   50u) ? 0u :
+                        (dt <  100u) ? 1u :
+                        (dt <  250u) ? 2u :
+                        (dt <  500u) ? 3u :
+                        (dt < 1000u) ? 4u : 5u;
+            if (d->bucket[b] < 0xFFFFu) d->bucket[b]++;
+        }
     }
+    s_drop[stream].samples++;
     // Copy into array of centroid structs
     memcpy(&s_centroid[stream].t_ms,  p +  0, 4);
     memcpy(&s_centroid[stream].cx,    p +  4, 2);
@@ -622,6 +661,51 @@ uint8_t sbc_get_set_origin(void)
     }
     CyExitCriticalSection(ist);
     return got;
+}
+
+// %==========================================================================%
+// %                        Dropout statistics access                         %
+// %==========================================================================%
+// All three take the critical section: the counters are multi-word and are
+// written from the RX ISR, so an unprotected read can splice a pre-update
+// `samples` onto a post-update `events` and report a gap that never happened.
+
+void sbc_dropout_reset(uint8_t stream)
+{
+    if (stream >= STREAM_COUNTS) return;
+    uint16_t keep_thresh;
+    uint8_t ist = CyEnterCriticalSection();
+    keep_thresh = s_drop[stream].thresh_ms;   // survives the episode boundary
+    memset(&s_drop[stream], 0, sizeof s_drop[stream]);
+    s_drop[stream].thresh_ms = keep_thresh;
+    s_drop_epoch_ms[stream]  = g_tick_ms;
+    CyExitCriticalSection(ist);
+}
+
+void sbc_get_dropout(uint8_t stream, sbc_dropout_t *out)
+{
+    if (!out) return;
+    if (stream >= STREAM_COUNTS) { memset(out, 0, sizeof *out); return; }
+    uint8_t ist = CyEnterCriticalSection();
+    *out = s_drop[stream];
+    out->episode_ms = g_tick_ms - s_drop_epoch_ms[stream];
+    CyExitCriticalSection(ist);
+}
+
+void sbc_set_dropout_thresh(uint8_t stream, uint16_t thresh_ms)
+{
+    if (stream >= STREAM_COUNTS) return;
+    // Single 16-bit store; the ISR only ever reads it. No section needed, and
+    // taking one here would put a critical section in the control tick's path
+    // for no benefit.
+    s_drop[stream].thresh_ms = thresh_ms;
+}
+
+uint16_t sbc_centroid_dt_ewma_ms(uint8_t stream)
+{
+    if (stream >= STREAM_COUNTS) return 0u;
+    uint16_t x16 = s_drop[stream].dt_ewma_ms_x16;   // single 16-bit load
+    return (uint16_t)((x16 + 8u) >> 4);             // 1/16 ms -> ms, rounded
 }
 
 /* [] END OF FILE */

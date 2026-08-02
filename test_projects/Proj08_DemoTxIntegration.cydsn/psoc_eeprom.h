@@ -73,13 +73,20 @@ extern "C" {
 
 /* nv_params_t (gains + origin) is larger than one 14-byte slot row, so it uses a
  * contiguous multi-row blob (no per-row magic/len framing — nv_params_t carries
- * its own magic + crc16). Reserve rows 2..4 (48 bytes). */
+ * its own magic + crc16). Reserve rows 2..6 (80 bytes).
+ *
+ * Was 3 rows / 48 bytes for the v1 block (44 bytes). The v2 block is 72 bytes,
+ * which overflows 3 rows: psoc_eeprom_write_blob() range-checks len against
+ * n_rows*16 and returns 0, so the overflow would surface as PARAM_SAVE simply
+ * never succeeding rather than as corruption. Grown to 5 rows with headroom.
+ * NV_PARAMS_ROWS_FIT in app_ctx.h asserts this at compile time — if you add a
+ * field to nv_params_t and the build breaks there, grow this, not the assert. */
 #define PSOC_EEPROM_ROW_NV_PARAMS   (2u)
-#define PSOC_EEPROM_NV_PARAMS_ROWS  (3u)
+#define PSOC_EEPROM_NV_PARAMS_ROWS  (5u)
 
-/* Add more slots:
+/* Add more slots (next free row is 7):
  * #define PSOC_EEPROM_SLOT_MY_CFG  (0x03u)
- * #define PSOC_EEPROM_ROW_MY_CFG   (5u)
+ * #define PSOC_EEPROM_ROW_MY_CFG   (7u)
  */
 
 /* ============================================================

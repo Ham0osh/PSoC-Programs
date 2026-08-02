@@ -475,7 +475,23 @@ void entry_auto_tracking(app_ctx_t *ctx)
     ctx->track_de_tilt  = 0.0f;
     ctx->track_dt       = (float)ctx->control_period_ms * 1e-3f;  // constant tick dt (P and I)
     ctx->track_d_valid  = 0u;            // first tick contributes no derivative
-    UART_DEBUG_PutString("\r\n[AUTO_TRACKING] closed-loop  e=exit\r\n> ");
+
+    // Episode-scoped statistics. Reset here so every AUTO_TRACKING entry starts
+    // a clean measurement window: a dropout count that accumulated across an
+    // AUTO_LOSS excursion and back would conflate two different link conditions
+    // and is useless as a pre/post-coast benchmark.
+    sbc_dropout_reset(STREAM_COARSE);
+    ctx->coasting         = 0u;
+    ctx->coast_start_ms   = 0u;
+    ctx->coast_events     = 0u;
+    ctx->coast_total_ms   = 0u;
+    ctx->coast_longest_ms = 0u;
+    ctx->kf_rejects       = 0u;
+
+    char b[72];
+    snprintf(b, sizeof b, "\r\n[AUTO_TRACKING] closed-loop  coast=%s  e=exit\r\n> ",
+             ctx->coast_enable ? "ON" : "OFF");
+    UART_DEBUG_PutString(b);
 }
 
 uint8_t key_auto_tracking(app_ctx_t *ctx, char k)
@@ -547,14 +563,80 @@ static void tracking_pid_step(app_ctx_t *ctx)
                                       &ctx->track_i_tilt, dt, rmax, kp, ki, kd, igate);
 }
 
+// Recompute the age gate and the dropout threshold from the OBSERVED stream
+// period. Called once per control tick, before the gate is applied.
+//
+// This exists because the centroid stream is moving from 8.6 Hz to 50-71 Hz.
+// STALE_LIMIT_MS = 290 ms was chosen as 2.5 frames at 8.6 Hz; at 71 Hz it is
+// twenty frames, which would let the loop drive on a sample old enough to be
+// meaningless while still calling it "fresh". A constant cannot be right for
+// both rates, so derive it and let PARAM_STALE_LIMIT pin it when needed.
+static void tracking_update_gates(app_ctx_t *ctx)
+{
+    if (ctx->stale_limit_ms != 0u) {
+        ctx->stale_effective_ms = ctx->stale_limit_ms;   // manual pin
+    } else {
+        uint16_t dt = sbc_centroid_dt_ewma_ms(STREAM_COARSE);
+        if (dt == 0u) {
+            // No measured period yet (fewer than two frames). Hold the legacy
+            // constant: too loose for the fast stream, but erring loose only
+            // costs freshness, whereas erring tight stalls the loop outright.
+            ctx->stale_effective_ms = STALE_LIMIT_MS;
+        } else {
+            uint32_t s = (uint32_t)dt * STALE_AUTO_MULT;
+            if (s < STALE_AUTO_MIN_MS) s = STALE_AUTO_MIN_MS;
+            if (s > STALE_AUTO_MAX_MS) s = STALE_AUTO_MAX_MS;
+            ctx->stale_effective_ms = s;
+        }
+    }
+    // Keep the dropout detector on the same measured period. Separate multiplier
+    // from the gate: "the loop may not use this sample" and "the link dropped a
+    // frame" are different questions with different sensitivities.
+    uint16_t dt = sbc_centroid_dt_ewma_ms(STREAM_COARSE);
+    if (dt != 0u) {
+        uint32_t t = (uint32_t)dt * DROP_AUTO_MULT;
+        if (t < STALE_AUTO_MIN_MS) t = STALE_AUTO_MIN_MS;
+        if (t > 0xFFFFu)           t = 0xFFFFu;
+        sbc_set_dropout_thresh(STREAM_COARSE, (uint16_t)t);
+    }
+}
+
+// Coast bookkeeping. A coast episode starts on the first tick with no usable
+// measurement and ends on the first tick with one. Counted here rather than in
+// the dropout stats because they measure different things: a dropout is a gap
+// in the SENSOR stream, a coast is the CONTROLLER bridging one. With
+// coast_enable=0 the gaps still happen and are still counted, but no coast
+// does -- which is exactly the baseline the A/B needs.
+static void coast_begin(app_ctx_t *ctx)
+{
+    if (ctx->coasting) return;
+    ctx->coasting       = 1u;
+    ctx->coast_start_ms = g_tick_ms;
+    if (ctx->coast_events < 0xFFFFu) ctx->coast_events++;
+}
+
+static void coast_end(app_ctx_t *ctx)
+{
+    if (!ctx->coasting) return;
+    uint32_t dur = g_tick_ms - ctx->coast_start_ms;
+    ctx->coast_total_ms += dur;
+    if (dur > (uint32_t)ctx->coast_longest_ms)
+        ctx->coast_longest_ms = (dur > 0xFFFFu) ? 0xFFFFu : (uint16_t)dur;
+    ctx->coasting = 0u;
+}
+
 // Fixed-rate control tick. Called once per CONTROL_PERIOD_MS from main's TX gate,
 // immediately before app_build_control(). Only AUTO_TRACKING closes the loop; all
 // other states publish through their own build_* and need no controller work here.
 //
-// Non-destructive peek + three-zone age gate (commit-4 rules A1/A2, report 5.2):
-//   age <= STALE_LIMIT_MS : fresh -> run PID, integrate, update D
-//   STALE < age <= HOLD_ZERO_MS : hold last command, FREEZE integrator, d_valid=0
-//   age > HOLD_ZERO_MS    : command zero rate, FREEZE integrator, d_valid=0
+// Non-destructive peek + three-zone age gate (commit-4 rules A1/A2, report 5.2).
+// The gate boundary is now stale_effective_ms -- derived per tick from the
+// measured stream period unless PARAM_STALE_LIMIT pins it -- not the fixed
+// STALE_LIMIT_MS constant:
+//   age <= stale_effective_ms : fresh -> run PID, integrate, update D
+//   stale < age               : no usable measurement -> the coast decision
+//                               (hold vs. zero) is made by coast_enable, and
+//                               bounded by coast_max_ms and HOLD_ZERO_MS
 // P and I use the CONSTANT tick dt (CONTROL_DT_S). D is a per-sample quantity in
 // the sensor clock: recomputed only when a genuinely new sample arrives (rx_ms
 // changes), held across duplicate samples, and zeroed across any gap.
@@ -562,6 +644,8 @@ void app_control_tick(app_ctx_t *ctx)
 {
     if (ctx->state != AUTO_TRACKING) return;
     ctx->track_seq++;   // one per tracking control tick; seq gaps == dropped ticks
+
+    tracking_update_gates(ctx);
 
     payload_centroid_t c;
     uint32_t rx_ms = 0u;
@@ -576,13 +660,36 @@ void app_control_tick(app_ctx_t *ctx)
     ctx->track_sample_age_ms = (age > 0xFFFFu) ? 0xFFFFu : (uint16_t)age;
 
     // --- stale / safe zones: freeze integrator, invalidate D ---
-    if (age > ctx->stale_limit_ms) {
+    if (age > ctx->stale_effective_ms) {
         ctx->track_stale_ticks++;
         ctx->track_d_valid = 0u;
         ctx->track_de_pan  = 0.0f;
         ctx->track_de_tilt = 0.0f;
         ctx->track_flags = CTRL_FLAG_STALE_HOLD;
-        if (age > HOLD_ZERO_MS) {
+
+        // Coasting decision. Today "coast" means hold the last command through
+        // the gap; from the day-2 commit it means keep driving from the filter
+        // estimate. The switch is here in both cases so the A/B is controlled.
+        if (!ctx->coast_enable) {
+            // Baseline arm: stop driving the instant the sample goes stale.
+            ctx->track_pan_cmd  = 0.0f;
+            ctx->track_tilt_cmd = 0.0f;
+            coast_end(ctx);       // no coast is in progress by definition
+            return;
+        }
+
+        coast_begin(ctx);
+        ctx->track_flags |= CTRL_FLAG_COASTING;
+
+        // Two independent ceilings, both of which must stop the coast:
+        //   coast_max_ms  -- how long the ESTIMATE stays trustworthy
+        //   HOLD_ZERO_MS  -- how long the GIMBAL keeps honouring a rate command
+        //                    before the QX link drops it to DEFER anyway
+        // Whichever is shorter wins; past it we command zero rather than slew
+        // open-loop with nothing watching.
+        uint32_t coasted = g_tick_ms - ctx->coast_start_ms;
+        if (coasted > ctx->coast_max_ms) ctx->track_flags |= CTRL_FLAG_COAST_CAP;
+        if (age > HOLD_ZERO_MS || coasted > ctx->coast_max_ms) {
             ctx->track_pan_cmd  = 0.0f;   // stop commanding open-loop motion
             ctx->track_tilt_cmd = 0.0f;
         }
@@ -591,6 +698,7 @@ void app_control_tick(app_ctx_t *ctx)
     }
 
     // --- fresh zone: latch centroid, compute D in the sensor clock ---
+    coast_end(ctx);
     ctx->track_cx_last = c.cx;
     ctx->track_cy_last = c.cy;
 

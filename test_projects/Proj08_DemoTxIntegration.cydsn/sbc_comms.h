@@ -38,7 +38,13 @@
 // Bump this on any breaking wire change so a stale peer fails loudly.
 //   v3 (2026-07-22): telem_link_t grew 28 -> 39 B (gimbal-side link health);
 //                    added PKT_GCU_SET/GET/RESULT and ACK_BUSY.
-#define SBC_PROTO_VERSION  3u
+//   v4 (2026-08-02): KF prep. telem_ctrl_t 23 -> 39 B (measurement sigma, filter
+//                    state, innovation); added PKT_TELEM_ATT (gimbal Euler +
+//                    body rates, attr 22) and PKT_TELEM_DROP (dropout stats);
+//                    added PARAM_COAST_ENABLE/COAST_MAX/KF_* ids.
+//                    BREAKING: the SBC must move to v4 in lockstep -- a v3 peer
+//                    is rejected on the VER byte and every packet is dropped.
+#define SBC_PROTO_VERSION  4u
 
 // Control
 #define PKT_CENTROID_C  0x01u  // Pi   -> PSoC Coarse
@@ -65,6 +71,8 @@
 #define PKT_TELEM_MAG   0x26u  // PSoC -> Pi
 #define PKT_TELEM_CTRL  0x27u  // PSoC -> Pi control-loop telemetry, at the control rate
 #define PKT_GCU_RESULT  0x28u  // PSoC -> Pi outcome of a PKT_GCU_SET / PKT_GCU_GET job
+#define PKT_TELEM_ATT   0x29u  // PSoC -> Pi gimbal Euler + body rates (attr 22)
+#define PKT_TELEM_DROP  0x2Au  // PSoC -> Pi centroid dropout statistics
 #define PKT_PARAM_VALUE 0x34u  // PSoC -> Pi
     
 #define PKT_ACK         0x30u  // PSoC -> Pi (consolidated; replaces STATE_ACK/CMD_ACK). 0x31 free.
@@ -82,6 +90,49 @@ typedef struct {
 // Report section 4.2. Apply the fine LSB when the fine stream drives the loop.
 #define CENTROID_C_LSB_MRAD   0.01f     // PKT_CENTROID_C: 0.01 mrad = 10 urad
 #define CENTROID_F_LSB_MRAD   0.001f    // PKT_CENTROID_F: 1 urad
+
+// ---------------------------------------------------------------------------
+// Centroid dropout statistics (report section 13.4).
+//
+// WHY THIS LIVES IN THE ISR PATH, NOT IN THE CONTROL TICK: at 50-71 Hz the
+// sensor is 2.5-3.5x faster than the 20 Hz control tick, so a tick-side counter
+// sees only every third or fourth arrival and would report gap statistics that
+// are an artifact of the tick period. Every arrival is counted here, in
+// decode_centroid(), where none can be missed.
+//
+// A "dropout" is an inter-arrival gap longer than dropout_thresh_ms. The
+// threshold is supplied by the caller (sbc_set_dropout_thresh) rather than
+// hard-coded because the meaningful value is a multiple of the CURRENT stream
+// period, and that period is about to change by 8x.
+//
+// Counters are episode-scoped: sbc_dropout_reset() is called on AUTO_TRACKING
+// entry so each tracking episode reports its own statistics. This is the
+// pre-coast baseline for the KF A/B -- collect it with the PID before changing
+// the controller, or there is nothing to compare against.
+// ---------------------------------------------------------------------------
+#define SBC_DROP_BUCKETS  6u
+// Fixed millisecond bucket edges, deliberately NOT scaled to the stream period:
+// absolute duration is what the link budget and the coast design care about,
+// and fixed edges stay comparable across the 8.6 Hz and 71 Hz runs.
+//   [0] <50   [1] 50-100   [2] 100-250   [3] 250-500   [4] 500-1000   [5] >1000
+typedef struct {
+    uint32_t episode_ms;        // wall time since the last reset
+    uint32_t samples;           // centroids received this episode
+    uint16_t events;            // gaps exceeding the threshold
+    uint16_t longest_ms;        // longest single gap, clamped 65535
+    uint32_t total_dropout_ms;  // summed duration of all gaps over threshold
+    uint16_t bucket[SBC_DROP_BUCKETS];
+    uint16_t dt_ewma_ms_x16;    // smoothed inter-arrival, 1/16 ms LSB
+    uint16_t thresh_ms;         // threshold in force
+} sbc_dropout_t;
+
+void     sbc_dropout_reset(uint8_t stream);
+void     sbc_get_dropout(uint8_t stream, sbc_dropout_t *out);
+void     sbc_set_dropout_thresh(uint8_t stream, uint16_t thresh_ms);
+// Smoothed centroid inter-arrival period in ms. Returns 0 until at least two
+// frames have arrived. This is what the auto stale-limit is derived from, so
+// the age gate tracks the real stream rate instead of a compile-time guess.
+uint16_t sbc_centroid_dt_ewma_ms(uint8_t stream);
 
 #define SBC_STATE_REQ_LEN   1u     // single byte: state_t value
 typedef struct {
@@ -118,8 +169,21 @@ typedef struct {
 #define PARAM_TRACK_I_GATE    0x05u   // mrad (was compile-time TRACK_I_GATE_MRAD)
 #define PARAM_CONTROL_PERIOD  0x06u   // ms   (float-encoded; was compile-time)
 #define PARAM_STALE_LIMIT     0x07u   // ms   (age gate)
-#define PARAM_LOSS_TIMEOUT    0x08u   // ms   (was compile-time)
-#define PARAM_GIMBAL_K        0x09u   // mrad/s per unit, from T1 (informational)
+#define PARAM_LOSS_TIMEOUT    0x08u   // ms   (age gate; 0 = auto from observed rate)
+#define PARAM_GIMBAL_K        0x09u   // mrad/s per unit, from T1. NO LONGER
+                                      // informational: persisted, and the KF
+                                      // control law divides by it.
+// --- KF / coasting (report section 13) -------------------------------------
+// Present on the wire from v4 so the SBC implements the param surface once.
+// The KF itself lands in the day-2 commit; until then KF_* are stored and
+// echoed but not yet read by the controller, and COAST_ENABLE gates the
+// existing PID stale-hold zone (see app_control_tick).
+#define PARAM_COAST_ENABLE    0x0Au   // 0 = stale -> command zero, 1 = coast
+#define PARAM_COAST_MAX_MS    0x0Bu   // hard ceiling on any single coast, ms
+#define PARAM_KF_SIGMA_A      0x0Cu   // disturbance accel PSD, mrad/s^2/sqrt(Hz)
+#define PARAM_KF_TAU_C        0x0Du   // disturbance correlation time, s
+#define PARAM_KF_GATE_NSIG    0x0Eu   // innovation gate, sigmas (0 = gate off)
+#define PARAM_KF_SIGMA_TRIP   0x0Fu   // sqrt(P00) that trips AUTO_LOSS, mrad
 
 typedef struct {
     uint8_t id;

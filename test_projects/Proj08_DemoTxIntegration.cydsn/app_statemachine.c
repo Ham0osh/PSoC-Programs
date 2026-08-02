@@ -340,21 +340,22 @@ void app_telem_tick(app_ctx_t *ctx)
     // Poll Movi comms freshness
     telemetry_observe_movi(ctx);
     
-    static uint32_t last_hot_ms  = 0u;  // Hot is the Movi status
-    static uint32_t last_link_ms = 0u;  // Cold are all other sensors
-    if (g_tick_ms - last_hot_ms  >= CONTROL_PERIOD_MS) {  //  10 Hz
+    // HOT tier: control-relevant state, fixed high rate, never displaced.
+    // (PKT_TELEM_CTRL is the other hot packet; main emits it from the control
+    //  tick so it is timestamp-aligned with the command it describes.)
+    // The old comment here claimed 10 Hz -- CONTROL_PERIOD_MS is 50 ms, so this
+    // has always been 20 Hz. Named constant now, and the name says the rate.
+    static uint32_t last_hot_ms = 0u;
+    if (g_tick_ms - last_hot_ms >= TELEM_HOT_PERIOD_MS) {
         last_hot_ms = g_tick_ms;
         telemetry_send_hot_sbc(ctx);
     }
-    if (g_tick_ms - last_link_ms >= DIAG_PERIOD_MS) {     //  1 Hz
-        last_link_ms = g_tick_ms;
-        telemetry_send_link_sbc(ctx);  // These each only excecute if scheduled
-        telemetry_send_power_sbc(ctx);
-        telemetry_send_env_sbc(ctx);
-        telemetry_send_gps_sbc(ctx);
-        telemetry_send_baro_sbc(ctx);
-        telemetry_send_mag_sbc(ctx);
-    }
+
+    // COLD tier: rolling, at most one packet per slot, most-overdue-first.
+    // Replaces the old "emit all six back-to-back every DIAG_PERIOD_MS" burst
+    // (which the comment also mis-stated as 1 Hz; DIAG_PERIOD_MS is 5000 ms, so
+    // it was 0.2 Hz). Same average bandwidth, bounded per-pass cost.
+    telemetry_cold_tick(ctx);
 }
 
 // %==========================================================================%
@@ -575,6 +576,12 @@ uint8_t app_param_get(app_ctx_t *ctx, uint8_t id, float *out_value)
         case PARAM_STALE_LIMIT:    *out_value = (float)ctx->stale_limit_ms;      return 1u;
         case PARAM_LOSS_TIMEOUT:   *out_value = (float)ctx->loss_timeout_ms;     return 1u;
         case PARAM_GIMBAL_K:       *out_value = ctx->gimbal_k_mrad_s;            return 1u;
+        case PARAM_COAST_ENABLE:   *out_value = (float)ctx->coast_enable;        return 1u;
+        case PARAM_COAST_MAX_MS:   *out_value = (float)ctx->coast_max_ms;        return 1u;
+        case PARAM_KF_SIGMA_A:     *out_value = ctx->kf_sigma_a;                 return 1u;
+        case PARAM_KF_TAU_C:       *out_value = ctx->kf_tau_c;                   return 1u;
+        case PARAM_KF_GATE_NSIG:   *out_value = ctx->kf_gate_nsig;               return 1u;
+        case PARAM_KF_SIGMA_TRIP:  *out_value = ctx->kf_sigma_trip_mrad;         return 1u;
         default:                   return 0u;
     }
 }
@@ -613,14 +620,41 @@ static uint8_t param_apply(app_ctx_t *ctx, uint8_t id, float v)
             if (v < 10.0f || v > 1000.0f) return ACK_INVALID;
             ctx->control_period_ms = (uint32_t)(v + 0.5f); break;
         case PARAM_STALE_LIMIT:
-            if (v < 10.0f || v > 60000.0f) return ACK_INVALID;
+            // 0 is legal and means AUTO: derive the gate from the measured
+            // centroid period (see tracking_update_gates). Any non-zero value
+            // pins it manually.
+            if (v < 0.0f || v > 60000.0f) return ACK_INVALID;
+            if (v > 0.0f && v < 10.0f)    return ACK_INVALID;
             ctx->stale_limit_ms = (uint32_t)(v + 0.5f); break;
         case PARAM_LOSS_TIMEOUT:
             if (v < 100.0f || v > 600000.0f) return ACK_INVALID;
             ctx->loss_timeout_ms = (uint32_t)(v + 0.5f); break;
         case PARAM_GIMBAL_K:
-            if (v < 0.0f || v > 1.0e6f) return ACK_INVALID;
-            ctx->gimbal_k_mrad_s = v; break;  // informational only; not used by control
+            // Lower bound is no longer 0: the day-2 control law divides by this,
+            // and a stored zero would be a divide-by-zero in the loop rather
+            // than merely a bad note. Reject it at the door.
+            if (v < 1.0f || v > 1.0e6f) return ACK_INVALID;
+            ctx->gimbal_k_mrad_s = v; break;
+        case PARAM_COAST_ENABLE:
+            if (v < 0.0f || v > 1.0f) return ACK_INVALID;
+            ctx->coast_enable = (v >= 0.5f) ? 1u : 0u; break;
+        case PARAM_COAST_MAX_MS:
+            if (v < 0.0f || v > 60000.0f) return ACK_INVALID;
+            ctx->coast_max_ms = (uint32_t)(v + 0.5f); break;
+        case PARAM_KF_SIGMA_A:
+            if (v < 0.0f || v > 1.0e4f) return ACK_INVALID;
+            ctx->kf_sigma_a = v; break;
+        case PARAM_KF_TAU_C:
+            // Guard the low end: tau_c appears as exp(-T/tau) in the filter's
+            // state transition, so a near-zero value is a division by ~0.
+            if (v < 0.01f || v > 1.0e4f) return ACK_INVALID;
+            ctx->kf_tau_c = v; break;
+        case PARAM_KF_GATE_NSIG:
+            if (v < 0.0f || v > 100.0f) return ACK_INVALID;  // 0 = gate off
+            ctx->kf_gate_nsig = v; break;
+        case PARAM_KF_SIGMA_TRIP:
+            if (v <= 0.0f || v > 1.0e4f) return ACK_INVALID;
+            ctx->kf_sigma_trip_mrad = v; break;
         default:
             return ACK_INVALID;
     }
@@ -634,7 +668,9 @@ static void emit_param_block(app_ctx_t *ctx)
     static const uint8_t ids[] = {
         PARAM_TRACK_KP, PARAM_TRACK_KI, PARAM_TRACK_KD, PARAM_TRACK_RATE_MAX,
         PARAM_TRACK_I_GATE, PARAM_CONTROL_PERIOD, PARAM_STALE_LIMIT,
-        PARAM_LOSS_TIMEOUT, PARAM_GIMBAL_K
+        PARAM_LOSS_TIMEOUT, PARAM_GIMBAL_K,
+        PARAM_COAST_ENABLE, PARAM_COAST_MAX_MS,
+        PARAM_KF_SIGMA_A, PARAM_KF_TAU_C, PARAM_KF_GATE_NSIG, PARAM_KF_SIGMA_TRIP
     };
     for (uint8_t i = 0u; i < sizeof ids; i++) {
         float v = 0.0f;
