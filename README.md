@@ -1,3 +1,3 @@
-## PSoC Programs
+## PSoC Programs (Archived)
 
-Working repo for learning to program with the PSoC creator, as well as developing a controller for coarse and fine tracking loops.
+This directory contains the PSoC Creator 4.4 projects I used and built as learning about the MCU and the framework. Since, I have moved to the `qPORTAL - Mobile Gimbal Optical Terminal` repository and its sub-repos.
